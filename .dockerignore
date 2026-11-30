@@ -9,3 +9,5 @@ Dockerfile
 .next/cache
 .vscode
 *.md
+# Local ingest output (redacted PDF text); never part of the image
+apps/web/.course-analyses*
