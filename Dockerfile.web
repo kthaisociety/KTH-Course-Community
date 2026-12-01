@@ -33,7 +33,8 @@ RUN bun build scripts/migrate-on-start.ts --target=node --format=esm \
 # a deployed container"), one file each for the same reason. They never run on
 # their own.
 RUN bun build scripts/ingest.ts scripts/backfill-personalization-tiers.ts \
-    scripts/backfill-graph-placements.ts --target=node --format=esm \
+    scripts/backfill-graph-placements.ts scripts/reindex-search.ts \
+    --target=node --format=esm \
     --outdir=.jobs --entry-naming="[name].mjs"
 
 FROM node:24-alpine AS runner

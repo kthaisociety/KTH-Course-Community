@@ -26,4 +26,22 @@ describe("parseSearchQuery", () => {
       withoutFinalExam: false,
     });
   });
+
+  it("preserves topic words that can also frame a request", () => {
+    expect(parseSearchQuery("search engines without final exams")).toEqual({
+      topicQuery: "search engines",
+      withoutFinalExam: true,
+    });
+  });
+
+  it("removes request framing at the start without dropping topic words", () => {
+    expect(
+      parseSearchQuery(
+        "please find me courses about search engines without final exams",
+      ),
+    ).toEqual({
+      topicQuery: "search engines",
+      withoutFinalExam: true,
+    });
+  });
 });

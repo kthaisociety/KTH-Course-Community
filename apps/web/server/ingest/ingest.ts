@@ -15,6 +15,7 @@ import { getCourseInformation, getCourses } from "./kth-web";
 import {
   findAllCourseCodes,
   findCourseExploreSourceHashes,
+  replaceCourseExaminations,
   upsertCourseExploreSearchState,
 } from "./repository";
 import type { CoursesSchema } from "./schemas";
@@ -88,6 +89,7 @@ export async function runNeonIngest(
       rounds,
       roundCoverage,
       examinations,
+      examinationCoverage,
     } = await convertCourses(establishedCourses);
     console.log(
       `Converted ${converted.length} courses with ${rounds.length} rounds and ${examinations.length} examination components`,
@@ -96,7 +98,7 @@ export async function runNeonIngest(
     console.log("Upserting courses to database...");
     await upsertCourses(converted);
     await upsertRounds(rounds, roundCoverage);
-    await upsertExaminations(examinations);
+    await replaceCourseExaminations(examinationCoverage, examinations);
 
     console.log("Generating embeddings for courses...");
     await generateAndStoreEmbeddings(converted);
@@ -180,6 +182,7 @@ async function convertCourses(courses: z.infer<typeof CoursesSchema>): Promise<{
   rounds: InsertCourseRound[];
   roundCoverage: RoundCoverage[];
   examinations: InsertCourseExamination[];
+  examinationCoverage: string[];
 }> {
   const concurrency = getKoppsConcurrency();
   let processed = 0;
@@ -256,6 +259,8 @@ async function convertCourses(courses: z.infer<typeof CoursesSchema>): Promise<{
           terms: detail.coveredRoundTerms,
         },
         examinations: insertExaminations,
+        hasCurrentExaminationSet:
+          Object.keys(detail.examinationSets).length > 0,
       };
     },
   );
@@ -266,6 +271,9 @@ async function convertCourses(courses: z.infer<typeof CoursesSchema>): Promise<{
     rounds: valid.flatMap((r) => r.rounds),
     roundCoverage: valid.map((r) => r.roundCoverage),
     examinations: valid.flatMap((r) => r.examinations),
+    examinationCoverage: valid.flatMap((r) =>
+      r.hasCurrentExaminationSet ? [r.course.code] : [],
+    ),
   };
 }
 
@@ -327,27 +335,6 @@ async function upsertRounds(
   const chunkSize = 1000;
   for (let i = 0; i < rounds.length; i += chunkSize) {
     await db.insert(courseRoundsTable).values(rounds.slice(i, i + chunkSize));
-  }
-}
-
-async function upsertExaminations(examinations: InsertCourseExamination[]) {
-  const chunkSize = 1000;
-  for (let i = 0; i < examinations.length; i += chunkSize) {
-    const chunk = examinations.slice(i, i + chunkSize);
-    await db
-      .insert(courseExaminationsTable)
-      .values(chunk)
-      .onConflictDoUpdate({
-        target: [
-          courseExaminationsTable.courseCode,
-          courseExaminationsTable.examCode,
-        ],
-        set: {
-          title: sql`excluded.title`,
-          credits: sql`excluded.credits`,
-          gradeScaleCode: sql`excluded.grade_scale_code`,
-        },
-      });
   }
 }
 

@@ -119,18 +119,20 @@ server does not start.
 
 ### 8. Run a Job in a Deployed Container
 
-A deployed database can only be reached from inside its environment, so ingest
-and the backfills run in the app's own container, from its terminal in Dokploy.
-The image holds each of them as one file, built for Node:
+A deployed database can only be reached from inside its environment, so ingest,
+search reindexing, and the backfills run in the app's own container, from its
+terminal in Dokploy. The image holds each job as one file, built for Node:
 
 | Job | Command |
 | --- | --- |
 | Ingest | `node apps/web/scripts/ingest.mjs` (add `--test` for 10 random courses) |
+| Rebuild search embeddings and full-text vectors | `node apps/web/scripts/reindex-search.mjs` |
 | Backfill earned personalization tiers | `node apps/web/scripts/backfill-personalization-tiers.mjs` |
 | Backfill missing graph nodes | `node apps/web/scripts/backfill-graph-placements.mjs` |
 
-They use the container's own settings (`DATABASE_URL`, and `AI_GATEWAY_API_KEY`
-for ingest), so there is nothing to configure. None of them runs on its own.
+They use the container's own settings (`DATABASE_URL` and `AI_GATEWAY_API_KEY`
+for ingest and search reindexing), so there is nothing to configure. None of
+them runs on its own.
 
 A full ingest reads every course page and takes a while, and closing the
 terminal can stop a job that runs in it. Start a long job with `nohup`, so it
@@ -142,8 +144,9 @@ tail -f /tmp/ingest.log
 ```
 
 The log lives in the container, so a redeploy removes it. A job stopped halfway
-can be run again: ingest only updates the courses it reads, and both backfills
-change nothing on a second run.
+can be run again: ingest only updates the courses it reads, reindexing skips
+courses whose search source hash is unchanged, and both backfills change nothing
+on a second run.
 
 ## Adding a feature
 
