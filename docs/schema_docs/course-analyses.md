@@ -73,7 +73,8 @@ The point the site would show for a course round. Students' views only, never th
 | `points[]` | `topic` (teaching, structure, workload, pace, examination, course_material, assignments, prerequisites, support, other), `view`, `statement`, `share`, `heardIn` (`survey` / `meetings` / `both` / `unstated`) |
 
 `share` comes from the report's own wording: "en majoritet" -> `most`, "några" -> `some`,
-"någon student" -> `one`. So one student's remark is never shown as the group's view.
+"någon student" -> `one`. Points with `share` `one` or `few` are left out of the course's
+themes, so one student's remark is never shown as the group's view.
 
 Response rates are almost always low (SF1625 VT2024: 25 of 321), so a low rate does not
 blank the consensus. Instead the respondent numbers sit beside it, and `heardIn` shows
@@ -114,7 +115,8 @@ One entry per course with anything to show, from `toCourseDigest`:
 
 - **Which period.** The newest period with student text, or else the newest with a pass
   rate. The pass rate and workload are that period's medians, so every figure in the block
-  covers the same terms the block names. A later period's pass rate is not mixed in.
+  covers the same terms the block names. A later period's pass rate is not mixed in. A rate
+  outside 0-100 (KTH's data holds -1 for some rounds) is treated as missing.
 - **Highlights.** At most three themes (a topic and a view) raised in at least two rounds.
   The count is the theme's; the line shown is the newest round's wording of it, as one
   example. The catch-all topic `other` is left out: its rounds share nothing.
@@ -122,7 +124,7 @@ One entry per course with anything to show, from `toCourseDigest`:
   public" is added only when every later round is in Canvas; later PDF rounds that were not
   read (failed or scanned) are not described as private.
 - **No names.** `mentionsPerson` drops any statement with a placeholder, a title (Prof, Dr,
-  docent, lektor), an `@`, or two capitalised words after the first word. The newest clean
+  docent, lektor), an `@`, or two capitalised words in a row, at the start too ("Anna Berg was helpful"). The newest clean
   wording is used instead, or the theme is left out. Course names in title case are dropped
   too; that is the cheap side of the trade.
 

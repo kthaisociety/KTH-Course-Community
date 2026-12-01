@@ -106,6 +106,9 @@ function themesOf(feedback: StudentFeedback[]): ConsensusTheme[] {
   for (const f of feedback) {
     const seenThisRound = new Set<string>();
     for (const p of f.studentConsensus.points) {
+      // One student's remark, or a few, is not what students keep saying,
+      // however many rounds it turns up in.
+      if (p.share === "one" || p.share === "few") continue;
       const key = `${p.topic}|${p.view}`;
       const theme = byKey.get(key) ?? {
         topic: p.topic,
@@ -121,9 +124,10 @@ function themesOf(feedback: StudentFeedback[]): ConsensusTheme[] {
         }
         seenThisRound.add(key);
       }
-      if (!theme.statements.includes(p.statement)) {
-        theme.statements.push(p.statement);
-      }
+      // Oldest first, a repeated wording moving to where it was last said,
+      // so the last entry is always the newest round's wording.
+      theme.statements = theme.statements.filter((s) => s !== p.statement);
+      theme.statements.push(p.statement);
       byKey.set(key, theme);
     }
   }
@@ -155,7 +159,7 @@ export function buildCourseRollup(
     }));
     const fb = rounds.flatMap((r) => (r.feedback ? [r.feedback] : []));
     const passRates = rows.flatMap((r) =>
-      r.passRatePercent != null ? [r.passRatePercent] : [],
+      isPercent(r.passRatePercent) ? [r.passRatePercent] : [],
     );
     const workload = fb.flatMap((f) => {
       const w = f.workloadHoursPerWeek;
@@ -212,19 +216,28 @@ export function buildCourseRollup(
 const MIN_ROUNDS_FOR_HIGHLIGHT = 2;
 
 /**
+ * KTH's data holds values such as -1 for some rounds' examination rate.
+ * Outside 0-100 it is not a rate: it would show as "-1%" and pull the median.
+ * Checked here too, so analyses scraped before source.ts checked it are safe.
+ */
+export function isPercent(value: number | null | undefined): value is number {
+  return value != null && Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
+/**
  * The digest is shown in the app, so nothing in it may name a person. The
  * prompt forbids names, and this drops any statement that slipped one through:
- * a placeholder left in, a title, or two capitalised words after the first
- * word ("Great lectures by Anna Berg"). Course names written in title case
- * are dropped too; losing a line is the cheap side of that trade.
+ * a placeholder left in, a title, or two capitalised words in a row anywhere,
+ * the start included ("Great lectures by Anna Berg", "Anna Berg was helpful").
+ * Course names written in title case are dropped too; losing a line is the
+ * cheap side of that trade.
  */
 export function mentionsPerson(statement: string): boolean {
   if (/\[(?:name|redacted|e-mail|phone)\]/i.test(statement)) return true;
   if (/\b(?:prof|professor|dr|docent|lektor)\b\.?/i.test(statement))
     return true;
   if (/@/.test(statement)) return true;
-  const afterFirstWord = statement.replace(/^\s*\S+/, "");
-  return /\p{Lu}\p{Ll}+[ \t]+\p{Lu}\p{Ll}+/u.test(afterFirstWord);
+  return /\p{Lu}\p{Ll}+[ \t]+\p{Lu}\p{Ll}+/u.test(statement);
 }
 
 export function toCourseDigest(rollup: CourseRollup): CourseAnalysisDigest {

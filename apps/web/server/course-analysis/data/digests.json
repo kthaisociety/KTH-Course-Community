@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-30",
+  "builtAt": "2026-12-01",
   "digests": {
     "A11P1B": {
       "courseCode": "A11P1B",
@@ -106,26 +106,6 @@
       "changedSince": {
         "term": "20251",
         "because": [
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
-    },
-    "A31P2D": {
-      "courseCode": "A31P2D",
-      "basedOn": {
-        "from": "20191",
-        "to": "20191",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20251",
-        "because": [
-          "examiner",
           "syllabus"
         ],
         "laterNotPublic": true
@@ -354,19 +334,6 @@
         ],
         "laterNotPublic": true
       }
-    },
-    "AF1719": {
-      "courseCode": "AF1719",
-      "basedOn": {
-        "from": "20191",
-        "to": "20191",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
     },
     "AF1721": {
       "courseCode": "AF1721",
@@ -725,7 +692,7 @@
         "analyses": 0,
         "surveyRespondents": 0
       },
-      "passRatePercent": 47.7,
+      "passRatePercent": 96.4,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": {
@@ -772,15 +739,21 @@
     "AG2184": {
       "courseCode": "AG2184",
       "basedOn": {
-        "from": "20181",
-        "to": "20181",
+        "from": "20171",
+        "to": "20171",
         "analyses": 0,
         "surveyRespondents": 0
       },
-      "passRatePercent": -1,
+      "passRatePercent": 0,
       "workloadHoursPerWeek": null,
       "highlights": [],
-      "changedSince": null
+      "changedSince": {
+        "term": "20181",
+        "because": [
+          "syllabus"
+        ],
+        "laterNotPublic": false
+      }
     },
     "AG2301": {
       "courseCode": "AG2301",
@@ -2028,7 +2001,7 @@
         "analyses": 0,
         "surveyRespondents": 0
       },
-      "passRatePercent": -1,
+      "passRatePercent": 82.4,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": {
@@ -3267,19 +3240,6 @@
         "laterNotPublic": true
       }
     },
-    "DD1352": {
-      "courseCode": "DD1352",
-      "basedOn": {
-        "from": "20162",
-        "to": "20162",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
-    },
     "DD1354": {
       "courseCode": "DD1354",
       "basedOn": {
@@ -3838,25 +3798,6 @@
       "highlights": [],
       "changedSince": null
     },
-    "DD2458": {
-      "courseCode": "DD2458",
-      "basedOn": {
-        "from": "20172",
-        "to": "20172",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20251",
-        "because": [
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
-    },
     "DD2459": {
       "courseCode": "DD2459",
       "basedOn": {
@@ -4146,25 +4087,6 @@
         "laterNotPublic": true
       }
     },
-    "DH2466": {
-      "courseCode": "DH2466",
-      "basedOn": {
-        "from": "20162",
-        "to": "20162",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20251",
-        "because": [
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
-    },
     "DH2628": {
       "courseCode": "DH2628",
       "basedOn": {
@@ -4397,19 +4319,6 @@
       "highlights": [],
       "changedSince": null
     },
-    "DM2623": {
-      "courseCode": "DM2623",
-      "basedOn": {
-        "from": "20191",
-        "to": "20191",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
-    },
     "DM2624": {
       "courseCode": "DM2624",
       "basedOn": {
@@ -4493,26 +4402,6 @@
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": null
-    },
-    "DM2905": {
-      "courseCode": "DM2905",
-      "basedOn": {
-        "from": "20152",
-        "to": "20152",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20251",
-        "because": [
-          "examiner",
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
     },
     "DT1175": {
       "courseCode": "DT1175",
@@ -4993,25 +4882,6 @@
         "term": "20251",
         "because": [
           "examiner",
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
-    },
-    "EI1228": {
-      "courseCode": "EI1228",
-      "basedOn": {
-        "from": "20182",
-        "to": "20182",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20252",
-        "because": [
           "syllabus"
         ],
         "laterNotPublic": true
@@ -5527,7 +5397,7 @@
         "analyses": 0,
         "surveyRespondents": 0
       },
-      "passRatePercent": 49.5,
+      "passRatePercent": 53.4,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": null
@@ -5868,7 +5738,7 @@
         "analyses": 0,
         "surveyRespondents": 0
       },
-      "passRatePercent": 65,
+      "passRatePercent": 66.7,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": null
@@ -7406,38 +7276,6 @@
       "highlights": [],
       "changedSince": null
     },
-    "HE1028": {
-      "courseCode": "HE1028",
-      "basedOn": {
-        "from": "20191",
-        "to": "20261",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
-    },
-    "HE1030": {
-      "courseCode": "HE1030",
-      "basedOn": {
-        "from": "20172",
-        "to": "20172",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20252",
-        "because": [
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
-    },
     "HE1031": {
       "courseCode": "HE1031",
       "basedOn": {
@@ -7465,7 +7303,7 @@
         "analyses": 0,
         "surveyRespondents": 0
       },
-      "passRatePercent": 52.7,
+      "passRatePercent": 53.8,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": null
@@ -7600,26 +7438,6 @@
         "laterNotPublic": true
       }
     },
-    "HF1005": {
-      "courseCode": "HF1005",
-      "basedOn": {
-        "from": "20162",
-        "to": "20182",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20252",
-        "because": [
-          "examiner",
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
-    },
     "HF1006": {
       "courseCode": "HF1006",
       "basedOn": {
@@ -7629,19 +7447,6 @@
         "surveyRespondents": 0
       },
       "passRatePercent": 20.6,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
-    },
-    "HF1008": {
-      "courseCode": "HF1008",
-      "basedOn": {
-        "from": "20162",
-        "to": "20162",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": null
@@ -7749,25 +7554,6 @@
       "highlights": [],
       "changedSince": null
     },
-    "HI1025": {
-      "courseCode": "HI1025",
-      "basedOn": {
-        "from": "20191",
-        "to": "20191",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20251",
-        "because": [
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
-    },
     "HI1027": {
       "courseCode": "HI1027",
       "basedOn": {
@@ -7777,19 +7563,6 @@
         "surveyRespondents": 0
       },
       "passRatePercent": 44.2,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
-    },
-    "HI1028": {
-      "courseCode": "HI1028",
-      "basedOn": {
-        "from": "20191",
-        "to": "20191",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": null
@@ -7926,19 +7699,6 @@
         "surveyRespondents": 0
       },
       "passRatePercent": 69.4,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
-    },
-    "HI1201": {
-      "courseCode": "HI1201",
-      "basedOn": {
-        "from": "20162",
-        "to": "20172",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": null
@@ -8776,19 +8536,6 @@
       "highlights": [],
       "changedSince": null
     },
-    "IF1614": {
-      "courseCode": "IF1614",
-      "basedOn": {
-        "from": "20151",
-        "to": "20161",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
-    },
     "IH2652": {
       "courseCode": "IH2652",
       "basedOn": {
@@ -9230,19 +8977,6 @@
         "surveyRespondents": 0
       },
       "passRatePercent": 83.8,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
-    },
-    "IM2601": {
-      "courseCode": "IM2601",
-      "basedOn": {
-        "from": "20141",
-        "to": "20171",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": null
@@ -9748,19 +9482,6 @@
         ],
         "laterNotPublic": true
       }
-    },
-    "KH1408": {
-      "courseCode": "KH1408",
-      "basedOn": {
-        "from": "20182",
-        "to": "20182",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
     },
     "LD1000": {
       "courseCode": "LD1000",
@@ -13876,7 +13597,7 @@
         "analyses": 0,
         "surveyRespondents": 0
       },
-      "passRatePercent": 36.3,
+      "passRatePercent": 73.5,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": {
@@ -13957,25 +13678,6 @@
       "highlights": [],
       "changedSince": {
         "term": "20252",
-        "because": [
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
-    },
-    "SD2413": {
-      "courseCode": "SD2413",
-      "basedOn": {
-        "from": "20171",
-        "to": "20191",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20251",
         "because": [
           "syllabus"
         ],
@@ -15836,7 +15538,7 @@
         "analyses": 0,
         "surveyRespondents": 0
       },
-      "passRatePercent": -0.5,
+      "passRatePercent": 0,
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": {
@@ -15887,19 +15589,6 @@
         ],
         "laterNotPublic": true
       }
-    },
-    "SG2221": {
-      "courseCode": "SG2221",
-      "basedOn": {
-        "from": "20182",
-        "to": "20182",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": null
     },
     "SG2224": {
       "courseCode": "SG2224",
@@ -16306,25 +15995,6 @@
       "workloadHoursPerWeek": null,
       "highlights": [],
       "changedSince": null
-    },
-    "SI2380": {
-      "courseCode": "SI2380",
-      "basedOn": {
-        "from": "20172",
-        "to": "20182",
-        "analyses": 0,
-        "surveyRespondents": 0
-      },
-      "passRatePercent": -1,
-      "workloadHoursPerWeek": null,
-      "highlights": [],
-      "changedSince": {
-        "term": "20242",
-        "because": [
-          "syllabus"
-        ],
-        "laterNotPublic": true
-      }
     },
     "SI2390": {
       "courseCode": "SI2390",

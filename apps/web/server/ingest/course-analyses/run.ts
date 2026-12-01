@@ -301,7 +301,6 @@ export async function rollupCourseAnalyses({
     ).values(),
   ];
   const byCourse = Map.groupBy(analyses, (a) => a.courseCode);
-  const codes = courseCodes ?? [...byCourse.keys()].sort();
 
   await mkdir(path.join(outDir, "preview"), { recursive: true });
   const doneFile = path.join(outDir, "scraped-courses.txt");
@@ -310,6 +309,10 @@ export async function rollupCourseAnalyses({
       ? (await readFile(doneFile, "utf8")).split("\n").filter(Boolean)
       : [],
   );
+  // Scraped courses with no analysis are visited too, so a digest whose
+  // analyses KTH has withdrawn is removed by the default run.
+  const codes =
+    courseCodes ?? [...new Set([...byCourse.keys(), ...scraped])].sort();
   const rollups = [];
   /** Scraped, and KTH lists no analysis for it (any more): its digest goes. */
   const gone: string[] = [];
@@ -317,7 +320,8 @@ export async function rollupCourseAnalyses({
     const rows = byCourse.get(code);
     if (!rows) {
       if (scraped.has(code)) gone.push(code);
-      log(`  ${code}: no analyses scraped`);
+      // Named courses only: the default run visits every scraped course.
+      if (courseCodes) log(`  ${code}: no analyses scraped`);
       continue;
     }
     const rollup = buildCourseRollup(

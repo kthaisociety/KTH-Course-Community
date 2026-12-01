@@ -251,6 +251,45 @@ describe("toCourseDigest", () => {
   });
 });
 
+describe("buildCourseRollup, review fixes", () => {
+  it("leaves out pass rates outside 0-100", () => {
+    const r = buildCourseRollup(
+      [
+        row("a", "20231", { passRatePercent: -1 }),
+        row("b", "20231", { passRatePercent: 80 }),
+      ],
+      [],
+    );
+    expect(r.periods[0].passRatePercent).toEqual({
+      min: 80,
+      median: 80,
+      max: 80,
+    });
+  });
+
+  it("does not count one student's remark as a theme", () => {
+    const one = { ...structure, share: "one" as const };
+    const r = buildCourseRollup(
+      [row("a", "20231"), row("b", "20232")],
+      [feedback("a", [one]), feedback("b", [{ ...one, share: "few" }])],
+    );
+    expect(r.periods[0].themes).toEqual([]);
+  });
+
+  it("keeps the newest round's wording last, even when repeated", () => {
+    const r = buildCourseRollup(
+      [row("a", "20231"), row("b", "20232"), row("c", "20241")],
+      [
+        feedback("a", [{ ...structure, statement: "A" }]),
+        feedback("b", [{ ...structure, statement: "B" }]),
+        feedback("c", [{ ...structure, statement: "A" }]),
+      ],
+    );
+    expect(r.periods[0].themes[0].statements).toEqual(["B", "A"]);
+    expect(toCourseDigest(r).highlights[0].statement).toBe("A");
+  });
+});
+
 describe("mentionsPerson", () => {
   it.each([
     ["Clear course structure", false],
@@ -258,6 +297,7 @@ describe("mentionsPerson", () => {
     ["Lectures by Anna Berg were great", true],
     ["Dr Berg explained well", true],
     ["[name] was helpful", true],
+    ["Anna Berg was helpful", true],
   ])("%j -> %s", (statement, expected) => {
     expect(mentionsPerson(statement)).toBe(expected);
   });

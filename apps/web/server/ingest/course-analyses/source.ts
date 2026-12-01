@@ -59,6 +59,12 @@ const toNumber = (value: unknown): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
+/** A share in percent, or null: KTH's data holds values such as -1. */
+const percentOrNull = (value: number | null | undefined): number | null =>
+  value != null && Number.isFinite(value) && value >= 0 && value <= 100
+    ? value
+    : null;
+
 const textOrNull = (html: string | null | undefined) => {
   const text = plainText(html ?? "").trim();
   return text.length > 0 ? text : null;
@@ -185,8 +191,9 @@ export function toCourseAnalyses(page: KursutvecklingPage): CourseAnalysis[] {
         endDate: a.endDateLadok || a.endDate || null,
         registeredStudents:
           a.registeredStudentsLadok ?? toNumber(a.registeredStudents),
-        passRatePercent:
+        passRatePercent: percentOrNull(
           a.examinationGradeLadok ?? toNumber(a.examinationGrade),
+        ),
         changesText: textOrNull(a.alterationText),
         examinations: (a.examinationRounds ?? []).map(formatExamination),
         publishedDate: a.publishedDate?.slice(0, 10) || null,

@@ -76,4 +76,29 @@ describe("rollupCourseAnalyses", () => {
       surveyRespondents: 0,
     });
   });
+
+  it("drops a withdrawn course's digest in the default run, without --codes", async () => {
+    const outDir = await mkdtemp(path.join(tmpdir(), "analyses-"));
+    const digestFile = path.join(outDir, "digests.json");
+    await writeFile(
+      path.join(outDir, "analyses.jsonl"),
+      JSON.stringify(row("a", "AA1000", "20231")),
+    );
+    await writeFile(
+      path.join(outDir, "scraped-courses.txt"),
+      "AA1000\nGONE01\n",
+    );
+    await writeFile(
+      digestFile,
+      JSON.stringify({
+        builtAt: "x",
+        digests: { GONE01: { courseCode: "GONE01" } },
+      }),
+    );
+
+    await rollupCourseAnalyses({ outDir, digestFile, log: () => {} });
+
+    const { digests } = JSON.parse(await readFile(digestFile, "utf8"));
+    expect(Object.keys(digests)).toEqual(["AA1000"]);
+  });
 });
