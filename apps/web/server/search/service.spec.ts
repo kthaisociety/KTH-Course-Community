@@ -123,6 +123,29 @@ describe("searchCourses", () => {
     expect(results.map((r) => r.courseCode)).toEqual(["SF1625", "DD2421"]);
   });
 
+  it("embeds the topic separately and preserves the full query for exam filtering", async () => {
+    embeddingIsAvailable();
+    const query = "machine learning courses without final exams";
+
+    await searchCourses(query, { size: 3 });
+
+    expect(embedSingle).toHaveBeenCalledWith("machine learning");
+    expect(searchByKeyword).toHaveBeenCalledWith(query, 4, null);
+    expect(searchByEmbedding).toHaveBeenCalledWith([0.25, 0.5], 4, null, query);
+  });
+
+  it("skips semantic search when a final-exam filter has no topic", async () => {
+    await searchCourses("courses without final exams", { size: 3 });
+
+    expect(searchByKeyword).toHaveBeenCalledWith(
+      "courses without final exams",
+      4,
+      null,
+    );
+    expect(embedSingle).not.toHaveBeenCalled();
+    expect(searchByEmbedding).not.toHaveBeenCalled();
+  });
+
   describe("the lookahead", () => {
     beforeEach(embeddingIsAvailable);
 
@@ -136,14 +159,24 @@ describe("searchCourses", () => {
       await searchCourses("maths", { page: 1, size: 20 });
 
       expect(searchByKeyword).toHaveBeenCalledWith("maths", 21, null);
-      expect(searchByEmbedding).toHaveBeenCalledWith([0.25, 0.5], 21, null);
+      expect(searchByEmbedding).toHaveBeenCalledWith(
+        [0.25, 0.5],
+        21,
+        null,
+        "maths",
+      );
     });
 
     it("widens the window by whole pages, not by a multiple", async () => {
       await searchCourses("maths", { page: 3, size: 20 });
 
       expect(searchByKeyword).toHaveBeenCalledWith("maths", 61, null);
-      expect(searchByEmbedding).toHaveBeenCalledWith([0.25, 0.5], 61, null);
+      expect(searchByEmbedding).toHaveBeenCalledWith(
+        [0.25, 0.5],
+        61,
+        null,
+        "maths",
+      );
     });
 
     it("reports a next page when the extra row comes back", async () => {
@@ -247,7 +280,12 @@ describe("searchCourses", () => {
       await searchCourses("maths", { page: 3, size: 20, department: "EECS" });
 
       expect(searchByKeyword).toHaveBeenCalledWith("maths", 61, "EECS");
-      expect(searchByEmbedding).toHaveBeenCalledWith([0.25, 0.5], 61, "EECS");
+      expect(searchByEmbedding).toHaveBeenCalledWith(
+        [0.25, 0.5],
+        61,
+        "EECS",
+        "maths",
+      );
     });
 
     it("returns an empty page, not an error, past the end of a short ranking", async () => {

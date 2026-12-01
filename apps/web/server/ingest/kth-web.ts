@@ -140,6 +140,12 @@ export function parseExaminations(
   const items = [...(html ?? "").matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) =>
     htmlToText(m[1]),
   );
+  if (items.length === 0) {
+    const text = htmlToText(html ?? "").trim();
+    if (text) onSkip(text);
+    return [];
+  }
+
   return items.flatMap((item) => {
     const m = item.match(
       /^(\S+)\s+-\s+(.*?),\s*(\d+(?:[.,]\d+)?)\s*\S+,\s*(?:betygsskala|grading scale):\s*(.+)$/,
@@ -237,10 +243,14 @@ export function toCourseDetail(
     });
 
   const latest = syllabi[0];
+  let examinationSetIsComplete =
+    latest?.course_examination !== undefined &&
+    latest.course_examination !== null;
   const examinationRounds = latest
-    ? parseExaminations(latest.course_examination, (item) =>
-        warn(`${code}: examination "${item}" did not parse`),
-      )
+    ? parseExaminations(latest.course_examination, (item) => {
+        examinationSetIsComplete = false;
+        warn(`${code}: examination "${item}" did not parse`);
+      })
     : [];
 
   return CourseDetailSchema.parse({
@@ -259,7 +269,12 @@ export function toCourseDetail(
     coveredRoundTerms: [...new Set(allRounds.map((r) => r.term))].sort(),
     roundInfos,
     examinationSets: latest
-      ? { [String(toTerm(latest.course_valid_from))]: { examinationRounds } }
+      ? {
+          [String(toTerm(latest.course_valid_from))]: {
+            examinationRounds,
+            isComplete: examinationSetIsComplete,
+          },
+        }
       : {},
     publicSyllabusVersions: syllabi.map((s) => ({
       validFromTerm: { term: toTerm(s.course_valid_from) },

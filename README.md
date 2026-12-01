@@ -81,6 +81,27 @@ bun run ingest
 
 Optional: `bun run ingest -- --test` ingests 10 random established courses.
 
+To rebuild embeddings and full-text search data from the courses and examination
+modules already stored in Neon, without fetching KTH pages or changing course,
+round, or examination rows, run `bun run reindex:search`.
+
+To evaluate ranking against a repeatable, department-stratified sample of 50
+stored courses, run `bun run evaluate:search`. When the requested sample is at
+least as large as the number of eligible departments, it includes a course
+from every department and allocates remaining places proportionally. For a
+smaller sample, it selects departments weighted by eligible course counts,
+then samples one course from each selected department. It issues
+code, title, and topic queries against the live search service, reports
+reciprocal-log scores and missed targets, and writes full query/rank data to
+`docs/evaluation/search-ranking-<date>.json`. Use
+`bun run evaluate:search -- --sample-size 100` to evaluate more courses. Broad
+topic phrases are generated in small LLM batches from sampled course titles,
+with goals and descriptions as context, using `AI_GATEWAY_API_KEY`. The model defaults to
+`openai/gpt-5.4-nano`; set `SEARCH_EVAL_TOPIC_MODEL` in `.env.local` to choose a
+different Gateway model. The fixed seed keeps the course sample repeatable;
+generated wording can still vary. The seed defaults to `20261126`; use
+`-- --seed <number>` to choose another sample.
+
 This reads KTH's public course pages on www.kth.se (KOPPS is closed, see `docs/adr/0012-ingest-from-kth-course-pages.md`) and writes into Neon (including embeddings). A full run fetches about 4,800 courses in two languages and takes a while.
 
 ### 7. Build Docker Image
@@ -98,18 +119,20 @@ server does not start.
 
 ### 8. Run a Job in a Deployed Container
 
-A deployed database can only be reached from inside its environment, so ingest
-and the backfills run in the app's own container, from its terminal in Dokploy.
-The image holds each of them as one file, built for Node:
+A deployed database can only be reached from inside its environment, so ingest,
+search reindexing, and the backfills run in the app's own container, from its
+terminal in Dokploy. The image holds each job as one file, built for Node:
 
 | Job | Command |
 | --- | --- |
 | Ingest | `node apps/web/scripts/ingest.mjs` (add `--test` for 10 random courses) |
+| Rebuild search embeddings and full-text vectors | `node apps/web/scripts/reindex-search.mjs` |
 | Backfill earned personalization tiers | `node apps/web/scripts/backfill-personalization-tiers.mjs` |
 | Backfill missing graph nodes | `node apps/web/scripts/backfill-graph-placements.mjs` |
 
-They use the container's own settings (`DATABASE_URL`, and `AI_GATEWAY_API_KEY`
-for ingest), so there is nothing to configure. None of them runs on its own.
+They use the container's own settings (`DATABASE_URL` and `AI_GATEWAY_API_KEY`
+for ingest and search reindexing), so there is nothing to configure. None of
+them runs on its own.
 
 A full ingest reads every course page and takes a while, and closing the
 terminal can stop a job that runs in it. Start a long job with `nohup`, so it
@@ -121,8 +144,9 @@ tail -f /tmp/ingest.log
 ```
 
 The log lives in the container, so a redeploy removes it. A job stopped halfway
-can be run again: ingest only updates the courses it reads, and both backfills
-change nothing on a second run.
+can be run again: ingest only updates the courses it reads, reindexing skips
+courses whose search source hash is unchanged, and both backfills change nothing
+on a second run.
 
 ## Adding a feature
 
@@ -288,12 +312,13 @@ What each environment runs with (hosts, settings, secret names) is declared in
 | --- | --- |
 | `bun run dev` | Starts the Next.js development server |
 | `bun run test:web` | Runs Vitest (`apps/web/server/**/*.spec.ts`) |
+| `bun run evaluate:search` | Evaluates live search ranking on a fixed-seed course sample |
 | `bun run lint` | Biome check (writes fixes) |
 | `bun run format` | Biome format |
 | `bun run db:push` | Pushes the Drizzle schema to Neon |
 | `bun run db:generate` | Generates Drizzle migrations |
 | `bun run db:migrate` | Applies the committed migrations |
 | `bun run ingest` | Ingests KTH courses from www.kth.se into Neon |
+| `bun run reindex:search` | Rebuilds search vectors from stored course and examination data |
 | `bun run add:web` | Adds a dependency to the web workspace |
 | `bun run rm:web` | Removes a dependency from the web workspace |
- 
