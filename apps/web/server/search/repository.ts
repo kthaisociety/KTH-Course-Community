@@ -1,17 +1,12 @@
 import { sql } from "drizzle-orm";
 import { db } from "../db";
 import * as schema from "../db/schema";
+import { parseSearchQuery } from "./query";
 
 export type SearchHit = {
   courseCode: string;
   score: number | null;
 };
-
-function isWithoutFinalExamQuery(query: string): boolean {
-  return /\b(?:without|no|lack(?:ing)?|don't have|do not have)\b.{0,40}\b(?:final\s+)?exam\b/i.test(
-    query,
-  );
-}
 
 const coursesWithoutFinalExam = sql`NOT EXISTS (
   SELECT 1
@@ -42,18 +37,19 @@ export async function searchByKeyword(
   size: number,
   departmentFilter: string | null,
 ): Promise<SearchHit[]> {
-  const normalizedQuery = query.trim();
+  const { topicQuery, withoutFinalExam } = parseSearchQuery(query);
+  if (!topicQuery && !withoutFinalExam) return [];
+
+  const normalizedQuery = topicQuery;
   const queryUpper = normalizedQuery.toUpperCase();
   const textPattern = `%${normalizedQuery}%`;
-  const excludeFinalExam = isWithoutFinalExamQuery(normalizedQuery);
   const codePrefix = `${queryUpper}%`;
   const codeContains = `%${queryUpper}%`;
 
   const conditions = [
-    ...(excludeFinalExam ? [coursesWithoutFinalExam] : []),
-    ...(excludeFinalExam
-      ? []
-      : [
+    ...(withoutFinalExam ? [coursesWithoutFinalExam] : []),
+    ...(normalizedQuery
+      ? [
           sql`(
         ${schema.courses.code} ILIKE ${codePrefix}
         OR ${schema.courses.code} ILIKE ${codeContains}
@@ -64,7 +60,8 @@ export async function searchByKeyword(
           AND ${schema.courseExplore.searchVector} @@ plainto_tsquery('simple', ${normalizedQuery})
         )
       )`,
-        ]),
+        ]
+      : []),
   ];
   if (departmentFilter) {
     conditions.push(
@@ -81,12 +78,15 @@ export async function searchByKeyword(
       WHERE ${whereSql}
       ORDER BY
         CASE
-          WHEN ${excludeFinalExam} THEN 0
-          WHEN ${schema.courses.code} ILIKE ${queryUpper} THEN 0
-          WHEN lower(btrim(${schema.courses.titleEng})) = lower(${normalizedQuery})
-            OR lower(btrim(${schema.courses.titleSwe})) = lower(${normalizedQuery}) THEN 1
-          WHEN ${schema.courses.titleEng} ILIKE ${textPattern}
-            OR ${schema.courses.titleSwe} ILIKE ${textPattern} THEN 2
+          WHEN ${normalizedQuery} <> '' AND ${schema.courses.code} ILIKE ${queryUpper} THEN 0
+          WHEN ${normalizedQuery} <> '' AND (
+            lower(btrim(${schema.courses.titleEng})) = lower(${normalizedQuery})
+            OR lower(btrim(${schema.courses.titleSwe})) = lower(${normalizedQuery})
+          ) THEN 1
+          WHEN ${normalizedQuery} <> '' AND (
+            ${schema.courses.titleEng} ILIKE ${textPattern}
+            OR ${schema.courses.titleSwe} ILIKE ${textPattern}
+          ) THEN 2
           WHEN (
             ${normalizedQuery} <> ''
             AND to_tsvector(
@@ -94,8 +94,8 @@ export async function searchByKeyword(
               coalesce(${schema.courses.titleEng}, '') || ' ' || coalesce(${schema.courses.titleSwe}, '')
             ) @@ plainto_tsquery('simple', ${normalizedQuery})
           ) THEN 3
-          WHEN ${schema.courses.code} ILIKE ${codePrefix} THEN 4
-          WHEN ${schema.courses.code} ILIKE ${codeContains} THEN 5
+          WHEN ${normalizedQuery} <> '' AND ${schema.courses.code} ILIKE ${codePrefix} THEN 4
+          WHEN ${normalizedQuery} <> '' AND ${schema.courses.code} ILIKE ${codeContains} THEN 5
           WHEN (
             ${normalizedQuery} <> ''
             AND ${schema.courseExplore.searchVector} @@ plainto_tsquery('simple', ${normalizedQuery})
@@ -103,7 +103,6 @@ export async function searchByKeyword(
           ELSE 7
         END,
         CASE
-          WHEN ${excludeFinalExam} THEN 0
           WHEN (
             ${normalizedQuery} <> ''
             AND to_tsvector(
@@ -121,7 +120,6 @@ export async function searchByKeyword(
           ELSE 0
         END DESC,
         CASE
-          WHEN ${excludeFinalExam} THEN 0
           WHEN (
             ${normalizedQuery} <> ''
             AND ${schema.courseExplore.searchVector} @@ plainto_tsquery('simple', ${normalizedQuery})
@@ -172,11 +170,10 @@ export async function searchByEmbedding(
   query?: string,
 ): Promise<SearchHit[]> {
   const vectorLiteral = JSON.stringify(embedding);
+  const { withoutFinalExam } = parseSearchQuery(query ?? "");
   const conditions = [
     sql`${schema.courseExplore.embedding} IS NOT NULL`,
-    ...(query && isWithoutFinalExamQuery(query)
-      ? [coursesWithoutFinalExam]
-      : []),
+    ...(withoutFinalExam ? [coursesWithoutFinalExam] : []),
   ];
   if (departmentFilter) {
     conditions.push(

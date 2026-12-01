@@ -123,6 +123,29 @@ describe("searchCourses", () => {
     expect(results.map((r) => r.courseCode)).toEqual(["SF1625", "DD2421"]);
   });
 
+  it("embeds the topic separately and preserves the full query for exam filtering", async () => {
+    embeddingIsAvailable();
+    const query = "machine learning courses without final exams";
+
+    await searchCourses(query, { size: 3 });
+
+    expect(embedSingle).toHaveBeenCalledWith("machine learning");
+    expect(searchByKeyword).toHaveBeenCalledWith(query, 4, null);
+    expect(searchByEmbedding).toHaveBeenCalledWith([0.25, 0.5], 4, null, query);
+  });
+
+  it("skips semantic search when a final-exam filter has no topic", async () => {
+    await searchCourses("courses without final exams", { size: 3 });
+
+    expect(searchByKeyword).toHaveBeenCalledWith(
+      "courses without final exams",
+      4,
+      null,
+    );
+    expect(embedSingle).not.toHaveBeenCalled();
+    expect(searchByEmbedding).not.toHaveBeenCalled();
+  });
+
   describe("the lookahead", () => {
     beforeEach(embeddingIsAvailable);
 

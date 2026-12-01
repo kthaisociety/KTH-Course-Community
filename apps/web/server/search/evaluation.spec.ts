@@ -81,14 +81,19 @@ describe("search ranking evaluation helpers", () => {
     expect(sample).toHaveLength(4);
   });
 
-  it("rejects a sample too small to include every department", () => {
-    expect(() =>
-      sampleCoursesStratified(
-        [{ department: "A" }, { department: "B" }, { department: "C" }],
-        2,
-        417,
-      ),
-    ).toThrow("Cannot include all 3 departments in a sample of 2");
+  it("selects a population-weighted department subset for smaller samples", () => {
+    const catalogue = [
+      { code: "A1", department: "A" },
+      { code: "A2", department: "A" },
+      { code: "A3", department: "A" },
+      { code: "B1", department: "B" },
+      { code: "C1", department: "C" },
+    ];
+    const sample = sampleCoursesStratified(catalogue, 2, 417);
+
+    expect(sampleCoursesStratified(catalogue, 2, 417)).toEqual(sample);
+    expect(sample).toHaveLength(2);
+    expect(new Set(sample.map(({ department }) => department)).size).toBe(2);
   });
 
   it("uses a shortened contiguous phrase from the title", () => {

@@ -159,6 +159,17 @@ function randomForSeed(seed: number): () => number {
   };
 }
 
+function seedForDepartment(seed: number, department: string): number {
+  let departmentSeed = seed;
+  for (const character of department) {
+    departmentSeed = Math.imul(
+      departmentSeed ^ character.charCodeAt(0),
+      16777619,
+    );
+  }
+  return departmentSeed;
+}
+
 export function sampleCourses<T>(
   courses: readonly T[],
   count: number,
@@ -177,7 +188,10 @@ export function sampleCourses<T>(
   return shuffled.slice(0, count);
 }
 
-/** Proportionally sample each department while including every one when possible. */
+/**
+ * Weight department selection by population, including every department when
+ * the sample is large enough.
+ */
 export function sampleCoursesStratified<T extends { department: string }>(
   courses: readonly T[],
   count: number,
@@ -197,16 +211,34 @@ export function sampleCoursesStratified<T extends { department: string }>(
     group.push(course);
     groups.set(department, group);
   }
-  if (groups.size > count) {
-    throw new RangeError(
-      `Cannot include all ${groups.size} departments in a sample of ${count}`,
+  let selectedGroups = [...groups.entries()];
+  if (count < selectedGroups.length) {
+    const random = randomForSeed(seed);
+    selectedGroups = selectedGroups
+      .map(([department, group]) => ({
+        department,
+        group,
+        weight: -Math.log(1 - random()) / group.length,
+      }))
+      .sort(
+        (left, right) =>
+          left.weight - right.weight ||
+          left.department.localeCompare(right.department),
+      )
+      .slice(0, count)
+      .sort((left, right) => left.department.localeCompare(right.department))
+      .map(({ department, group }) => [department, group] as const);
+
+    return selectedGroups.map(
+      ([department, group]) =>
+        sampleCourses(group, 1, seedForDepartment(seed, department))[0],
     );
   }
 
-  const quotas = new Map([...groups.keys()].map((name) => [name, 1]));
-  let remaining = count - groups.size;
+  const quotas = new Map(selectedGroups.map(([name]) => [name, 1]));
+  let remaining = count - selectedGroups.length;
   while (remaining > 0) {
-    const eligible = [...groups.entries()].filter(
+    const eligible = selectedGroups.filter(
       ([name, group]) => (quotas.get(name) ?? 0) < group.length,
     );
     const eligiblePopulation = eligible.reduce(
@@ -221,6 +253,9 @@ export function sampleCoursesStratified<T extends { department: string }>(
       );
       return { name, fraction: ideal - Math.floor(ideal), seats };
     });
+    const eligibleGroupSizes = new Map(
+      eligible.map(([name, group]) => [name, group.length]),
+    );
     let assigned = 0;
     for (const allocation of allocations) {
       if (allocation.seats > 0) {
@@ -242,7 +277,9 @@ export function sampleCoursesStratified<T extends { department: string }>(
     for (const allocation of allocations) {
       if (remaining === 0) break;
       const quota = quotas.get(allocation.name) ?? 0;
-      if (quota >= (groups.get(allocation.name)?.length ?? 0)) continue;
+      if (quota >= (eligibleGroupSizes.get(allocation.name) ?? 0)) {
+        continue;
+      }
       quotas.set(allocation.name, quota + 1);
       remaining -= 1;
       remainderAssigned += 1;
@@ -253,16 +290,13 @@ export function sampleCoursesStratified<T extends { department: string }>(
   }
 
   const result: T[] = [];
-  for (const [department, group] of groups) {
-    let departmentSeed = seed;
-    for (const character of department) {
-      departmentSeed = Math.imul(
-        departmentSeed ^ character.charCodeAt(0),
-        16777619,
-      );
-    }
+  for (const [department, group] of selectedGroups) {
     result.push(
-      ...sampleCourses(group, quotas.get(department) ?? 0, departmentSeed),
+      ...sampleCourses(
+        group,
+        quotas.get(department) ?? 0,
+        seedForDepartment(seed, department),
+      ),
     );
   }
   return result;

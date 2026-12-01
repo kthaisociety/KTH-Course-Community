@@ -1,6 +1,7 @@
 import type { CourseSummary } from "@/types";
 import { embedSingle } from "../ai";
 import { getSummariesByCodes } from "../course/service";
+import { parseSearchQuery } from "./query";
 import {
   listDepartments,
   type SearchHit,
@@ -100,7 +101,10 @@ async function searchWithEmbedding(
   departmentFilter: string | null,
 ): Promise<SearchHit[]> {
   try {
-    const embedding = await resolveEmbedding(query);
+    const { topicQuery } = parseSearchQuery(query);
+    if (!topicQuery) return [];
+
+    const embedding = await resolveEmbedding(topicQuery);
     if (!embedding) return [];
     return await searchByEmbedding(embedding, limit, departmentFilter, query);
   } catch (err) {

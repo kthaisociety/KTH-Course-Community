@@ -88,7 +88,9 @@ round, or examination rows, run `bun run reindex:search`.
 To evaluate ranking against a repeatable, department-stratified sample of 50
 stored courses, run `bun run evaluate:search`. When the requested sample is at
 least as large as the number of eligible departments, it includes a course
-from every department and allocates remaining places proportionally. It issues
+from every department and allocates remaining places proportionally. For a
+smaller sample, it selects departments weighted by eligible course counts,
+then samples one course from each selected department. It issues
 code, title, and topic queries against the live search service, reports
 reciprocal-log scores and missed targets, and writes full query/rank data to
 `docs/evaluation/search-ranking-<date>.json`. Use
