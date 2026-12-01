@@ -65,6 +65,7 @@ export const CourseDetailSchema = z.object({
           credits: z.number().optional(),
         }),
       ),
+      isComplete: z.boolean(),
     }),
   ),
   // Fourth part of API data is the syllabus and course content

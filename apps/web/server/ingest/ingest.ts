@@ -259,8 +259,7 @@ async function convertCourses(courses: z.infer<typeof CoursesSchema>): Promise<{
           terms: detail.coveredRoundTerms,
         },
         examinations: insertExaminations,
-        hasCurrentExaminationSet:
-          Object.keys(detail.examinationSets).length > 0,
+        hasCompleteCurrentExaminationSet: latestExamSet?.isComplete === true,
       };
     },
   );
@@ -272,7 +271,7 @@ async function convertCourses(courses: z.infer<typeof CoursesSchema>): Promise<{
     roundCoverage: valid.map((r) => r.roundCoverage),
     examinations: valid.flatMap((r) => r.examinations),
     examinationCoverage: valid.flatMap((r) =>
-      r.hasCurrentExaminationSet ? [r.course.code] : [],
+      r.hasCompleteCurrentExaminationSet ? [r.course.code] : [],
     ),
   };
 }
