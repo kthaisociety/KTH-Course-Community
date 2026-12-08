@@ -2,6 +2,8 @@
 
 KTH-Course-Community helps KTH students search for and explore courses.
 
+What the product is for, and what it is not, is in [`PRODUCT.md`](PRODUCT.md).
+
 This is a [Bun](https://bun.sh/) workspace monorepo (`workspaces: ["apps/*"]`).
 The only app today is `apps/web`: Next.js 16 hosts the UI, Better Auth,
 Drizzle/Postgres, and the tRPC API. There is no `packages/` workspace yet.
