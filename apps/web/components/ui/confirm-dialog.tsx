@@ -109,7 +109,7 @@ export function ConfirmDialog({ request, onCancel, onConfirm }: Props) {
           <div className="font-medium font-mono text-[11px] text-cc-brand uppercase tracking-[0.06em]">
             {request.eyebrow}
           </div>
-          <DialogTitle className="mt-2 font-semibold text-[19px] leading-[1.3]">
+          <DialogTitle className="mt-2 font-normal font-serif tracking-[-0.02em] text-[19px] leading-[1.3]">
             {request.title}
           </DialogTitle>
           <DialogDescription className="mt-[9px] text-[13.5px] text-cc-muted leading-[1.55]">

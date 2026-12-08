@@ -173,7 +173,7 @@
   --cc-rule: #e5e6eb;
   --cc-rule2: #c4c6cd;
   --cc-rule3: #c4c6cd;
-  --cc-hov: #7497ca;
+  --cc-hov: #6f93c7;
   --cc-brand: #1751a6;
   --cc-btn: #1751a6;
   --cc-btn-fg: #ffffff;
@@ -382,7 +382,7 @@
   --sidebar-primary-foreground: var(--cc-rail-btn-fg);
   --sidebar-accent: var(--cc-rail-active);
   --sidebar-accent-foreground: var(--cc-rail-active-fg);
-  --sidebar-border: var(--cc-rail-rule);
+  --sidebar-border: var(--cc-rail-border);
   --sidebar-ring: var(--cc-rail-focus);
 
   /* `--chart-*` stays on its stock neutral ramp: it has no honest `--cc-*`

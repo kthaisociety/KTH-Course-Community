@@ -229,7 +229,9 @@ export function MyPage() {
         assumes is not the one a laptop actually has.
       */}
       <PageHeader
-        title={displayName}
+        // A node, not a string: a string title is two-toned by `PageHeader`,
+        // and a surname is not an accent.
+        title={<>{displayName}</>}
         subtitle={
           sinceYear === null
             ? "Private to you."
@@ -563,7 +565,7 @@ function LoadFailed({ onRetry }: { onRetry: () => void }) {
           />
           Could not load
         </div>
-        <h2 className="m-0 mt-3 font-semibold text-[20px] leading-[1.25]">
+        <h2 className="m-0 mt-3 font-normal font-serif tracking-[-0.02em] text-[20px] leading-[1.25]">
           Your page did not load
         </h2>
         <p className="m-0 mt-2 text-[13.5px] text-cc-muted leading-[1.55] text-pretty">

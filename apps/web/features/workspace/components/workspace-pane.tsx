@@ -376,7 +376,7 @@ export function WorkspacePane({
           "scrollbar-subtle min-h-0 flex-1 overflow-auto bg-cc-surface",
           hideTabs
             ? "border-0"
-            : "rounded-[0_4px_4px_4px] border border-cc-rule3 shadow-[0_1px_2px_rgba(20,30,45,0.05)]",
+            : "rounded-[0_4px_4px_4px] border border-cc-rule3",
         )}
       >
         {/* Keyed by the tab, so switching courses gives the panel a fresh

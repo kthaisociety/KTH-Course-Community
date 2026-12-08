@@ -793,8 +793,9 @@ export function TakenCourses() {
 
                   Two background layers, because `--cc-info` is translucent: on
                   its own it takes the colour of whatever it is over, which here
-                  is the warm `--cc-pg`, and it came out cream rather than pale
-                  blue. So the surface goes underneath as the background
+                  is `--cc-pg` — darker than `--cc-surface` in dark, so the
+                  band would sink below the cards beside it. So the surface
+                  goes underneath as the background
                   *colour* and the tint sits on top as a background *image*.
                   Both are tokens, so it follows the theme instead of pinning a
                   white that would invert in dark.
@@ -940,7 +941,7 @@ export function TakenCourses() {
           showCloseButton={false}
           className="cc-theme w-[460px] max-w-[calc(100vw-2rem)] gap-0 rounded-[4px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
         >
-          <DialogTitle className="font-semibold text-[19px] leading-[1.25]">
+          <DialogTitle className="font-normal font-serif tracking-[-0.02em] text-[19px] leading-[1.25]">
             Read a newer transcript
           </DialogTitle>
           <DialogDescription className="sr-only">

@@ -41,8 +41,8 @@ const design = readFileSync(
 /**
  * The custom-property declarations of one top-level rule.
  *
- * Comments go first: `#faf8f1` appears inside several of them and would
- * otherwise read as a declaration. The selector is matched anchored to the
+ * Comments go first: several of them quote a declaration (`--cc-applied:
+ * #9dbfe4` is discussed at length) and would otherwise be read as one. The selector is matched anchored to the
  * start of a line, because `.dark` also occurs inside
  * `@custom-variant dark (&:is(.dark *))` near the top of the file. Nesting is
  * counted rather than assumed, so an inner block cannot swallow the closing

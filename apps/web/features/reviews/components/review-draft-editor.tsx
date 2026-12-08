@@ -89,7 +89,7 @@ function ForgotCheckbox({
           */
           "flex size-4 flex-none items-center justify-center rounded-[4px] border text-[10px] peer-focus-visible:ring-2 peer-focus-visible:ring-cc-hov",
           checked
-            ? "border-cc-brand bg-cc-brand text-cc-btn-fg"
+            ? "border-cc-btn bg-cc-btn text-cc-btn-fg"
             : "border-cc-rule3",
         )}
       >

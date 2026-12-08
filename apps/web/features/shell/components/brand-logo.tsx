@@ -19,21 +19,27 @@ type Props = {
  * React, for the reason `ThemeToggle` gives: the theme is unknowable on the
  * server, and the stylesheet already knows it before first paint. Only one is
  * ever displayed, so only one is ever announced.
+ *
+ * The symbol is named on the rail and silent on the page, which is what each
+ * surface did before they shared this component: the rail's home link reads
+ * "KTH AI Society Course Community", the landing header's "Course Community"
+ * beside a mark that is decoration there.
  */
 export function BrandLogo({ ground }: Props) {
+  const alt = ground === "rail" ? "KTH AI Society" : "";
   return (
     <>
       {/* biome-ignore lint/performance/noImgElement: a fixed 32px mark; next/image adds a loader for nothing. */}
       <img
         src="/ais-symbol-blue.png"
-        alt="KTH AI Society"
+        alt={alt}
         data-testid="brand-mark-light"
         className="size-[32px] shrink-0 object-contain dark:hidden"
       />
       {/* biome-ignore lint/performance/noImgElement: a fixed 32px mark; next/image adds a loader for nothing. */}
       <img
         src="/ais-symbol-white.png"
-        alt="KTH AI Society"
+        alt={alt}
         data-testid="brand-mark-dark"
         className="hidden size-[32px] shrink-0 object-contain dark:block"
       />

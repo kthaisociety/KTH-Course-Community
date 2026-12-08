@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 type Props = {
   /**
    * A plain string gets the brand's two-tone treatment — see `AccentTitle`. A
-   * node is drawn as given, for the page whose title is a person's name.
+   * node is drawn as given, which is how `/profile` passes the reader's name.
    */
   title: ReactNode;
   /** Omitted entirely when there is nothing to say — the artboard renders no empty line. */
@@ -21,22 +21,25 @@ type Props = {
 };
 
 /**
- * A page title in the brand's two tones: the first word in ink, the rest in
- * `--cc-brand`. "Taken courses", "My Page", "Study plan".
+ * A two-word page title in the brand's two tones: the first word in ink, the
+ * second in `--cc-brand`. "Taken courses", "My Page", "Study plan".
  *
  * `docs/design_ref/2026-12-08/rebrand/c.css` draws it as `.pg-title` with an
- * `.acc` span. The split is on the first space so a caller passes the title it
- * already has, and a one-word title ("Collections") stays one colour rather
- * than turning entirely blue. A screen reader hears one string either way: the
- * accent is a `span` inside the heading, not a second element.
+ * `.acc` span, and `docs/design_ref/2026-12-08/README.md` states the rule for
+ * exactly two words. Anything else is left in one colour: a one-word title
+ * ("Collections") would otherwise have nothing to contrast with, and a longer
+ * one ("About & contact") would turn mostly blue. A screen reader hears one
+ * string either way — the accent is a `span` inside the heading.
+ *
+ * This is for titles the app wrote. A person's name is two words too, and a
+ * surname is not an accent: pass a name as a node, which is drawn as given.
  */
 export function AccentTitle({ children }: { children: string }) {
-  const space = children.indexOf(" ");
-  if (space === -1) return children;
+  const words = children.trim().split(/\s+/);
+  if (words.length !== 2) return children;
   return (
     <>
-      {children.slice(0, space)}{" "}
-      <span className="text-cc-brand">{children.slice(space + 1)}</span>
+      {words[0]} <span className="text-cc-brand">{words[1]}</span>
     </>
   );
 }

@@ -79,7 +79,7 @@ export function NewCollectionDialog({
         className="cc-theme w-[440px] max-w-[calc(100vw-2rem)] gap-0 rounded-[4px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
       >
         <div className="flex items-center justify-between gap-3">
-          <DialogTitle className="font-semibold text-[18px]">
+          <DialogTitle className="font-normal font-serif tracking-[-0.02em] text-[18px]">
             New collection
           </DialogTitle>
           <button
@@ -142,7 +142,7 @@ export function NewCollectionDialog({
                       aria-hidden
                       className={`flex size-4 flex-none items-center justify-center rounded-[4px] border ${
                         checked
-                          ? "border-cc-brand bg-cc-brand text-cc-btn-fg"
+                          ? "border-cc-btn bg-cc-btn text-cc-btn-fg"
                           : "border-cc-rule3"
                       }`}
                     >

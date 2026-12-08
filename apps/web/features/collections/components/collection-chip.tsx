@@ -95,7 +95,7 @@ export function CollectionChip({
         </span>
       )}
 
-      <span className="pointer-events-none font-mono text-[11px] text-cc-dim2">
+      <span className="pointer-events-none font-mono text-[11px] text-cc-dim">
         {collection.courseCodes.length}
       </span>
 

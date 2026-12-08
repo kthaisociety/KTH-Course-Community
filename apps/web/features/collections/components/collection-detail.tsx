@@ -138,7 +138,7 @@ export function CollectionDetail({
               className="box-border h-[34px] rounded-[4px] border border-cc-brand bg-cc-surface px-2.5 font-semibold text-[20px] text-cc-ink outline-none"
             />
           ) : (
-            <h2 className="m-0 font-semibold text-[21px] tracking-[-0.015em]">
+            <h2 className="m-0 font-normal font-serif text-[21px] tracking-[-0.02em]">
               {collection.name}
             </h2>
           )}

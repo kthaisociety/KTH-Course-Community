@@ -652,7 +652,7 @@ export function StudyPlan() {
         <div className="mx-auto flex max-w-[620px] flex-col gap-5 px-5 py-8 @3xl/shell:py-12">
           <div>
             <h2 className="font-normal font-serif text-[26px] text-cc-ink leading-[1.15] tracking-[-0.02em]">
-              <AccentTitle>Plan your studies</AccentTitle>
+              Plan your studies
             </h2>
             <p className="mt-1.5 text-[13.5px] text-cc-muted leading-relaxed">
               Pick your programme and intake. Your plan starts from its
@@ -738,9 +738,17 @@ export function StudyPlan() {
               className="max-w-full"
             >
               <span className="truncate">
-                {summary
-                  ? `${setup.continuation ? `${setup.programme} → ` : ""}${summary.code} · ${summary.nameEn}`
-                  : setup.programme}
+                {summary ? (
+                  <>
+                    {setup.continuation ? `${setup.programme} → ` : ""}
+                    <span className="font-mono text-[0.92em]">
+                      {summary.code}
+                    </span>
+                    {` · ${summary.nameEn}`}
+                  </>
+                ) : (
+                  setup.programme
+                )}
               </span>
             </StatusPill>
             <StatusPill tone="neutral">
@@ -1144,8 +1152,10 @@ export function StudyPlan() {
       </div>
 
       <Dialog open={editing} onOpenChange={setEditing}>
-        <DialogContent className="scrollbar-subtle max-h-[90dvh] overflow-y-auto sm:max-w-[560px]">
-          <DialogTitle>Plan settings</DialogTitle>
+        <DialogContent className="scrollbar-subtle max-h-[90dvh] rounded-[4px] overflow-y-auto sm:max-w-[560px]">
+          <DialogTitle className="font-normal font-serif tracking-[-0.02em]">
+            Plan settings
+          </DialogTitle>
           <DialogDescription>
             Changing these keeps every course you placed where it is.
           </DialogDescription>

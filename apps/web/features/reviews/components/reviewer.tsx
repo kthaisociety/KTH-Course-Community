@@ -186,7 +186,7 @@ export function Reviewer({
           <p className="m-0 font-semibold text-[11px] text-cc-warn-ink uppercase tracking-[0.09em]">
             Quick review
           </p>
-          <h2 className="m-0 mt-[7px] font-semibold text-[19px] leading-[1.25]">
+          <h2 className="m-0 mt-[7px] font-normal font-serif tracking-[-0.02em] text-[19px] leading-[1.25]">
             One card per course
           </h2>
           <p className="m-0 mt-2 max-w-[560px] text-[13.5px] text-cc-muted leading-[1.5]">
@@ -281,7 +281,7 @@ export function Reviewer({
             <span className="inline-flex size-11 items-center justify-center rounded-full bg-cc-success-tint text-cc-success-ink">
               <Check size={22} strokeWidth={2.2} aria-hidden />
             </span>
-            <h3 className="m-0 mt-3.5 font-semibold text-[21px] tracking-[-0.01em]">
+            <h3 className="m-0 mt-3.5 font-normal font-serif text-[21px] tracking-[-0.02em]">
               {savedCount === 0
                 ? "Nothing reviewed this round"
                 : savedCount === 1

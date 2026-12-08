@@ -134,7 +134,7 @@ export function AddTakenCourseDialog({
             <p className="m-0 font-medium font-mono text-[11px] text-cc-brand uppercase">
               Add missing course
             </p>
-            <DialogTitle className="mt-[7px] font-semibold text-[19px] leading-[1.25]">
+            <DialogTitle className="mt-[7px] font-normal font-serif tracking-[-0.02em] text-[19px] leading-[1.25]">
               Add a course by hand
             </DialogTitle>
           </div>

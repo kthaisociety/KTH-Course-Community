@@ -116,8 +116,10 @@ export function CourseBar({
               ? "border-cc-brand/35"
               : "border-cc-rule2",
         selected && "ring-[3px] ring-cc-focus/35",
-        continuesLeft && "rounded-l-[4px]",
-        continuesRight && "rounded-r-[4px]",
+        // A squared side says the course runs on into the neighbouring period.
+        // The corner is 4px now, so "squarer than the rest" has to be none.
+        continuesLeft && "rounded-l-none",
+        continuesRight && "rounded-r-none",
         className,
       )}
     >

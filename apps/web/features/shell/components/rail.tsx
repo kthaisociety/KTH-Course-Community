@@ -71,7 +71,8 @@ export const NAV: readonly NavItem[] = [
     icon: CircleCheck,
     strokeWidth: 1.8,
   },
-  // Not on the artboard yet: the study plan postdates the 2026-09-06 export.
+  // Drawn in `docs/design_ref/2026-12-08/rebrand/C-App.dc.html` only: the
+  // carried-over artboards predate the study plan.
   { href: "/plan", label: "Study plan", icon: CalendarRange, strokeWidth: 2 },
 ];
 
@@ -152,7 +153,12 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
               />
               <span className="flex-1">{item.label}</span>
               {item.href === "/saved" && savedCount > 0 ? (
-                <span className="rounded-[9px] bg-cc-rail-active px-[7px] py-px font-medium font-mono text-[11px]">
+                <span
+                  className={cn(
+                    "rounded-[9px] px-[7px] py-px font-medium font-mono text-[11px]",
+                    !active && "bg-cc-rail-active",
+                  )}
+                >
                   {savedCount}
                 </span>
               ) : null}
@@ -165,7 +171,7 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
         <Link
           href="/about"
           onClick={onDismiss}
-          className={cn(LINK, "text-cc-rail-muted")}
+          className={cn(LINK, "text-cc-rail-muted hover:text-cc-rail-fg")}
         >
           <BookOpen
             size={16}
