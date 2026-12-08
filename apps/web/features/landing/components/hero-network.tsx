@@ -500,7 +500,7 @@ function draw(scene: Scene) {
  * header.
  *
  * The hero is a crop of a bigger network on every side — the artboard says so
- * itself, `docs/design_ref/2026-09-06/Course Community - Landing.dc.html`
+ * itself, `docs/design_ref/2026-12-08/Course Community - Landing.dc.html`
  * `layoutViz`: "edges and signals cross the edges". On three sides that reads
  * as continuation. On the fourth the canvas ends at the header's bottom rule,
  * and a line cut there reads as passing *behind* the navigation bar instead.

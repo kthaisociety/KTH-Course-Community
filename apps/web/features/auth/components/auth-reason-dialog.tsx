@@ -57,7 +57,7 @@ const REASONS: Record<
   },
   /**
    * The Taken Courses gate. Its kicker and title are the artboard's own —
-   * `docs/design_ref/2026-09-06/Course Community - Taken Courses.dc.html`
+   * `docs/design_ref/2026-12-08/Course Community - Taken Courses.dc.html`
    * draws "ONE STEP LEFT" over "Sign in to keep this list", and puts the second
    * of those on the confirm button that opens this. The body is the artboard's
    * `authReturnLine` for a reader who has rows waiting.

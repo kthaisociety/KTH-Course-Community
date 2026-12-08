@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study plan, dark</title>
+<script src="../support.js"></script>
+<link rel="stylesheet" href="c.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sym{display:inline-block;aspect-ratio:1/1;background:currentColor;-webkit-mask:url(assets/symbol_thin.png) center/contain no-repeat;mask:url(assets/symbol_thin.png) center/contain no-repeat}
+.ais-lockup{display:inline-block;aspect-ratio:1445/297;background:currentColor;-webkit-mask:url(assets/lockup_mask.png) left center/contain no-repeat;mask:url(assets/lockup_mask.png) left center/contain no-repeat}
+</style>
+</helmet>
+<dc-import name="C-App" screen="plan" theme="dark" hint-size="100%,960px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

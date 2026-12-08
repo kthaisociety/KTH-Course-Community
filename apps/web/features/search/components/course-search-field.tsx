@@ -21,7 +21,7 @@ type Props = {
  * The bar a course is searched from — Explore's, and the catalogue search
  * inside "Add a course by hand".
  *
- * From `docs/design_ref/2026-09-06/Course Community - Explore.dc.html`. The
+ * From `docs/design_ref/2026-12-08/Course Community - Explore.dc.html`. The
  * modal in `Course Community - Taken Courses.dc.html` draws its own bar a
  * hair tighter (9px radius, 13px padding, 13.5px text); this renders Explore's
  * measurements in both places. They are one control to the reader — the same

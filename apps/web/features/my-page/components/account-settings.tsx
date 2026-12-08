@@ -55,7 +55,7 @@ type Props = {
 };
 
 /**
- * The Settings tab — `docs/design_ref/2026-09-06/Course Community - My Page.dc.html`,
+ * The Settings tab — `docs/design_ref/2026-12-08/Course Community - My Page.dc.html`,
  * the `isSettings` branch.
  *
  * Three of its four panels needed the schema consulted before they could be

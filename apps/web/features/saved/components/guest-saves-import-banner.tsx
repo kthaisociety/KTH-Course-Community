@@ -18,7 +18,7 @@ type Props = {
  * The hand-off from browser to account, above the saved list.
  *
  * Four rows, one at a time, from
- * `docs/design_ref/2026-09-06/Course Community - Saved.dc.html`: the
+ * `docs/design_ref/2026-12-08/Course Community - Saved.dc.html`: the
  * offer (`pendingImport`), and the three `aria-live` results above it —
  * `importRunning`, `importDone`, `importDupes`.
  *

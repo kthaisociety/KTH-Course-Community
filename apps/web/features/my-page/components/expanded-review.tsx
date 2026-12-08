@@ -52,7 +52,7 @@ function Card({ children }: { children: React.ReactNode }) {
  * state, and it is the review editor every other surface writes a review in.
  *
  * The header band is the one
- * `docs/design_ref/2026-09-06/Course Community - My Page.dc.html:211` draws for
+ * `docs/design_ref/2026-12-08/Course Community - My Page.dc.html:211` draws for
  * its `isDetail` branch, and the band is all this keeps of that branch: the
  * review no longer takes the whole tab, so the columns and the reviews the
  * reader upvoted stay where they were. ADR 0010 records that choice, and that

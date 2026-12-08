@@ -36,7 +36,7 @@ const SKELETON_KEYS = ["s0", "s1", "s2"] as const;
 /**
  * The viewer's saved courses.
  *
- * From `docs/design_ref/2026-09-06/Course Community - Saved.dc.html`. Four things
+ * From `docs/design_ref/2026-12-08/Course Community - Saved.dc.html`. Four things
  * about it are worth knowing before changing anything here.
  *
  * **It hosts the workspace pane, so its cards ramp.** The artboard imports the

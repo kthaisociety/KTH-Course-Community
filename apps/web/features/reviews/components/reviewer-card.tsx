@@ -82,7 +82,7 @@ export interface ReviewerCardProps {
 
 /**
  * One course's card in the fast-track reviewer —
- * `docs/design_ref/2026-09-06/Course Community - Taken Courses.dc.html`, its
+ * `docs/design_ref/2026-12-08/Course Community - Taken Courses.dc.html`, its
  * `revActive` branch.
  *
  * The card is presentation and nothing else. It edits a `ReviewAnswers` and hands

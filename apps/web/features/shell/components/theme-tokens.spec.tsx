@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
  *
  * Two things are guarded here, and neither can be caught by rendering anything.
  *
- * **Parity.** `docs/design_ref/2026-09-06/cc-theme.css` is the single definition of
+ * **Parity.** `docs/design_ref/2026-12-08/cc-theme.css` is the single definition of
  * both palettes; the `:root` and `.dark` blocks are a mirror of it. A mirror
  * nobody checks drifts, and #127 §2 exists because one did. So every `--cc-*`
  * token is compared value for value, in both themes and in both directions — a
@@ -34,7 +34,7 @@ const globals = readFileSync(
   "utf8",
 );
 const design = readFileSync(
-  path.resolve(here, "../../../../../docs/design_ref/2026-09-06/cc-theme.css"),
+  path.resolve(here, "../../../../../docs/design_ref/2026-12-08/cc-theme.css"),
   "utf8",
 );
 
@@ -104,21 +104,13 @@ function ccNameFor(designToken: string): string {
  *   write `#9dbfe4` inline for it (the Workspace Pane artboard, and four others
  *   that reuse the hex for other things) and no export has ever given it a
  *   name. It is named here rather than derived with `color-mix` so the
- *   derivation cannot silently re-resolve when `--cc-btn` moves; see
+ *   derivation cannot silently re-resolve when `--cc-bar` moves; see
  *   `globals.css`. Its dark value is the one `--cc-*` value
  *   in `globals.css` chosen locally, because the artboards hardcode the light
  *   hex in both themes. When an export names it, delete this entry and the
  *   parity check picks it up.
- * - `--cc-rail-btn`, `--cc-rail-btn-fg` — the rail's "Sign up". `cc-theme.css`
- *   names neither, and the artboards disagree: six write `#8bb3ef`/`#0a2449`
- *   inline, Landing:151 writes `#fff`/`#12417f`. Settled per theme, so the two
- *   blocks differ. When an export names them, delete this entry.
  */
-const UNNAMED_BY_THE_DESIGN = new Set([
-  "--cc-applied",
-  "--cc-rail-btn",
-  "--cc-rail-btn-fg",
-]);
+const UNNAMED_BY_THE_DESIGN = new Set(["--cc-applied"]);
 
 const PALETTES = [
   { theme: "light", ours: ":root", theirs: ":root" },
@@ -174,10 +166,11 @@ describe("the shadcn primitives", () => {
 
   /**
    * The tokens that honestly have no `--cc-*` counterpart, each with its reason
-   * recorded in `globals.css` beside it: the radius is a length, `--chart-*` is
-   * a categorical scale the design never drew and nothing consumes, and the
-   * rail is the one surface the design paints in plain white at alpha because
-   * there is no `--cc-rail-fg`.
+   * recorded in `globals.css` beside it: the radius is a length, and
+   * `--chart-*` is a categorical scale the design never drew and nothing
+   * consumes. The rail family used to be on this list, painted in plain white
+   * at alpha; the 2026-12-08 export names `--railFg` and its siblings, so
+   * `--sidebar-*` are aliases like everything else.
    */
   const LITERALS = new Set([
     "--radius",
@@ -186,12 +179,6 @@ describe("the shadcn primitives", () => {
     "--chart-3",
     "--chart-4",
     "--chart-5",
-    "--sidebar-foreground",
-    "--sidebar-primary",
-    "--sidebar-accent",
-    "--sidebar-accent-foreground",
-    "--sidebar-border",
-    "--sidebar-ring",
   ]);
 
   it("are aliases onto Course Community tokens, not a second palette", () => {
@@ -224,7 +211,13 @@ describe("the shadcn primitives", () => {
       "--input",
       "--ring",
       "--sidebar",
+      "--sidebar-foreground",
+      "--sidebar-primary",
       "--sidebar-primary-foreground",
+      "--sidebar-accent",
+      "--sidebar-accent-foreground",
+      "--sidebar-border",
+      "--sidebar-ring",
     ]) {
       expect(root.get(token), token).toMatch(/^var\(--cc-[\w-]+\)$/);
     }

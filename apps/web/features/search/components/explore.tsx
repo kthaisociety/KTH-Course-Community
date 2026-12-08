@@ -15,7 +15,7 @@ import { CourseSearchField } from "./course-search-field";
  * Explore: the search-and-browse workspace, and the app's front door to the
  * catalogue.
  *
- * From `docs/design_ref/2026-09-06/Course Community - Explore.dc.html`. Three things
+ * From `docs/design_ref/2026-12-08/Course Community - Explore.dc.html`. Three things
  * about it are worth knowing before changing anything here:
  *
  * - **It hands the course card its collapse ramp.** `useWorkspaceHost` measures
@@ -369,7 +369,7 @@ const PAGER_BUTTON_CLASS =
 /**
  * The artboard's pager: Previous, the page it is on, Next.
  *
- * `docs/design_ref/2026-09-06/Course Community - Explore.dc.html`
+ * `docs/design_ref/2026-12-08/Course Community - Explore.dc.html`
  * draws exactly this — a 34px
  * pill either side of a `--muted` label, centred with a 14px gap, each pill
  * `--ink` when it can be used and `--dim2` when it cannot. Two things here are
@@ -594,7 +594,7 @@ function ResultsSkeleton() {
  *
  * The narrow layout keeps the compact chip it was drawn as rather than becoming
  * a full-width field: `Course Community - Mobile Preview.dc.html` in
- * `docs/design_ref/2026-09-06/` draws Explore's search block as the bar alone,
+ * `docs/design_ref/2026-12-08/` draws Explore's search block as the bar alone,
  * so a filter that reads as a chip beside "Clear filters" is the smallest thing
  * that can sit under it without competing with it.
  *
