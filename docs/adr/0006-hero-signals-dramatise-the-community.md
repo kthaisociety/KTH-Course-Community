@@ -10,7 +10,7 @@ this closes.
 
 ## Context
 
-`docs/design_ref/2026-09-06/Course Community - Landing.dc.html` specifies a live
+`docs/design_ref/2026-12-08/Course Community - Landing.dc.html` specifies a live
 hero: nodes drifting inside a small box around their own position, signals
 travelling along edges, and a click fanning one out along every edge a node has
 (`burst`, :1140, "A student passing their recommendation to everyone they are

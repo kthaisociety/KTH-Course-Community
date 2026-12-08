@@ -50,13 +50,14 @@ function Switch({
           ## The colours are `--cc-*`, so callers pass nothing
 
           `bg-primary` / `bg-input` are shadcn's tokens and are not this app's.
-          The track is the artboard's own pair — `--cc-btn` filled, `--cc-rule3`
+          The track is the artboard's own pair — `--cc-bar` filled (a switch's
+          "on" track is a fill, not a button, so not `--cc-btn`), `--cc-rule3`
           empty — and the thumb is `--cc-surface` rather than `--background`, so
-          it stays the panel's white against the page's cream. That is the
+          it stays the panel's own surface against the page. That is the
           switch `transcript-drop-zone.tsx` had hand-rolled beside this one;
           there is now one switch in the app and it is this.
         */
-        "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent p-[2px] transition-all outline-none group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=default]:h-[24px] data-[size=default]:w-[42px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-[state=checked]:bg-cc-btn data-[state=unchecked]:bg-cc-rule3 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent p-[2px] transition-all outline-none group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=default]:h-[24px] data-[size=default]:w-[42px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-[state=checked]:bg-cc-bar data-[state=unchecked]:bg-cc-rule3 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
       {...props}

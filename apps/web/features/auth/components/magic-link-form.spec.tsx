@@ -48,14 +48,14 @@ async function send(address: string) {
 describe("MagicLinkForm", () => {
   // The "Controls" row of
   // `docs/design_ref/2026-12-08/Course Community - Design System.dc.html`: a
-  // field is 40px at a 10px radius, a primary button 38px at 9px. Both were
-  // shadcn's 32px at 10px.
+  // field is 40px, a primary button 38px, both at the rebrand's 4px radius
+  // (`docs/design_ref/2026-12-08/rebrand/c.css`). Both were shadcn's 32px.
   describe("control metrics", () => {
     it("gives the address the design's field", () => {
       render(<MagicLinkForm />);
       expect(field()).toHaveClass(
         "h-10",
-        "rounded-[10px]",
+        "rounded-[4px]",
         "border-cc-rule3",
         "bg-cc-surface",
         "text-[14px]",
@@ -66,7 +66,7 @@ describe("MagicLinkForm", () => {
       render(<MagicLinkForm />);
       expect(submit()).toHaveClass(
         "h-[38px]",
-        "rounded-[9px]",
+        "rounded-[4px]",
         "bg-cc-btn",
         "text-cc-btn-fg",
         "text-[13.5px]",

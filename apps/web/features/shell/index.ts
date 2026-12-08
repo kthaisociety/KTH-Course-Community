@@ -1,4 +1,5 @@
 export { AppShell } from "./components/app-shell";
+export { BrandLogo } from "./components/brand-logo";
 export { PageColumn } from "./components/page-column";
 export { AccentTitle, PageHeader } from "./components/page-header";
 export { NAV } from "./components/rail";

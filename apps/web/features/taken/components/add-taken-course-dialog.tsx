@@ -127,11 +127,11 @@ export function AddTakenCourseDialog({
     <Dialog open={open} onOpenChange={(next) => !next && close()}>
       <DialogContent
         showCloseButton={false}
-        className="cc-theme w-[560px] max-w-[calc(100vw-2rem)] gap-0 rounded-[14px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
+        className="cc-theme w-[560px] max-w-[calc(100vw-2rem)] gap-0 rounded-[4px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
       >
         <div className="flex items-start justify-between gap-3.5">
           <div>
-            <p className="m-0 font-semibold text-[11px] text-cc-brand uppercase tracking-[0.06em]">
+            <p className="m-0 font-medium font-mono text-[11px] text-cc-brand uppercase">
               Add missing course
             </p>
             <DialogTitle className="mt-[7px] font-semibold text-[19px] leading-[1.25]">
@@ -143,7 +143,7 @@ export function AddTakenCourseDialog({
             onClick={close}
             disabled={isSaving}
             aria-label="Cancel"
-            className="flex size-7 flex-none cursor-pointer items-center justify-center rounded-[7px] text-[18px] text-cc-dim leading-none hover:bg-cc-pill disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex size-7 flex-none cursor-pointer items-center justify-center rounded-[4px] text-[18px] text-cc-dim leading-none hover:bg-cc-pill disabled:cursor-not-allowed disabled:opacity-50"
           >
             ×
           </button>
@@ -175,7 +175,7 @@ export function AddTakenCourseDialog({
         </div>
 
         {picked === null && debounced.trim() !== "" ? (
-          <div className="mt-2 overflow-hidden rounded-[10px] border border-cc-rule">
+          <div className="mt-2 overflow-hidden rounded-[4px] border border-cc-rule">
             {search.isPending ? (
               <p className="m-0 bg-cc-pg px-3.5 py-[13px] text-[13px] text-cc-muted">
                 Searching…
@@ -205,7 +205,7 @@ export function AddTakenCourseDialog({
                         }}
                         className="flex w-full cursor-pointer items-center gap-[11px] border-cc-rule border-b px-3 py-2.5 text-left last:border-b-0 hover:bg-cc-pill disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:bg-transparent"
                       >
-                        <span className="w-[74px] flex-none font-medium font-mono text-[12.5px] text-cc-brand">
+                        <span className="w-[74px] flex-none font-medium font-mono text-[11.5px] text-cc-brand">
                           {course.courseCode}
                         </span>
                         <span className="min-w-0 flex-1 truncate text-[13.5px]">
@@ -227,8 +227,8 @@ export function AddTakenCourseDialog({
 
         {picked ? (
           <>
-            <div className="mt-3.5 flex items-center gap-[11px] rounded-[10px] bg-cc-pill px-3 py-2.5">
-              <span className="font-medium font-mono text-[12.5px] text-cc-brand">
+            <div className="mt-3.5 flex items-center gap-[11px] rounded-[4px] bg-cc-pill px-3 py-2.5">
+              <span className="font-medium font-mono text-[11.5px] text-cc-brand">
                 {picked.courseCode}
               </span>
               <span className="min-w-0 flex-1 truncate text-[13.5px]">
@@ -274,7 +274,7 @@ export function AddTakenCourseDialog({
                   onChange={(event) =>
                     setYear(event.target.value.replace(/\D/g, "").slice(0, 4))
                   }
-                  className="mt-1.5 box-border h-[34px] w-full rounded-[8px] border border-cc-rule3 bg-cc-surface px-[11px] text-[13px] text-cc-ink tabular-nums outline-none aria-invalid:border-cc-danger"
+                  className="mt-1.5 box-border h-[34px] w-full rounded-[4px] border border-cc-rule3 bg-cc-surface px-[11px] text-[13px] text-cc-ink tabular-nums outline-none aria-invalid:border-cc-danger"
                 />
                 {yearInvalid ? (
                   <p
@@ -320,7 +320,7 @@ export function AddTakenCourseDialog({
               type="button"
               onClick={close}
               disabled={isSaving}
-              className="flex h-[38px] cursor-pointer items-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink hover:border-cc-hov disabled:cursor-not-allowed disabled:opacity-55"
+              className="flex h-[38px] cursor-pointer items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink hover:border-cc-hov disabled:cursor-not-allowed disabled:opacity-55"
             >
               Cancel
             </button>
@@ -328,7 +328,7 @@ export function AddTakenCourseDialog({
               type="button"
               onClick={() => void submit()}
               disabled={picked === null || yearInvalid || isSaving}
-              className="flex h-[38px] cursor-pointer items-center rounded-[9px] bg-cc-btn px-4 font-semibold text-[13px] text-cc-btn-fg hover:opacity-[0.88] disabled:cursor-not-allowed disabled:opacity-55"
+              className="flex h-[38px] cursor-pointer items-center rounded-[4px] bg-cc-btn px-4 font-semibold text-[13px] text-cc-btn-fg hover:opacity-[0.88] disabled:cursor-not-allowed disabled:opacity-55"
             >
               {isSaving ? "Adding…" : "Add course"}
             </button>
@@ -353,7 +353,7 @@ function Chip({
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`flex h-[34px] cursor-pointer items-center rounded-[8px] border px-3 text-[13px] tabular-nums hover:border-cc-brand ${
+      className={`flex h-[34px] cursor-pointer items-center rounded-[4px] border px-3 text-[13px] tabular-nums hover:border-cc-brand ${
         on
           ? "border-cc-brand bg-cc-pill font-semibold text-cc-brand"
           : "border-cc-rule3 bg-cc-surface font-medium text-cc-muted"

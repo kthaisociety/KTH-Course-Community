@@ -113,9 +113,11 @@ const SKELETON_KEYS = ["s0", "s1", "s2"] as const;
  * had this page hold the same height *blank* above its row so the two tab
  * strips started level. The band now fills it. The token keeps its derivation
  * and stops meaning "the height Saved reserves"; on both pages it now means
- * "the height of the band". Measured on a 1920px viewport: `PageHeader` ends at
- * y=155 on both routes, the band runs 155→229, and both pages' workspace panes
- * start at y=229.
+ * "the height of the band". Measured on a 1920px viewport before the rebrand
+ * grew `PageHeader`'s title to 40px: it ended at y=155 on both routes, the band
+ * ran 155→229 and both pages' workspace panes started at y=229. The taller
+ * title moves all three down by about 12px (to roughly 167, 167→241, 241); the
+ * 74px band and the shared start line are flow, so they hold.
  *
  * ### The band does not take the rail correction
  *
@@ -397,7 +399,7 @@ export function Saved({ openCollectionId = null, openCourse = null }: Props) {
               {isLoading ? (
                 SKELETON_KEYS.map((key) => <CardSkeleton key={key} />)
               ) : savedCourseCodes.length === 0 ? (
-                <div className="rounded-[11px] border border-cc-rule bg-cc-surface p-6 text-center">
+                <div className="rounded-[4px] border border-cc-rule bg-cc-surface p-6 text-center">
                   <div className="font-semibold text-[14.5px]">
                     No saved courses yet
                   </div>
@@ -407,7 +409,7 @@ export function Saved({ openCollectionId = null, openCourse = null }: Props) {
                   <button
                     type="button"
                     onClick={() => router.push("/search")}
-                    className="mx-auto mt-[13px] flex h-[34px] w-max cursor-pointer items-center rounded-[9px] bg-cc-btn px-3.5 font-semibold text-[13px] text-cc-btn-fg hover:opacity-90"
+                    className="mx-auto mt-[13px] flex h-[34px] w-max cursor-pointer items-center rounded-[4px] bg-cc-btn px-3.5 font-semibold text-[13px] text-cc-btn-fg hover:opacity-90"
                   >
                     Explore courses
                   </button>
@@ -420,7 +422,7 @@ export function Saved({ openCollectionId = null, openCourse = null }: Props) {
                     // artboard's own `aria-live` note asks for. It says the courses
                     // are still saved, because they are: nothing here unsaves
                     // anything.
-                    <output className="block rounded-[9px] border border-cc-danger/40 bg-cc-surface px-[13px] py-[9px] text-[12.5px] text-cc-danger">
+                    <output className="block rounded-[4px] border border-cc-danger/40 bg-cc-surface px-[13px] py-[9px] text-[12.5px] text-cc-danger">
                       {unreadable === 1
                         ? "1 saved course could not be loaded. It is still saved — reload to try again."
                         : `${unreadable} saved courses could not be loaded. They are still saved — reload to try again.`}
@@ -515,7 +517,7 @@ function CardSkeleton() {
   return (
     <div
       aria-hidden
-      className="h-[236px] animate-pulse rounded-[11px] border border-cc-rule bg-cc-surface"
+      className="h-[236px] animate-pulse rounded-[4px] border border-cc-rule bg-cc-surface"
     />
   );
 }

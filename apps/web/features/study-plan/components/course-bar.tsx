@@ -105,8 +105,8 @@ export function CourseBar({
       title={`${status}${item.pace ? ` · ${item.pace} % pace` : ""}`}
       style={{ gridColumn: `${col} / span ${span}` }}
       className={cn(
-        "group relative flex min-h-[76px] cursor-grab flex-col gap-1.5 self-start rounded-[12px] border bg-cc-surface px-3 py-2.5 text-left outline-none transition-[box-shadow,border-color,transform] duration-150 active:cursor-grabbing",
-        "hover:-translate-y-px hover:shadow-[0_8px_20px_-12px_rgba(20,30,45,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        "group relative flex min-h-[76px] cursor-grab flex-col gap-1.5 self-start rounded-[4px] border bg-cc-surface px-3 py-2.5 text-left outline-none transition-[border-color,transform] duration-150 active:cursor-grabbing",
+        "hover:-translate-y-px motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         "focus-visible:ring-[3px] focus-visible:ring-cc-focus/40",
         item.status === "not-passed"
           ? "border-cc-danger-tint-border border-dashed"
@@ -122,7 +122,7 @@ export function CourseBar({
       )}
     >
       <span className="flex min-h-[19px] items-center justify-between gap-2">
-        <span className="truncate font-mono text-[11.5px] text-cc-brand">
+        <span className="truncate font-mono text-[11px] text-cc-brand">
           {item.code}
         </span>
         {pill}

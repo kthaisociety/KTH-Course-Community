@@ -18,12 +18,13 @@ import { MAX_REVIEW_SCORE, MIN_REVIEW_SCORE } from "@/types";
  *    is the one thing the score decision was most specific about;
  * 2. `aria-hidden` versus `aria-hidden="true"`, which is nothing;
  * 3. **the panel filled the track with `var(--cc-warn-btn)` and the card with
- *    `--cc-btn`.** `Workspace Pane.dc.html` and `Taken Courses.dc.html` both
- *    draw it `background:var(--btn)`, so the card was right. In light the two
- *    tokens happen to hold the same `#1751a6` and nothing showed; in dark
- *    `--cc-warn-btn` is `#dfa53c`, so the pane drew an amber slider where the
- *    design says blue. A duplicate that is only wrong in one theme is why this
- *    kind of copy survives review.
+ *    `--cc-btn`.** In light the two tokens happen to hold the same `#1751a6`
+ *    and nothing showed; in dark `--cc-warn-btn` is a different colour, so the
+ *    pane drew a different slider from the card. A duplicate that is only wrong
+ *    in one theme is why this kind of copy survives review. The track is now
+ *    `--cc-bar`, not `--cc-btn`: it is a meter fill, not a button, and dark
+ *    Brand Blue under `--cc-btn` is 2.6:1 on the page while `--cc-bar` is the
+ *    `#8bb3ef` tint (`docs/design_ref/2026-12-08/README.md`, "Dark").
  *
  * It lives in `features/reviews` and not in `pane-parts.tsx` because the score
  * belongs to reviews, and because the dependency only runs one way:
@@ -40,7 +41,7 @@ export const UNSET_FILL = "var(--cc-rule3)";
 /** The small tinted chip that carries a value, or "Not set". */
 export function ValuePill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="flex-none rounded-full bg-cc-pill px-[9px] py-0.5 font-semibold text-[12px] text-cc-brand tabular-nums">
+    <span className="flex-none rounded-full bg-cc-pill px-[9px] py-0.5 font-medium font-mono text-[11.5px] text-cc-brand tabular-nums">
       {children}
     </span>
   );
@@ -80,7 +81,7 @@ export function ScoreSlider({
       </div>
       <div className="relative flex h-[22px] items-center">
         <div className="h-2 w-full overflow-hidden rounded-[4px] bg-cc-pill">
-          <div className="h-full bg-cc-btn" style={{ width: `${percent}%` }} />
+          <div className="h-full bg-cc-bar" style={{ width: `${percent}%` }} />
         </div>
         {value !== null && (
           <div

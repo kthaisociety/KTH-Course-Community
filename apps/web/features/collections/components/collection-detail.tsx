@@ -60,10 +60,10 @@ type Props = {
 };
 
 const ACTION_BUTTON =
-  "flex h-8 cursor-pointer items-center rounded-[8px] border border-cc-rule3 bg-cc-surface px-[11px] font-medium text-[12.5px] text-cc-ink hover:border-cc-hov";
+  "flex h-8 cursor-pointer items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-[11px] font-medium text-[12.5px] text-cc-ink hover:border-cc-hov";
 
 const MOVE_BUTTON =
-  "flex size-[26px] cursor-pointer items-center justify-center rounded-[7px] border border-cc-rule3 bg-cc-surface text-cc-dim hover:border-cc-hov hover:text-cc-brand disabled:cursor-default disabled:opacity-35 disabled:hover:border-cc-rule3 disabled:hover:text-cc-dim";
+  "flex size-[26px] cursor-pointer items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-surface text-cc-dim hover:border-cc-hov hover:text-cc-brand disabled:cursor-default disabled:opacity-35 disabled:hover:border-cc-rule3 disabled:hover:text-cc-dim";
 
 /**
  * One open collection: its name, its courses in stored order, and everything
@@ -135,7 +135,7 @@ export function CollectionDetail({
               onChange={(event) => renaming.change(event.target.value)}
               onBlur={renaming.commit}
               onKeyDown={renaming.onKeyDown}
-              className="box-border h-[34px] rounded-[8px] border border-cc-brand bg-cc-surface px-2.5 font-semibold text-[20px] text-cc-ink outline-none"
+              className="box-border h-[34px] rounded-[4px] border border-cc-brand bg-cc-surface px-2.5 font-semibold text-[20px] text-cc-ink outline-none"
             />
           ) : (
             <h2 className="m-0 font-semibold text-[21px] tracking-[-0.015em]">
@@ -173,7 +173,7 @@ export function CollectionDetail({
                   ref={addMenu.panelRef}
                   role="menu"
                   aria-label="Add a saved course"
-                  className="scrollbar-subtle absolute top-9 right-0 z-20 box-border max-h-[260px] w-[250px] overflow-auto rounded-[10px] border border-cc-rule2 bg-cc-surface p-[5px] shadow-[0_8px_24px_rgba(20,30,45,.14)]"
+                  className="scrollbar-subtle absolute top-9 right-0 z-20 box-border max-h-[260px] w-[250px] overflow-auto rounded-[4px] border border-cc-rule2 bg-cc-surface p-[5px] shadow-[0_8px_24px_rgba(20,30,45,.14)]"
                 >
                   {addableCourseCodes.map((courseCode) => (
                     <button
@@ -184,9 +184,9 @@ export function CollectionDetail({
                         addMenu.close();
                         onAddCourse(courseCode);
                       }}
-                      className="flex w-full cursor-pointer items-baseline gap-2 rounded-[7px] px-[9px] py-2 text-left text-[12.5px] text-cc-ink2 hover:bg-cc-pill"
+                      className="flex w-full cursor-pointer items-baseline gap-2 rounded-[4px] px-[9px] py-2 text-left text-[12.5px] text-cc-ink2 hover:bg-cc-pill"
                     >
-                      <span className="font-mono text-[11.5px] text-cc-dim">
+                      <span className="font-mono text-[11px] text-cc-dim">
                         {courseCode}
                       </span>
                       <span className="min-w-0 flex-1 truncate">
@@ -202,7 +202,7 @@ export function CollectionDetail({
           <button
             type="button"
             onClick={onDelete}
-            className="flex h-8 cursor-pointer items-center rounded-[8px] border border-cc-danger/35 bg-cc-surface px-[11px] font-medium text-[12.5px] text-cc-danger hover:border-cc-danger/60"
+            className="flex h-8 cursor-pointer items-center rounded-[4px] border border-cc-danger/35 bg-cc-surface px-[11px] font-medium text-[12.5px] text-cc-danger hover:border-cc-danger/60"
           >
             Delete
           </button>
@@ -261,7 +261,7 @@ export function CollectionDetail({
                   ) : (
                     // A course card that has not arrived yet, in the shape
                     // Saved already uses for the same card.
-                    <div className="h-[236px] animate-pulse rounded-[11px] border border-cc-rule bg-cc-surface" />
+                    <div className="h-[236px] animate-pulse rounded-[4px] border border-cc-rule bg-cc-surface" />
                   )}
                 </div>
               </li>

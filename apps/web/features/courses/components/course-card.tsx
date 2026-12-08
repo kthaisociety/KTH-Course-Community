@@ -83,7 +83,7 @@ const MOBILE_GEOMETRY =
   "@max-[440px]:[--card-h:168px] @max-[440px]:[--card-title:15px] @max-[440px]:[--card-gap:7px] @max-[440px]:[--card-pad:12px] @max-[440px]:[--card-rail-w:118px] @max-[440px]:[--card-rail-pad:12px_11px] @max-[440px]:[--card-summary-max:0px] @max-[440px]:[--card-summary-op:0] @max-[440px]:[--card-review-flex:0_0_34px] @max-[440px]:[--card-save-flex:0_0_68px]";
 
 const TAKEN_PILL =
-  "flex h-[26px] flex-none items-center gap-1.5 rounded-[7px] py-0 pr-2 pl-[5px] text-[12px]";
+  "flex h-[26px] flex-none items-center gap-1.5 rounded-[4px] py-0 pr-2 pl-[5px] font-mono text-[12px]";
 
 function takenPillStyle(c: CourseCardModel): CSSProperties {
   return {
@@ -176,7 +176,7 @@ export function CourseCard({
         // The resting border is a custom property, not an inline `border-color`:
         // an inline declaration would outrank the hover class and the card would
         // never light up under the pointer.
-        className={`relative flex h-[var(--card-h)] rounded-[12px] border border-[color:var(--card-border)] bg-cc-surface shadow-[0_1px_2px_rgba(20,30,45,0.05)] transition-[border-color,box-shadow] hover:border-cc-hov hover:shadow-[0_2px_8px_rgba(20,30,45,0.09)] ${MOBILE_GEOMETRY}`}
+        className={`relative flex h-[var(--card-h)] rounded-[4px] border border-[color:var(--card-border)] bg-cc-surface transition-[border-color] hover:border-cc-hov ${MOBILE_GEOMETRY}`}
         style={{ "--card-border": c.borderColor } as CSSProperties}
       >
         <div
@@ -185,8 +185,11 @@ export function CourseCard({
         >
           <div className="flex flex-none items-start justify-between gap-2.5">
             <div className="min-w-0 flex-1">
+              {/* The ramp still runs 15.5 to 17px; the serif title is that scaled
+                  to the 23px `.c-title` of `docs/design_ref/2026-12-08/rebrand/c.css`
+                  at full size, so `card-geometry.ts` stays the one measurement. */}
               <h3
-                className="m-0 font-semibold text-[length:var(--card-title)] text-cc-brand leading-[1.2]"
+                className="m-0 font-normal font-serif text-[length:calc(var(--card-title)*1.35)] text-cc-brand leading-[1.15] tracking-[-0.01em]"
                 style={tween}
                 title={c.title}
               >
@@ -295,7 +298,7 @@ export function CourseCard({
                     <span
                       key={prerequisite.code}
                       title={prerequisite.name}
-                      className="inline-flex h-5 flex-none items-center whitespace-nowrap font-medium font-mono text-[11.5px] text-cc-brand"
+                      className="inline-flex h-5 flex-none items-center whitespace-nowrap font-medium font-mono text-[11px] text-cc-brand"
                       style={{
                         gap: prerequisite.gap,
                         padding: prerequisite.padding,
@@ -334,7 +337,7 @@ export function CourseCard({
               type="button"
               onClick={c.onReview}
               title="Write a review"
-              className="box-border flex h-[34px] min-w-[40px] flex-[var(--card-review-flex)] cursor-pointer items-center justify-center gap-[7px] overflow-hidden rounded-[8px] bg-cc-btn px-[10px] font-medium text-[13px] text-cc-btn-fg hover:opacity-90"
+              className="box-border flex h-[34px] min-w-[40px] flex-[var(--card-review-flex)] cursor-pointer items-center justify-center gap-[7px] overflow-hidden rounded-[4px] bg-cc-btn px-[10px] font-medium text-[13px] text-cc-btn-fg hover:opacity-90"
             >
               <ReviewIcon />
               {geo.showLabel ? (
@@ -350,7 +353,7 @@ export function CourseCard({
             >
               {action === "save" ? (
                 <div
-                  className="box-border flex h-[34px] max-w-full items-stretch overflow-hidden rounded-[8px] border"
+                  className="box-border flex h-[34px] max-w-full items-stretch overflow-hidden rounded-[4px] border"
                   style={{ borderColor: c.saveBorder, background: c.saveBg }}
                 >
                   <button
@@ -390,7 +393,7 @@ export function CourseCard({
                   aria-haspopup="menu"
                   aria-expanded={c.pickerOpen}
                   aria-label={addLabel}
-                  className="box-border flex h-[34px] cursor-pointer items-center gap-[7px] overflow-hidden rounded-[8px] border border-cc-rule3 bg-cc-surface px-[10px] text-[13px] text-cc-ink hover:border-cc-hov hover:bg-cc-info"
+                  className="box-border flex h-[34px] cursor-pointer items-center gap-[7px] overflow-hidden rounded-[4px] border border-cc-rule3 bg-cc-surface px-[10px] text-[13px] text-cc-ink hover:border-cc-hov hover:bg-cc-info"
                 >
                   <AddToCollectionIcon />
                   {/* Same string as the accessible name above: a visible label
@@ -409,7 +412,7 @@ export function CourseCard({
               {c.pickerOpen ? (
                 <div
                   {...{ [PICKER_MARKER]: "" }}
-                  className="absolute left-0 z-30 box-border w-[266px] rounded-[10px] border border-cc-rule2 bg-cc-surface p-[5px] shadow-[0_8px_24px_rgba(20,30,45,0.14)]"
+                  className="absolute left-0 z-30 box-border w-[266px] rounded-[4px] border border-cc-rule2 bg-cc-surface p-[5px] shadow-[0_8px_24px_rgba(20,30,45,0.14)]"
                   style={pickerAbove ? { bottom: "38px" } : { top: "38px" }}
                 >
                   {signedIn ? (
@@ -428,7 +431,7 @@ export function CourseCard({
                         <button
                           type="button"
                           onClick={c.onNewCollection}
-                          className="flex w-full cursor-pointer items-center gap-[9px] rounded-[7px] px-[9px] py-2 text-left font-medium text-[13px] text-cc-brand hover:bg-cc-pill"
+                          className="flex w-full cursor-pointer items-center gap-[9px] rounded-[4px] px-[9px] py-2 text-left font-medium text-[13px] text-cc-brand hover:bg-cc-pill"
                         >
                           <span className="flex w-4 flex-none justify-center">
                             <PlusIcon />
@@ -444,7 +447,7 @@ export function CourseCard({
                           key={collection.id}
                           type="button"
                           onClick={collection.onClick}
-                          className="flex w-full cursor-pointer items-center gap-[9px] rounded-[7px] px-[9px] py-2 text-left text-[13px] text-cc-ink2 hover:bg-cc-pill"
+                          className="flex w-full cursor-pointer items-center gap-[9px] rounded-[4px] px-[9px] py-2 text-left text-[13px] text-cc-ink2 hover:bg-cc-pill"
                         >
                           <span className="flex w-4 flex-none justify-center">
                             <CollectionCheckIcon
@@ -478,7 +481,7 @@ export function CourseCard({
                 title={c.removeLabel}
                 // Removal is destructive in every state. The semantic danger
                 // token keeps its colour coherent across themes.
-                className="ml-auto flex size-[34px] flex-none cursor-pointer items-center justify-center rounded-[8px] border border-cc-rule3 bg-cc-surface text-cc-danger hover:border-cc-danger"
+                className="ml-auto flex size-[34px] flex-none cursor-pointer items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-surface text-cc-danger hover:border-cc-danger"
               >
                 <TrashIcon />
               </button>
@@ -487,18 +490,18 @@ export function CourseCard({
         </div>
 
         <div
-          className="box-border flex w-[var(--card-rail-w)] flex-none flex-col justify-between gap-2.5 rounded-r-[11px] border-cc-rule border-l bg-cc-inset p-[var(--card-rail-pad)]"
+          className="box-border flex w-[var(--card-rail-w)] flex-none flex-col justify-between gap-2.5 rounded-r-[4px] border-cc-rule border-l bg-cc-inset p-[var(--card-rail-pad)]"
           style={tween}
         >
           <div className="flex flex-col gap-[11px]">
             <div className="flex justify-end">
               {c.hasStats ? (
-                <div className="truncate whitespace-nowrap rounded-[6px] bg-cc-pill px-[9px] py-[3px] text-[11.5px] text-cc-muted">
+                <div className="truncate whitespace-nowrap rounded-[4px] bg-cc-pill px-[9px] py-[3px] text-[11.5px] text-cc-muted">
                   {c.examLabel}
                 </div>
               ) : null}
               {c.noStats ? (
-                <div className="whitespace-nowrap rounded-[6px] bg-cc-pill px-[9px] py-[3px] text-[11.5px] text-cc-dim">
+                <div className="whitespace-nowrap rounded-[4px] bg-cc-pill px-[9px] py-[3px] text-[11.5px] text-cc-dim">
                   No reviews yet
                 </div>
               ) : null}
@@ -508,7 +511,7 @@ export function CourseCard({
               {c.hasReviewStats ? (
                 <>
                   <div className="mt-0.5">
-                    <span className="font-semibold text-[26px] text-cc-brand leading-none tracking-[-0.02em] tabular-nums">
+                    <span className="font-normal font-serif text-[40px] text-cc-brand leading-none tracking-[-0.02em] tabular-nums @max-[440px]:text-[28px]">
                       {c.happyPct}
                     </span>
                   </div>
@@ -530,25 +533,21 @@ export function CourseCard({
             </div>
 
             <div className="flex flex-col gap-2">
-              {/* The artboard fills this bar with a fixed amber (#dfa53c) that
-                  no `--cc-*` token carries: the palette has no accent family,
-                  and `--cc-warn-btn` is amber only in dark, blue in light —
-                  which would make both score bars one colour here. `--cc-warn-ink`
-                  is the palette's amber-family value in both themes, so it is
-                  substituted rather than a new token invented. In dark it sits
-                  closer to `--cc-btn` than the design intends; the gap is real
-                  and belongs in the palette, not in this file. */}
+              {/* The rebrand draws the second meter in `--cc-rule3` and the first
+                  in `--cc-bar` (`.fill--2` / `.fill` in
+                  `docs/design_ref/2026-12-08/rebrand/c.css`), so the two bars
+                  stay distinct without an accent colour. */}
               <ScoreBar
                 label="Workload"
                 value={c.workload}
                 width={c.wlW}
-                barClass="bg-cc-warn-ink"
+                barClass="bg-cc-rule3"
               />
               <ScoreBar
                 label="Learning"
                 value={c.learning}
                 width={c.leW}
-                barClass="bg-cc-btn"
+                barClass="bg-cc-bar"
               />
             </div>
           </div>
@@ -617,7 +616,7 @@ function NewCollectionField({
           if (event.key === "Enter") onCommit?.();
           if (event.key === "Escape") onCancel?.();
         }}
-        className="box-border h-7 min-w-0 flex-1 rounded-[6px] border border-cc-brand px-2 text-[13px] text-cc-ink outline-none"
+        className="box-border h-7 min-w-0 flex-1 rounded-[4px] border border-cc-brand px-2 text-[13px] text-cc-ink outline-none"
       />
     </div>
   );
@@ -684,14 +683,14 @@ function SignUpPrompt({
         <button
           type="button"
           onClick={onSignUp}
-          className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[8px] bg-cc-btn font-semibold text-[12.5px] text-cc-btn-fg hover:opacity-90"
+          className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[4px] bg-cc-btn font-semibold text-[12.5px] text-cc-btn-fg hover:opacity-90"
         >
           Sign up
         </button>
         <button
           type="button"
           onClick={onLogIn}
-          className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[8px] border border-cc-rule3 bg-cc-surface font-medium text-[12.5px] text-cc-brand hover:border-cc-hov"
+          className="flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-surface font-medium text-[12.5px] text-cc-brand hover:border-cc-hov"
         >
           Log in
         </button>
@@ -702,7 +701,7 @@ function SignUpPrompt({
   if (!className) return panel;
   return (
     <div
-      className={`box-border rounded-[10px] border border-cc-rule2 bg-cc-surface shadow-[0_8px_24px_rgba(20,30,45,0.14)] ${className}`}
+      className={`box-border rounded-[4px] border border-cc-rule2 bg-cc-surface shadow-[0_8px_24px_rgba(20,30,45,0.14)] ${className}`}
     >
       {panel}
     </div>

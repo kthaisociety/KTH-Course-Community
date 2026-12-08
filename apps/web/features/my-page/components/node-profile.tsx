@@ -76,8 +76,8 @@ export function NodeProfile({
 
   return (
     <div className="flex flex-col gap-3.5 px-7 pt-[22px] @max-[440px]:px-[14px] @max-[440px]:pt-3">
-      <section className="rounded-[12px] border border-cc-rule bg-cc-surface px-[17px] pt-4 pb-[15px]">
-        <h2 className="m-0 font-semibold text-[15.5px]">
+      <section className="rounded-[4px] border border-cc-rule2 bg-cc-surface px-[17px] pt-4 pb-[15px]">
+        <h2 className="m-0 font-normal font-serif text-[26px] leading-[1.15] tracking-[-0.02em]">
           Your node on the landing page
         </h2>
         <p className="m-0 mt-[5px] text-[13px] text-cc-muted leading-[1.5]">
@@ -87,19 +87,19 @@ export function NodeProfile({
       </section>
 
       {saveFailed ? (
-        <output className="block rounded-[12px] border border-cc-rule bg-cc-surface px-[17px] py-4 text-[12.5px] text-cc-dim">
+        <output className="block rounded-[4px] border border-cc-rule2 bg-cc-surface px-[17px] py-4 text-[12.5px] text-cc-dim">
           That choice could not be saved. Your node still looks the way it did —
           nothing was changed.
         </output>
       ) : null}
 
       {isUnavailable ? (
-        <output className="block rounded-[12px] border border-cc-rule bg-cc-surface px-[17px] py-4 text-[12.5px] text-cc-dim">
+        <output className="block rounded-[4px] border border-cc-rule2 bg-cc-surface px-[17px] py-4 text-[12.5px] text-cc-dim">
           Your unlock progress could not be read just now. Nothing you have
           earned is affected — this is a read.
         </output>
       ) : (
-        <ul className="m-0 list-none overflow-hidden rounded-[12px] border border-cc-rule bg-cc-surface p-0">
+        <ul className="m-0 list-none overflow-hidden rounded-[4px] border border-cc-rule2 bg-cc-surface p-0">
           {rows.map((row, index) => (
             <li
               key={row.key}
@@ -214,7 +214,7 @@ function AxisOptions({
               aria-pressed={selected}
               disabled={isSaving}
               onClick={() => onChoose({ [row.key]: option })}
-              className={`cursor-pointer flex h-9 items-center gap-2 rounded-[9px] border bg-cc-surface px-[13px] text-[13px] capitalize transition-colors hover:border-cc-brand disabled:cursor-not-allowed disabled:opacity-60 ${
+              className={`cursor-pointer flex h-9 items-center gap-2 rounded-[4px] border bg-cc-surface px-[13px] text-[13px] capitalize transition-colors hover:border-cc-brand disabled:cursor-not-allowed disabled:opacity-60 ${
                 selected
                   ? "border-cc-brand font-semibold text-cc-brand"
                   : "border-cc-rule3 text-cc-ink"

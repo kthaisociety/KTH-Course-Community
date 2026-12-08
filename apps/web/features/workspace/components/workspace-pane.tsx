@@ -243,7 +243,7 @@ export function WorkspacePane({
             <DropdownMenuTrigger
               title="All open panes"
               aria-label="All open panes"
-              className="mr-1.5 mb-0.5 flex h-[30px] w-[26px] flex-none items-center justify-center rounded-[7px] border border-cc-rule3 bg-cc-pill text-[14px] text-cc-ink2 leading-none data-[state=open]:bg-cc-rule2"
+              className="mr-1.5 mb-0.5 flex h-[30px] w-[26px] flex-none items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-pill text-[14px] text-cc-ink2 leading-none data-[state=open]:bg-cc-rule2"
             >
               ▾
             </DropdownMenuTrigger>
@@ -278,7 +278,7 @@ export function WorkspacePane({
                       not touch, and removing it would leave the menu with no
                       highlight at all.
                     */
-                    "gap-2.5 rounded-[7px] px-2.5 py-[7px] text-[12.5px] focus:bg-cc-pill",
+                    "gap-2.5 rounded-[4px] px-2.5 py-[7px] text-[12.5px] focus:bg-cc-pill",
                     entry.id === active.id
                       ? "font-semibold text-cc-brand"
                       : "text-cc-ink2",
@@ -322,7 +322,7 @@ export function WorkspacePane({
                     title={label}
                     onClick={() => onActivate(entry.id)}
                     className={cn(
-                      "flex h-[34px] w-full cursor-pointer items-center gap-[7px] rounded-t-[9px] border border-cc-rule3 border-b-0 text-[12.5px]",
+                      "flex h-[34px] w-full cursor-pointer items-center gap-[7px] rounded-t-[4px] border border-cc-rule3 border-b-0 text-[12.5px]",
                       layout.tier === "tight"
                         ? "justify-center px-0"
                         : "justify-start px-[9px]",
@@ -357,7 +357,7 @@ export function WorkspacePane({
                       title="Close pane"
                       aria-label={`Close ${label}`}
                       onClick={() => onClose(entry.id)}
-                      className="cursor-pointer -translate-y-1/2 absolute top-1/2 right-1 flex size-5 items-center justify-center rounded-[5px] text-[15px] text-cc-dim leading-none hover:bg-cc-pill"
+                      className="cursor-pointer -translate-y-1/2 absolute top-1/2 right-1 flex size-5 items-center justify-center rounded-[4px] text-[15px] text-cc-dim leading-none hover:bg-cc-pill"
                     >
                       ×
                     </button>
@@ -376,7 +376,7 @@ export function WorkspacePane({
           "scrollbar-subtle min-h-0 flex-1 overflow-auto bg-cc-surface",
           hideTabs
             ? "border-0"
-            : "rounded-[0_12px_12px_12px] border border-cc-rule3 shadow-[0_1px_2px_rgba(20,30,45,0.05)]",
+            : "rounded-[0_4px_4px_4px] border border-cc-rule3 shadow-[0_1px_2px_rgba(20,30,45,0.05)]",
         )}
       >
         {/* Keyed by the tab, so switching courses gives the panel a fresh

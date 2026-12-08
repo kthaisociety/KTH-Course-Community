@@ -292,12 +292,11 @@
      mix resolved to `#a2b9db`, which held the "Applied" label (`--cc-brand`
      `#1751a6`, 12px semibold) at 3.80:1 where the design's value gives 3.98:1.
 
-     Dark is chosen for the dark page, by reflection: the brand half of the bar
-     moves from HSL lightness 37% to 74% and keeps hue and saturation, so this
-     moves its light value (H211 S57% L75%) to L38% the same way. Pinning
-     `#9dbfe4` in dark cannot work — at luminance 0.50 against the brand half's
-     0.44 the quieter half of the bar would read *brighter* than the half it
-     sits beside, 1.12:1 apart.
+     Dark is chosen for the dark page and set by its label. The "Applied" label
+     is drawn on this fill in `--cc-brand` (`#8bb3ef`, 12px bold), so the fill
+     is the light value's hue taken dark enough to hold that label at 4.6:1
+     while still standing off `--cc-surface`. Pinning `#9dbfe4` in dark cannot
+     work — it would read *brighter* than the brand half it sits beside.
 
      ## What it is not for
 
@@ -311,9 +310,10 @@
 
      Resolved: light `#9dbfe4` — 1.91:1 on `--cc-surface`, 3.98:1 against the
      `--cc-bar` half beside it, and 3.98:1 under its `--cc-brand` label.
-     Dark `#2a5f98` — 2.80:1 on `--cc-surface`, 3.07:1 against `--cc-bar`, and
-     3.07:1 under its `--cc-brand` label. Neither disappears into its ground
-     and neither is mistakable for the half beside it. */
+     Dark `#1e4470` — 1.86:1 on `--cc-surface` (light's own 1.91:1), and 4.63:1
+     both against the `--cc-bar` half and under its `--cc-brand` label. Neither
+     disappears into its ground and neither is mistakable for the half beside
+     it. */
   --cc-applied: #9dbfe4;
 
   /* ── shadcn primitives, expressed in Course Community tokens ──────────────
@@ -490,12 +490,9 @@
   --cc-rail-focus-ring: rgba(255, 255, 255, 0.35);
 
   /* The applied end of a theory/applied bar, chosen for this page rather than
-     mixed for it — see the light block. The artboards hardcode the light hex
-     here too, which is what makes this the one value in the file that no export
-     has ever stated for dark. Same hue and saturation as the light value
-     (H211 S57%), lightness dropped 75% → 38%, the reflection of the 37% → 74%
-     the brand half of the bar makes between the two palettes. */
-  --cc-applied: #2a5f98;
+     mixed for it — see the light block, which also says why it is this dark:
+     the bar's label sits on it. No export has ever stated this value. */
+  --cc-applied: #1e4470;
 
   /* Inverted from light: white on the Brand Blue rail. */
   --cc-rail-btn: #ffffff;

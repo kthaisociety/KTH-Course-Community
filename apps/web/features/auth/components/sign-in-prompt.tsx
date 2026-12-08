@@ -76,7 +76,7 @@ export function SignInPrompt({ title, action, className }: Readonly<Props>) {
   return (
     <div
       data-testid="sign-in-prompt"
-      className={`flex h-[42px] items-center gap-2 rounded-[10px] border border-cc-rule2 bg-cc-surface px-3.5 @max-[560px]:h-auto @max-[560px]:flex-wrap @max-[560px]:py-2.5 ${className ?? ""}`}
+      className={`flex h-[42px] items-center gap-2 rounded-[4px] border border-cc-rule2 bg-cc-surface px-3.5 @max-[560px]:h-auto @max-[560px]:flex-wrap @max-[560px]:py-2.5 ${className ?? ""}`}
     >
       <Lock size={15} className="flex-none text-cc-dim" aria-hidden />
       <span className="min-w-0 truncate font-semibold text-[13.5px]">
@@ -117,8 +117,8 @@ export function SignInPrompt({ title, action, className }: Readonly<Props>) {
 
 /** The filled control, on `--btn`. Shared by both renderings so they cannot drift. */
 const SIGN_UP_CLASS =
-  "flex h-8 items-center whitespace-nowrap rounded-[8px] bg-cc-btn px-3.5 font-semibold text-[12.5px] text-cc-btn-fg no-underline hover:opacity-[0.88]";
+  "flex h-8 items-center whitespace-nowrap rounded-[4px] bg-cc-btn px-3.5 font-semibold text-[12.5px] text-cc-btn-fg no-underline hover:opacity-[0.88]";
 
 /** The outlined one beside it. */
 const LOG_IN_CLASS =
-  "flex h-8 items-center whitespace-nowrap rounded-[8px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[12.5px] text-cc-brand no-underline hover:border-cc-hov";
+  "flex h-8 items-center whitespace-nowrap rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[12.5px] text-cc-brand no-underline hover:border-cc-hov";

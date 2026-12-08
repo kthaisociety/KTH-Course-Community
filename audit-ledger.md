@@ -1193,7 +1193,7 @@ invented, because `user_taken_courses.course_code` is a foreign key to
 > Note also that this section cites `docs/design_ref_new/`, a path that no
 > longer exists. The artboards are **revised** at each export, not merely moved,
 > so the design claims above were made against a revision that may differ from
-> `docs/design_ref/2026-09-06/`. The paths are left as written rather than
+> `docs/design_ref/2026-12-08/`. The paths are left as written rather than
 > rewritten, because rewriting them would make claims about an older revision
 > read as current.
 

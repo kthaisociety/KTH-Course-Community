@@ -47,7 +47,7 @@ const APPROACH_STEP = 5;
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-[12px] border border-cc-rule bg-cc-pg p-4">
+    <div className="rounded-[4px] border border-cc-rule bg-cc-pg p-4">
       {children}
     </div>
   );
@@ -236,7 +236,7 @@ export function ReviewDraftEditor({
         <div
           ref={examTrackRef}
           className={cn(
-            "relative mt-[11px] flex h-[38px] select-none overflow-hidden rounded-[8px] bg-cc-pill",
+            "relative mt-[11px] flex h-[38px] select-none overflow-hidden rounded-[4px] bg-cc-pill",
             examDisabled && "pointer-events-none opacity-40",
           )}
         >
@@ -316,7 +316,7 @@ export function ReviewDraftEditor({
         </div>
         <div
           className={cn(
-            "relative mt-[11px] flex h-[38px] select-none overflow-hidden rounded-[8px] bg-cc-pill",
+            "relative mt-[11px] flex h-[38px] select-none overflow-hidden rounded-[4px] bg-cc-pill",
             approachDisabled && "pointer-events-none opacity-40",
           )}
         >
@@ -327,11 +327,11 @@ export function ReviewDraftEditor({
               background:
                 draft.approachTheoryPercent === null
                   ? UNSET_FILL
-                  : "var(--cc-btn)",
+                  : "var(--cc-bar)",
               color:
                 draft.approachTheoryPercent === null
                   ? "var(--cc-dim)"
-                  : "var(--cc-btn-fg)",
+                  : "var(--cc-pg)",
             }}
           >
             Theoretical
@@ -436,7 +436,7 @@ export function ReviewDraftEditor({
                 aria-pressed={picked}
                 onClick={() => patch({ happyTook: option.value })}
                 className={cn(
-                  "flex h-10 flex-1 cursor-pointer items-center justify-center gap-[7px] rounded-[9px] border text-[13.5px] hover:border-cc-brand",
+                  "flex h-10 flex-1 cursor-pointer items-center justify-center gap-[7px] rounded-[4px] border text-[13.5px] hover:border-cc-brand",
                   picked
                     ? "border-cc-brand bg-cc-pill font-semibold text-cc-brand"
                     : "border-cc-rule3 bg-cc-surface font-medium text-cc-chip-ink",
@@ -484,7 +484,7 @@ export function ReviewDraftEditor({
           onChange={(event) => patch({ message: event.target.value })}
           aria-label="Write your review"
           placeholder="What should the next student know before signing up?"
-          className="mt-2.5 block min-h-[104px] w-full resize-y rounded-[10px] border border-cc-rule3 bg-cc-surface p-3 text-[13.5px] text-cc-ink2 leading-[1.55] outline-none"
+          className="mt-2.5 block min-h-[104px] w-full resize-y rounded-[4px] border border-cc-rule3 bg-cc-surface p-3 text-[13.5px] text-cc-ink2 leading-[1.55] outline-none"
         />
         <p className="mt-1.5 text-[11.5px] text-cc-muted">
           Be constructive and respectful

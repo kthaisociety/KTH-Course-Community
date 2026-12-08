@@ -14,38 +14,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { AuthReason } from "@/features/auth";
 import { UserAvatar, useLogout, useMe, useSessionData } from "@/features/auth";
+import { BrandLogo } from "@/features/shell/components/brand-logo";
 import { displayNameOf } from "@/lib/identity";
 import { cn } from "@/lib/utils";
 
 /**
- * The rail: the blue column every page renders beside.
+ * The rail: the column every page renders beside.
  *
- * It is `--cc-rail` in both themes, but that token is **not** one colour in
- * both: `cc-theme.css` calls it "the sidebar (darkens with the theme)" and gives
- * it `#1751a6` in light and `#0d2e5e` in dark. It is not brand blue in both.
- * Against the dark page (`--cc-pg` `#071831`) the darker rail is still the
- * lighter of the two, so the column separates from the content beside it
- * without the light theme's full brand blue glaring out of a dark screen.
- *
- * Its foreground is fixed even though its background is not. There is no
- * `--cc-rail-fg` in the palette, and the artboard paints on the rail with plain
- * white at varying alpha in both themes — which is what the `white/nn`
- * utilities here do, and what `--sidebar-*` in `globals.css` mirrors. That is
- * the one place this file is not reading a `--cc-*` token, and it is the
- * design's own decision.
- *
- * The avatar chip is a rail colour the artboard states outright with no token
- * behind it — `#7ea6d8` on `#0d2f5e`, in all seven artboards that draw the rail.
- * Tokens win over raw hex, so it joins the white-alpha family instead; the PR
- * says so, which is how the design gets corrected at source.
- *
- * **The Sign up button is not that case, and this comment used to say it was.**
- * The export disagrees with itself: six artboards draw it `#8bb3ef`/`#0a2449`,
- * Landing:151 draws `#fff`/`#12417f`. It was white in both themes until that
- * product call was made, and is now `--cc-rail-btn` / `--cc-rail-btn-fg` —
- * white on the light rail still, the six artboards' blue on the dark one.
- * Everything else already matched: `mt-2.5`, `h-[34px]`, `rounded-[8px]`,
- * `13px/600`.
+ * `--cc-rail` changes ground between the themes — white in light, a field of
+ * Brand Blue in dark (`.rail` in `docs/design_ref/2026-12-08/rebrand/c.css`) —
+ * so nothing on it is painted with a fixed colour. Text, dividers, the outer
+ * edge, the current item and the "Sign up" button each read a `--cc-rail-*`
+ * token, and those flip with the ground. The avatar's initials take the
+ * current item's pair, as `.av` does, so they read on both.
  *
  * The drawer renders this same component rather than a second one, so it keeps
  * the rail's metrics. The Mobile Preview draws slightly different ones — 56px of
@@ -100,7 +81,7 @@ function isActive(pathname: string, href: string) {
 
 /** The shape of every item in the rail's two link groups. */
 const LINK =
-  "flex items-center gap-2.5 rounded-[8px] px-2.5 py-[9px] no-underline hover:bg-white/10";
+  "flex items-center gap-2.5 rounded-[4px] px-2.5 py-[9px] no-underline hover:bg-cc-rail-active";
 
 type Props = {
   /** Ask the shell to open the sign-in dialog. */
@@ -121,37 +102,26 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
   return (
     // `data-cc-sidebar` is the hook `globals.css` scopes the on-rail focus ring
     // to. It is here rather than a class because it marks what this surface *is*
-    // — the one region painted in the brand colour — and the page's own focus
-    // pair is invisible against it.
+    // — the region that turns Brand Blue in dark — and the page's own focus
+    // pair is invisible against it there.
     <div
       data-cc-sidebar
-      className="flex h-full w-full flex-col gap-1.5 bg-cc-rail px-2.5 py-3.5 text-white"
+      className="flex h-full w-full flex-col gap-1.5 border-cc-rail-border border-r bg-cc-rail px-2.5 py-3.5 text-cc-rail-fg"
     >
       <div className="flex items-center justify-between gap-2 pr-1">
         <Link
           href="/"
           onClick={onDismiss}
-          className="flex items-center gap-2.5 px-2 pt-1.5 pb-3.5 text-white no-underline"
+          className="flex items-center gap-2.5 px-2 pt-1.5 pb-3.5 text-cc-rail-fg no-underline"
         >
-          {/* biome-ignore lint/performance/noImgElement: the mark is a fixed 34px asset; next/image adds a loader for nothing. */}
-          <img
-            src="/ais-symbol-white.png"
-            alt="KTH AI Society"
-            className="size-[34px] shrink-0 object-contain"
-          />
-          <span aria-hidden className="h-[28px] w-px bg-white/35" />
-          <span className="font-semibold text-[15px] leading-[1.15]">
-            Course
-            <br />
-            Community
-          </span>
+          <BrandLogo ground="rail" />
         </Link>
         {onDismiss ? (
           <button
             type="button"
             onClick={onDismiss}
             aria-label="Close menu"
-            className="flex size-[30px] shrink-0 cursor-pointer items-center justify-center rounded-[8px] text-white hover:bg-white/16"
+            className="flex size-[30px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-cc-rail-fg hover:bg-cc-rail-active"
           >
             <X size={15} strokeWidth={2} aria-hidden />
           </button>
@@ -169,8 +139,9 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
               aria-current={active ? "page" : undefined}
               className={cn(
                 LINK,
-                "text-white",
-                active ? "bg-white/16 font-semibold" : "font-normal",
+                active
+                  ? "bg-cc-rail-active font-bold text-cc-rail-active-fg"
+                  : "font-normal text-cc-rail-fg",
               )}
             >
               <item.icon
@@ -181,7 +152,7 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
               />
               <span className="flex-1">{item.label}</span>
               {item.href === "/saved" && savedCount > 0 ? (
-                <span className="rounded-[9px] bg-white/22 px-[7px] py-px font-semibold text-[11.5px]">
+                <span className="rounded-[9px] bg-cc-rail-active px-[7px] py-px font-medium font-mono text-[11px]">
                   {savedCount}
                 </span>
               ) : null}
@@ -194,7 +165,7 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
         <Link
           href="/about"
           onClick={onDismiss}
-          className={cn(LINK, "text-white/82")}
+          className={cn(LINK, "text-cc-rail-muted")}
         >
           <BookOpen
             size={16}
@@ -209,11 +180,11 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
             member they are browsing as a guest for one frame is worse than a
             beat of nothing where the block will be. */}
         {isPending ? null : user ? (
-          <div className="mt-2 flex items-center gap-2.5 rounded-[8px] bg-white/10 p-2.5">
+          <div className="mt-2 flex items-center gap-2.5 border-cc-rail-rule border-t p-2.5">
             <UserAvatar
               user={user}
               className="size-[34px]"
-              fallbackClassName="bg-white/25 font-bold text-[13px] text-white"
+              fallbackClassName="bg-cc-rail-active font-bold text-[13px] text-cc-rail-active-fg"
             />
             <span className="min-w-0 flex-1 truncate font-medium text-[13px]">
               {name}
@@ -226,16 +197,16 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
                 onDismiss?.();
                 void logout();
               }}
-              className="flex size-[28px] shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-white/75 hover:bg-white/16 hover:text-white"
+              className="flex size-[28px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-cc-rail-muted hover:bg-cc-rail-active hover:text-cc-rail-fg"
             >
               <LogOut size={15} strokeWidth={1.9} aria-hidden />
             </button>
           </div>
         ) : (
-          <div className="mt-2 border-white/20 border-t pt-3">
+          <div className="mt-2 border-cc-rail-rule border-t pt-3">
             {/* Reader-facing copy follows the artboard, so "guest" is right here
                 even though CONTEXT.md bans it as an identifier. */}
-            <p className="m-0 text-[11.5px] text-white/[0.78] leading-[1.45]">
+            <p className="m-0 text-[11.5px] text-cc-rail-muted leading-[1.45]">
               Browsing as a guest. Saving courses and posting reviews need an
               account.
             </p>
@@ -245,7 +216,7 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
                 onDismiss?.();
                 onRequestAuth("sign-up");
               }}
-              className="mt-2.5 flex h-[34px] w-full cursor-pointer items-center justify-center rounded-[8px] bg-cc-rail-btn font-semibold text-[13px] text-cc-rail-btn-fg hover:opacity-90"
+              className="mt-2.5 flex h-[34px] w-full cursor-pointer items-center justify-center rounded-[4px] bg-cc-rail-btn font-semibold text-[13px] text-cc-rail-btn-fg hover:opacity-90"
             >
               Sign up
             </button>
@@ -255,7 +226,7 @@ export function Rail({ onRequestAuth, onDismiss }: Props) {
                 onDismiss?.();
                 onRequestAuth("log-in");
               }}
-              className="mt-1.5 flex h-[34px] w-full cursor-pointer items-center justify-center rounded-[8px] border border-white/40 font-medium text-[13px] text-white"
+              className="mt-1.5 flex h-[34px] w-full cursor-pointer items-center justify-center rounded-[4px] border border-cc-rail-rule font-medium text-[13px] text-cc-rail-fg"
             >
               Log in
             </button>

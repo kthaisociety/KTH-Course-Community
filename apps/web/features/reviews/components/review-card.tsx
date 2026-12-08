@@ -111,7 +111,7 @@ export function ReviewCard({
 
   return (
     <article
-      className="rounded-[12px] border border-cc-rule border-l-[3px] bg-cc-surface px-4 pt-4 pb-3 transition-colors hover:border-cc-hov"
+      className="rounded-[4px] border border-cc-rule border-l-[3px] bg-cc-surface px-4 pt-4 pb-3 transition-colors hover:border-cc-hov"
       style={{ borderLeftColor: accent }}
     >
       <button
@@ -151,8 +151,8 @@ export function ReviewCard({
       </button>
 
       <div className="mt-[11px] flex items-center justify-between gap-2.5 text-[11.5px] text-cc-dim2">
-        <span>{review.courseCode}</span>
-        <div className="flex items-center overflow-hidden rounded-lg border border-cc-rule">
+        <span className="font-mono">{review.courseCode}</span>
+        <div className="flex items-center overflow-hidden rounded-[4px] border border-cc-rule">
           {onVote ? (
             <>
               <button
@@ -172,7 +172,7 @@ export function ReviewCard({
                   strokeWidth={2.3}
                 />
               </button>
-              <span className="min-w-5 text-center font-bold text-[11px] text-cc-ink2 tabular-nums">
+              <span className="min-w-5 text-center font-bold font-mono text-[11px] text-cc-ink2 tabular-nums">
                 <span className="sr-only">Net score: </span>
                 {netScore}
               </span>
@@ -196,7 +196,7 @@ export function ReviewCard({
             </>
           ) : (
             <span
-              className="px-1.5 font-bold text-[11px] text-cc-ink2 tabular-nums leading-[22px]"
+              className="px-1.5 font-bold font-mono text-[11px] text-cc-ink2 tabular-nums leading-[22px]"
               title="Sign in to vote on reviews"
             >
               <span className="sr-only">Net score: </span>
@@ -214,14 +214,14 @@ export function ReviewCard({
 
       {expanded && !expandedSlot ? (
         <div id={detailId} className="mt-3.5 flex flex-col gap-3.5">
-          <div className="rounded-[12px] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5">
+          <div className="rounded-[4px] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5">
             <ExaminationBlock
               examinationDistribution={review.examinationDistribution}
               approachTheoryPercent={review.approachTheoryPercent}
             />
           </div>
 
-          <div className="flex flex-col gap-3.5 rounded-[12px] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5">
+          <div className="flex flex-col gap-3.5 rounded-[4px] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5">
             <ProfileBlock
               workloadScore={review.workloadScore}
               learningScore={review.learningScore}
@@ -229,7 +229,7 @@ export function ReviewCard({
           </div>
 
           {review.message ? (
-            <div className="prose prose-sm max-w-none rounded-[12px] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5 text-[14px] text-cc-ink2 leading-[1.6]">
+            <div className="prose prose-sm max-w-none rounded-[4px] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5 text-[14px] text-cc-ink2 leading-[1.6]">
               {parse(sanitizeHtml(review.message))}
             </div>
           ) : null}
@@ -239,7 +239,7 @@ export function ReviewCard({
               {onDelete ? (
                 <button
                   type="button"
-                  className="flex h-[38px] cursor-pointer items-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink transition-colors hover:border-cc-danger hover:text-cc-danger"
+                  className="flex h-[38px] cursor-pointer items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink transition-colors hover:border-cc-danger hover:text-cc-danger"
                   onClick={onDelete}
                 >
                   Delete review
@@ -248,7 +248,7 @@ export function ReviewCard({
               {onEdit ? (
                 <button
                   type="button"
-                  className="flex h-[38px] cursor-pointer items-center gap-2 rounded-[9px] bg-cc-btn px-4 font-semibold text-[13px] text-cc-btn-fg"
+                  className="flex h-[38px] cursor-pointer items-center gap-2 rounded-[4px] bg-cc-btn px-4 font-semibold text-[13px] text-cc-btn-fg"
                   onClick={onEdit}
                 >
                   <Pencil className="size-[15px]" strokeWidth={1.9} />

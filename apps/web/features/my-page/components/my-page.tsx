@@ -375,10 +375,10 @@ export function MyPage() {
                 {unreviewed.isLoading ? (
                   <div
                     aria-hidden
-                    className="h-[140px] animate-pulse rounded-[12px] border border-cc-rule2 bg-cc-surface"
+                    className="h-[140px] animate-pulse rounded-[4px] border border-cc-rule2 bg-cc-surface"
                   />
                 ) : unreviewed.isUnavailable ? (
-                  <output className="block rounded-[12px] border border-cc-rule bg-cc-surface px-[17px] py-4 text-[12.5px] text-cc-dim">
+                  <output className="block rounded-[4px] border border-cc-rule2 bg-cc-surface px-[17px] py-4 text-[12.5px] text-cc-dim">
                     Which of your courses still need a review could not be
                     worked out just now. Reload to try again.
                   </output>
@@ -538,14 +538,14 @@ function MyPageSkeleton() {
         {SKELETON_KEYS.map((key) => (
           <div
             key={key}
-            className="rounded-[12px] border border-cc-rule bg-cc-surface px-[17px] py-4"
+            className="rounded-[4px] border border-cc-rule2 bg-cc-surface px-[17px] py-4"
           >
             <div className="h-[11px] w-[70%] animate-pulse rounded bg-cc-pill" />
-            <div className="mt-3 h-[22px] w-[46%] animate-pulse rounded-[5px] bg-cc-rule" />
+            <div className="mt-3 h-[22px] w-[46%] animate-pulse rounded-[4px] bg-cc-rule" />
           </div>
         ))}
       </div>
-      <div className="h-[140px] animate-pulse rounded-[12px] border border-cc-rule bg-cc-surface" />
+      <div className="h-[140px] animate-pulse rounded-[4px] border border-cc-rule2 bg-cc-surface" />
     </div>
   );
 }
@@ -554,7 +554,7 @@ function MyPageSkeleton() {
 function LoadFailed({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="flex justify-center px-7 pt-[22px] @max-[440px]:px-[14px]">
-      <div className="w-full max-w-[560px] rounded-[14px] border border-cc-danger/40 bg-cc-surface px-6 pt-[26px] pb-[22px]">
+      <div className="w-full max-w-[560px] rounded-[4px] border border-cc-danger/40 bg-cc-surface px-6 pt-[26px] pb-[22px]">
         <div className="flex items-center gap-2.5 font-semibold text-[11px] text-cc-danger uppercase tracking-[0.09em]">
           <TriangleAlert
             aria-hidden
@@ -574,14 +574,14 @@ function LoadFailed({ onRetry }: { onRetry: () => void }) {
           <button
             type="button"
             onClick={onRetry}
-            className="flex h-10 cursor-pointer items-center gap-2 rounded-[9px] bg-cc-btn px-[17px] font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[.88]"
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-[4px] bg-cc-btn px-[17px] font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[.88]"
           >
             <RotateCw aria-hidden className="size-[15px]" strokeWidth={1.9} />
             Try again
           </button>
           <Link
             href="/search"
-            className="flex h-10 items-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-[15px] font-medium text-[13px] text-cc-chip-ink no-underline hover:border-cc-hov"
+            className="flex h-10 items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-[15px] font-medium text-[13px] text-cc-chip-ink no-underline hover:border-cc-hov"
           >
             Browse courses instead
           </Link>

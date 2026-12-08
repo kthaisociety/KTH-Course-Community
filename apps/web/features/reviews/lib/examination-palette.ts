@@ -26,14 +26,22 @@ type ExaminationKey = (typeof EXAMINATION_DISTRIBUTION_KEYS)[number];
  * the same value `--cc-node-moss` took when the graph palette hit this exact
  * problem, so the repo says one thing about green rather than two.
  *
+ * The hexes are the design's, retuned for the white and `#141414` grounds of
+ * `docs/design_ref/2026-12-08/README.md`: `exam`, `assignments` and `projects`
+ * moved toward the middle of the lightness range so every segment is at least
+ * 3:1 against both grounds (`exam` was 2.4:1 on `#141414`, `assignments` 2.2:1
+ * on white, `projects` 2.9:1 on `#141414`). `exam` is no longer exactly Brand
+ * Blue, because a categorical colour that must hold in both themes cannot be
+ * one that fails 3:1 in dark.
+ *
  * Its Swedish label is settled as "seminarier". The repo has no i18n layer, so
  * that is recorded here for whoever adds one and nothing more.
  */
 export const EXAMINATION_COLORS: Record<ExaminationKey, string> = {
-  exam: "#1751a6",
-  assignments: "#dfa53c",
+  exam: "#2f6bc4",
+  assignments: "#c4851c",
   labs: "#2f9e8e",
-  projects: "#6a4ea8",
+  projects: "#7f62c4",
   seminars: "#4a7c2f",
   other: "#57646f",
 };
@@ -45,7 +53,7 @@ export const EXAMINATION_COLORS: Record<ExaminationKey, string> = {
  */
 export const EXAMINATION_INK: Record<ExaminationKey, string> = {
   exam: "#ffffff",
-  assignments: "#3a2a06",
+  assignments: "#241904",
   labs: "#06251f",
   projects: "#ffffff",
   seminars: "#ffffff",

@@ -57,7 +57,7 @@ export function CourseSearchField({
   return (
     <div
       className={cn(
-        "flex h-[42px] items-center gap-2.5 rounded-[10px] border border-cc-rule3 bg-cc-surface px-3.5 has-[input:focus-visible]:border-cc-focus",
+        "flex h-[42px] items-center gap-2.5 rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 has-[input:focus-visible]:border-cc-focus",
         className,
       )}
     >

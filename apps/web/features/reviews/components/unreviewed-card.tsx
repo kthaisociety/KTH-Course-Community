@@ -71,7 +71,7 @@ function CourseRowContent({ course }: { course: UnreviewedCourse }) {
         aria-hidden
         className="mt-[5px] size-1 flex-none rounded-full bg-cc-brand opacity-50"
       />
-      <span className="flex-none font-medium font-mono text-[12px] text-cc-brand">
+      <span className="flex-none font-medium font-mono text-[11.5px] text-cc-brand">
         {course.code}
       </span>
       <span className="min-w-0 flex-1 truncate text-[13px] text-cc-ink2">
@@ -109,7 +109,7 @@ export function UnreviewedCard({
   const remaining = courses.length - shown.length;
 
   return (
-    <div className="@container box-border w-full rounded-[12px] border border-cc-rule2 bg-cc-surface px-[18px] pt-4 pb-3.5 shadow-[0_1px_2px_rgba(20,30,45,.05)]">
+    <div className="@container box-border w-full rounded-[4px] border border-cc-rule2 bg-cc-surface px-[18px] pt-4 pb-3.5">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <div className="min-w-[180px]">
           <p className="m-0 font-semibold text-[15.5px]">
@@ -122,7 +122,7 @@ export function UnreviewedCard({
         <button
           type="button"
           onClick={onStart}
-          className="flex h-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-[9px] bg-cc-btn px-[18px] font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[.88] @max-[440px]:w-full"
+          className="flex h-10 flex-none cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-cc-btn px-[18px] font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[.88] @max-[440px]:w-full"
         >
           <MessageCircle size={15} aria-hidden />
           {fastTrackLabelFor(courses.length)}

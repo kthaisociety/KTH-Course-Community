@@ -76,7 +76,7 @@ export function NewCollectionDialog({
     <Dialog open={open} onOpenChange={(next) => !next && close()}>
       <DialogContent
         showCloseButton={false}
-        className="cc-theme w-[440px] max-w-[calc(100vw-2rem)] gap-0 rounded-[14px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
+        className="cc-theme w-[440px] max-w-[calc(100vw-2rem)] gap-0 rounded-[4px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
       >
         <div className="flex items-center justify-between gap-3">
           <DialogTitle className="font-semibold text-[18px]">
@@ -86,7 +86,7 @@ export function NewCollectionDialog({
             type="button"
             onClick={close}
             aria-label="Cancel"
-            className="flex size-[26px] cursor-pointer items-center justify-center rounded-[7px] text-[17px] text-cc-dim leading-none hover:bg-cc-pill"
+            className="flex size-[26px] cursor-pointer items-center justify-center rounded-[4px] text-[17px] text-cc-dim leading-none hover:bg-cc-pill"
           >
             ×
           </button>
@@ -104,7 +104,7 @@ export function NewCollectionDialog({
           }}
           placeholder="Collection name"
           aria-label="Collection name"
-          className="mt-3.5 box-border h-[38px] w-full rounded-[9px] border border-cc-rule3 bg-cc-surface px-3 text-[13.5px] text-cc-ink outline-none"
+          className="mt-3.5 box-border h-[38px] w-full rounded-[4px] border border-cc-rule3 bg-cc-surface px-3 text-[13.5px] text-cc-ink outline-none"
         />
 
         {savedCourses.length > 0 ? (
@@ -114,9 +114,9 @@ export function NewCollectionDialog({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Filter saved courses"
               aria-label="Filter saved courses"
-              className="mt-2 box-border h-[34px] w-full rounded-[9px] border border-cc-rule bg-cc-inset px-3 text-[12.5px] text-cc-ink outline-none"
+              className="mt-2 box-border h-[34px] w-full rounded-[4px] border border-cc-rule bg-cc-inset px-3 text-[12.5px] text-cc-ink outline-none"
             />
-            <div className="scrollbar-subtle mt-2.5 max-h-[210px] overflow-auto rounded-[9px] border border-cc-rule">
+            <div className="scrollbar-subtle mt-2.5 max-h-[210px] overflow-auto rounded-[4px] border border-cc-rule">
               {matches.map((course) => {
                 const checked = picked.includes(course.courseCode);
                 return (
@@ -148,7 +148,7 @@ export function NewCollectionDialog({
                     >
                       {checked ? <Check size={11} /> : null}
                     </span>
-                    <span className="font-mono text-[11.5px] text-cc-dim">
+                    <span className="font-mono text-[11px] text-cc-dim">
                       {course.courseCode}
                     </span>
                     <span className="min-w-0 flex-1 truncate text-[13px]">
@@ -173,7 +173,7 @@ export function NewCollectionDialog({
             </div>
           </>
         ) : (
-          <div className="mt-2.5 rounded-[9px] border border-cc-rule bg-cc-inset px-[13px] py-[11px] text-[12.5px] text-cc-muted">
+          <div className="mt-2.5 rounded-[4px] border border-cc-rule bg-cc-inset px-[13px] py-[11px] text-[12.5px] text-cc-muted">
             You have no saved courses yet. Name the collection now and add
             courses to it once you have saved some — a collection can only hold
             courses you have saved.
@@ -189,14 +189,14 @@ export function NewCollectionDialog({
           <button
             type="button"
             onClick={submit}
-            className="flex h-10 flex-1 cursor-pointer items-center justify-center rounded-[9px] bg-cc-btn font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88]"
+            className="flex h-10 flex-1 cursor-pointer items-center justify-center rounded-[4px] bg-cc-btn font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88]"
           >
             Create collection
           </button>
           <button
             type="button"
             onClick={close}
-            className="flex h-10 cursor-pointer items-center justify-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-ink hover:border-cc-hov"
+            className="flex h-10 cursor-pointer items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-ink hover:border-cc-hov"
           >
             Cancel
           </button>

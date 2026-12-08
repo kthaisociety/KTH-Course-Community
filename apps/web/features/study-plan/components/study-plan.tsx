@@ -31,6 +31,7 @@ import {
   useTakenCourses,
 } from "@/features/courses";
 import { useGuestSaves } from "@/features/saved";
+import { AccentTitle } from "@/features/shell";
 import { useTakenMutations } from "@/features/taken";
 import { cn } from "@/lib/utils";
 import type { CurrentRound, PlanFactsResult } from "@/types/programme";
@@ -650,8 +651,8 @@ export function StudyPlan() {
       <div className="scrollbar-subtle h-full overflow-y-auto">
         <div className="mx-auto flex max-w-[620px] flex-col gap-5 px-5 py-8 @3xl/shell:py-12">
           <div>
-            <h2 className="font-semibold text-[22px] text-cc-ink">
-              Plan your studies
+            <h2 className="font-normal font-serif text-[26px] text-cc-ink leading-[1.15] tracking-[-0.02em]">
+              <AccentTitle>Plan your studies</AccentTitle>
             </h2>
             <p className="mt-1.5 text-[13.5px] text-cc-muted leading-relaxed">
               Pick your programme and intake. Your plan starts from its
@@ -664,12 +665,12 @@ export function StudyPlan() {
           {showSignIn ? (
             <Link
               href={authHref("/plan")}
-              className="self-start rounded-[10px] border border-cc-rule2 px-3.5 py-2 text-[13px] text-cc-ink hover:bg-cc-pill"
+              className="self-start rounded-[4px] border border-cc-rule2 px-3.5 py-2 text-[13px] text-cc-ink hover:bg-cc-pill"
             >
               Sign in first
             </Link>
           ) : null}
-          <div className="rounded-[16px] border border-cc-rule bg-cc-surface p-6">
+          <div className="rounded-[4px] border border-cc-rule bg-cc-surface p-6">
             {programmes.isPending ? (
               <p className="text-[13px] text-cc-muted">
                 Loading KTH's programmes…
@@ -726,7 +727,9 @@ export function StudyPlan() {
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex flex-wrap items-end justify-between gap-3 px-5 pt-5 pb-4 @3xl/shell:px-7 @3xl/shell:pt-6">
         <div className="min-w-0">
-          <h2 className="font-semibold text-[20px] text-cc-ink">Study plan</h2>
+          <h2 className="font-normal font-serif text-[26px] text-cc-ink leading-[1.15] tracking-[-0.02em]">
+            <AccentTitle>Study plan</AccentTitle>
+          </h2>
           {/* The plan's settings at a glance, as pills: programme, intake, and the master's it aims for. */}
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <StatusPill
@@ -860,7 +863,7 @@ export function StudyPlan() {
           )}
         >
           {showSignIn ? (
-            <div className="rounded-[14px] border border-cc-rule bg-cc-info px-4 py-3 text-[13px] text-cc-ink">
+            <div className="rounded-[4px] border border-cc-rule bg-cc-info px-4 py-3 text-[13px] text-cc-ink">
               <Link
                 href={authHref("/plan")}
                 className="font-medium text-cc-brand underline-offset-2 hover:underline"
@@ -872,7 +875,7 @@ export function StudyPlan() {
             </div>
           ) : null}
           {plan?.unplaced.length ? (
-            <div className="rounded-[14px] border border-cc-warn-border bg-cc-warn px-4 py-3 text-[13px] text-cc-ink">
+            <div className="rounded-[4px] border border-cc-warn-border bg-cc-warn px-4 py-3 text-[13px] text-cc-ink">
               {plan.unplaced.length} taken course
               {plan.unplaced.length === 1 ? "" : "s"} still need
               {plan.unplaced.length === 1 ? "s" : ""} a period. Your transcript
@@ -931,7 +934,7 @@ export function StudyPlan() {
               startAy !== null &&
               (i.segments[0]?.slot.ay ?? 0) >= startAy + years,
           ) ? (
-            <p className="rounded-[12px] border border-cc-danger-tint-border bg-cc-danger-tint px-4 py-3 text-[13px] text-cc-danger-ink">
+            <p className="rounded-[4px] border border-cc-danger-tint-border bg-cc-danger-tint px-4 py-3 text-[13px] text-cc-danger-ink">
               Some courses sit after year {years}, outside this plan. Move them,
               or check the programme in plan settings.
             </p>
@@ -1036,7 +1039,7 @@ export function StudyPlan() {
               {warnings.length ? (
                 <section
                   aria-label="To sort out"
-                  className="rounded-[16px] border border-cc-rule bg-cc-surface px-5 py-4"
+                  className="rounded-[4px] border border-cc-rule bg-cc-surface px-5 py-4"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="font-semibold text-[14px] text-cc-ink">
@@ -1057,7 +1060,7 @@ export function StudyPlan() {
                               setView("side");
                             }
                           }}
-                          className="flex w-full cursor-pointer items-start gap-2 rounded-[10px] px-2 py-1.5 text-left text-[12.5px] text-cc-ink leading-snug hover:bg-cc-pill"
+                          className="flex w-full cursor-pointer items-start gap-2 rounded-[4px] px-2 py-1.5 text-left text-[12.5px] text-cc-ink leading-snug hover:bg-cc-pill"
                         >
                           <span className="mt-[2px] shrink-0 font-mono text-[11px] text-cc-brand">
                             {c.code ?? "Plan"}

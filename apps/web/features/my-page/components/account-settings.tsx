@@ -119,8 +119,8 @@ export function AccountSettings({
 
   return (
     <div className="flex flex-col gap-3.5 px-7 pt-[22px] @max-[440px]:px-[14px] @max-[440px]:pt-3">
-      <section className="rounded-[12px] border border-cc-rule bg-cc-surface px-[17px] pt-4 pb-[15px]">
-        <h2 className="m-0 font-semibold text-[10.5px] text-cc-dim uppercase tracking-[0.09em]">
+      <section className="rounded-[4px] border border-cc-rule2 bg-cc-surface px-[17px] pt-4 pb-[15px]">
+        <h2 className="m-0 font-medium font-mono text-[11px] text-cc-dim uppercase">
           What others see
         </h2>
         <ul className="m-0 mt-2.5 flex list-none flex-col gap-2.5 p-0">
@@ -147,9 +147,11 @@ export function AccountSettings({
         </ul>
       </section>
 
-      <section className="overflow-hidden rounded-[12px] border border-cc-rule bg-cc-surface">
+      <section className="overflow-hidden rounded-[4px] border border-cc-rule2 bg-cc-surface">
         <div className="border-cc-rule border-b px-[18px] pt-4 pb-3.5">
-          <h2 className="m-0 font-semibold text-[15.5px]">GPA and grades</h2>
+          <h2 className="m-0 font-normal font-serif text-[26px] leading-[1.15] tracking-[-0.02em]">
+            GPA and grades
+          </h2>
           <p className="m-0 mt-[5px] text-[13px] text-cc-muted leading-[1.5]">
             Grades are private to you in every case. These two switches decide
             whether they are stored at all, and whether an average is worked out
@@ -206,14 +208,14 @@ export function AccountSettings({
             </p>
           </div>
           {averageShown ? (
-            <div className="flex-none font-semibold text-[19px] text-cc-brand tabular-nums">
+            <div className="flex-none font-normal font-serif text-[26px] text-cc-brand tabular-nums leading-none tracking-[-0.02em]">
               {average.toFixed(1)}
             </div>
           ) : null}
         </div>
       </section>
 
-      <section className="flex items-center justify-between gap-4 rounded-[12px] border border-cc-rule bg-cc-surface px-[18px] py-4">
+      <section className="flex items-center justify-between gap-4 rounded-[4px] border border-cc-rule2 bg-cc-surface px-[18px] py-4">
         <div className="min-w-0">
           <h2 className="m-0 font-semibold text-[14px]">Delete my account</h2>
           <p className="m-0 mt-1 text-[12.5px] text-cc-muted leading-[1.5]">
@@ -225,14 +227,14 @@ export function AccountSettings({
           type="button"
           onClick={() => setConfirming("account")}
           disabled={deleteAccount.isPending}
-          className="flex h-[38px] flex-none cursor-pointer items-center rounded-[9px] border border-cc-danger/40 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-danger hover:bg-cc-danger/10 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-[38px] flex-none cursor-pointer items-center rounded-[4px] border border-cc-danger/40 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-danger hover:bg-cc-danger/10 disabled:cursor-not-allowed disabled:opacity-60"
         >
           Delete account
         </button>
       </section>
 
       <div className="mt-2 border-cc-rule border-t pt-4">
-        <h2 className="m-0 font-semibold text-[11px] text-cc-dim2 uppercase tracking-[0.09em]">
+        <h2 className="m-0 font-medium font-mono text-[11px] text-cc-dim2 uppercase">
           Who runs this service
         </h2>
         <p className="m-0 mt-2 max-w-[640px] text-[12.5px] text-cc-dim2 leading-[1.6] text-pretty">

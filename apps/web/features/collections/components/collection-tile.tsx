@@ -51,13 +51,13 @@ export function CollectionTile({
   const overflow = overflowLabel(collection.courseCodes.length);
 
   return (
-    <div className="relative box-border flex min-h-[150px] flex-col gap-[9px] rounded-[11px] border border-cc-rule bg-cc-surface p-[14px_15px] hover:border-cc-hov">
+    <div className="relative box-border flex min-h-[150px] flex-col gap-[9px] rounded-[4px] border border-cc-rule bg-cc-surface p-[14px_15px] hover:border-cc-hov">
       {renaming.isRenaming ? null : (
         <button
           type="button"
           onClick={onOpen}
           aria-label={`Open collection ${collection.name}`}
-          className="absolute inset-0 cursor-pointer rounded-[11px]"
+          className="absolute inset-0 cursor-pointer rounded-[4px]"
         />
       )}
 
@@ -72,7 +72,7 @@ export function CollectionTile({
               onChange={(event) => renaming.change(event.target.value)}
               onBlur={renaming.commit}
               onKeyDown={renaming.onKeyDown}
-              className="pointer-events-auto box-border h-7 w-full rounded-[6px] border border-cc-brand bg-cc-surface px-2 font-semibold text-[13.5px] text-cc-ink outline-none"
+              className="pointer-events-auto box-border h-7 w-full rounded-[4px] border border-cc-brand bg-cc-surface px-2 font-semibold text-[13.5px] text-cc-ink outline-none"
             />
           ) : (
             <div className="truncate font-semibold text-[14px] leading-[1.3]">
@@ -90,7 +90,7 @@ export function CollectionTile({
             aria-haspopup="menu"
             aria-expanded={menu.isOpen}
             title={`More actions for ${collection.name}`}
-            className="flex size-[26px] cursor-pointer items-center justify-center rounded-[7px] text-cc-dim hover:bg-cc-pill"
+            className="flex size-[26px] cursor-pointer items-center justify-center rounded-[4px] text-cc-dim hover:bg-cc-pill"
           >
             <MoreHorizontal size={16} aria-hidden />
           </button>
@@ -100,7 +100,7 @@ export function CollectionTile({
               ref={menu.panelRef}
               role="menu"
               aria-label={`Actions for ${collection.name}`}
-              className="absolute top-[30px] right-0 z-20 w-[150px] rounded-[9px] border border-cc-rule2 bg-cc-surface p-1 shadow-[0_8px_24px_rgba(20,30,45,.14)]"
+              className="absolute top-[30px] right-0 z-20 w-[150px] rounded-[4px] border border-cc-rule2 bg-cc-surface p-1 shadow-[0_8px_24px_rgba(20,30,45,.14)]"
             >
               <button
                 type="button"
@@ -109,7 +109,7 @@ export function CollectionTile({
                   menu.close();
                   renaming.start();
                 }}
-                className="block w-full cursor-pointer rounded-[6px] px-[9px] py-2 text-left text-[12.5px] text-cc-ink2 hover:bg-cc-pill"
+                className="block w-full cursor-pointer rounded-[4px] px-[9px] py-2 text-left text-[12.5px] text-cc-ink2 hover:bg-cc-pill"
               >
                 Rename
               </button>
@@ -123,7 +123,7 @@ export function CollectionTile({
                   menu.close();
                   onDelete();
                 }}
-                className="block w-full cursor-pointer rounded-[6px] px-[9px] py-2 text-left text-[12.5px] text-cc-danger-ink hover:bg-cc-danger-tint"
+                className="block w-full cursor-pointer rounded-[4px] px-[9px] py-2 text-left text-[12.5px] text-cc-danger-ink hover:bg-cc-danger-tint"
               >
                 Delete
               </button>

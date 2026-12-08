@@ -14,10 +14,10 @@ import {
  * never drift. Straight from the artboard's own `grid-template-columns`.
  */
 export const TAKEN_GRID =
-  "grid w-full min-w-[640px] box-border items-center gap-[clamp(8px,1.4vw,18px)] [grid-template-columns:minmax(64px,96px)_minmax(140px,1fr)_minmax(50px,70px)_minmax(64px,90px)_minmax(50px,70px)_minmax(76px,108px)_minmax(110px,170px)]";
+  "grid w-full min-w-[648px] box-border items-center gap-[clamp(8px,1.4vw,18px)] [grid-template-columns:minmax(68px,96px)_minmax(140px,1fr)_minmax(58px,70px)_minmax(64px,90px)_minmax(50px,70px)_minmax(76px,108px)_minmax(110px,170px)]";
 
 const ICON_BUTTON =
-  "flex size-[30px] flex-none cursor-pointer items-center justify-center rounded-[7px] border border-cc-rule3 bg-cc-surface disabled:cursor-not-allowed disabled:opacity-50";
+  "flex size-[30px] flex-none cursor-pointer items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-surface disabled:cursor-not-allowed disabled:opacity-50";
 
 type Props = {
   row: TakenRow;
@@ -89,14 +89,14 @@ export function TakenCourseRow({
     <div
       className={`${TAKEN_GRID} border-cc-rule border-b px-4 py-[11px] hover:bg-cc-pg`}
     >
-      <div className="font-medium font-mono text-[13px] text-cc-brand">
+      <div className="font-medium font-mono text-[11px] text-cc-brand">
         {row.courseCode}
       </div>
 
       <div className="flex min-w-0 items-center gap-2">
         <span className="truncate font-medium text-[13.5px]">{row.name}</span>
         {row.transcriptImportedAt ? (
-          <span className="flex-none rounded-[5px] bg-cc-pill px-[7px] py-0.5 font-medium text-[11px] text-cc-muted">
+          <span className="flex-none rounded-[4px] bg-cc-pill px-[7px] py-0.5 font-medium text-[11px] text-cc-muted">
             Imported
           </span>
         ) : null}
@@ -110,10 +110,10 @@ export function TakenCourseRow({
           onChange={(event) =>
             setDraft({ ...draft, credits: event.target.value })
           }
-          className="box-border h-7 w-14 rounded-[6px] border border-cc-brand px-1.5 text-[13px] text-cc-ink outline-none"
+          className="box-border h-7 w-14 rounded-[4px] border border-cc-brand px-1.5 text-[13px] text-cc-ink outline-none"
         />
       ) : (
-        <div className="text-[13px] text-cc-ink2 tabular-nums">
+        <div className="font-mono text-[12px] text-cc-ink2 tabular-nums">
           {creditsLabel(row.earnedCredits)}
         </div>
       )}
@@ -127,11 +127,11 @@ export function TakenCourseRow({
           onChange={(event) =>
             setDraft({ ...draft, grade: event.target.value.toUpperCase() })
           }
-          className="box-border h-7 w-[34px] rounded-[6px] border border-cc-brand text-center font-semibold text-[13px] text-cc-ink uppercase outline-none"
+          className="box-border h-7 w-[34px] rounded-[4px] border border-cc-brand text-center font-semibold text-[13px] text-cc-ink uppercase outline-none"
         />
       ) : (
         <div>
-          <span className="inline-flex items-center rounded-[7px] bg-cc-pill px-[9px] py-[3px] font-semibold text-[13px] text-cc-brand">
+          <span className="inline-flex items-center rounded-[4px] bg-cc-pill px-[9px] py-[3px] font-medium font-mono text-[12px] text-cc-brand">
             {row.grade ?? "—"}
           </span>
         </div>
@@ -150,10 +150,10 @@ export function TakenCourseRow({
               year: event.target.value.replace(/\D/g, "").slice(0, 4),
             })
           }
-          className="box-border h-7 w-[58px] rounded-[6px] border border-cc-brand px-1.5 text-center text-[13px] text-cc-ink outline-none"
+          className="box-border h-7 w-[58px] rounded-[4px] border border-cc-brand px-1.5 text-center text-[13px] text-cc-ink outline-none"
         />
       ) : (
-        <div className="text-[13px] text-cc-ink2 tabular-nums">
+        <div className="font-mono text-[12px] text-cc-ink2 tabular-nums">
           {row.attendanceYear ?? "—"}
         </div>
       )}

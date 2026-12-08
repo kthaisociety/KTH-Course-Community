@@ -59,7 +59,7 @@ export function CollectionChip({
         `--cc-checked-tint` under a `--cc-brand` border is what this codebase
         already means by "this one is on".
       */
-      className={`relative box-border flex h-[42px] flex-none items-center gap-[9px] whitespace-nowrap rounded-[9px] border px-3 ${
+      className={`relative box-border flex h-[42px] flex-none items-center gap-[9px] whitespace-nowrap rounded-[4px] border px-3 ${
         active
           ? "border-cc-brand bg-cc-checked-tint"
           : "border-cc-rule bg-cc-surface hover:border-cc-hov"
@@ -74,7 +74,7 @@ export function CollectionChip({
           onClick={onOpen}
           aria-label={`Open collection ${collection.name}`}
           aria-current={active ? "true" : undefined}
-          className="absolute inset-0 cursor-pointer rounded-[9px]"
+          className="absolute inset-0 cursor-pointer rounded-[4px]"
         />
       )}
 
@@ -87,7 +87,7 @@ export function CollectionChip({
           onChange={(event) => renaming.change(event.target.value)}
           onBlur={renaming.commit}
           onKeyDown={renaming.onKeyDown}
-          className="box-border h-[26px] w-[120px] rounded-[6px] border border-cc-brand bg-cc-surface px-[7px] font-semibold text-[13px] text-cc-ink outline-none"
+          className="box-border h-[26px] w-[120px] rounded-[4px] border border-cc-brand bg-cc-surface px-[7px] font-semibold text-[13px] text-cc-ink outline-none"
         />
       ) : (
         <span className="pointer-events-none max-w-[160px] truncate font-semibold text-[13px]">
@@ -95,7 +95,7 @@ export function CollectionChip({
         </span>
       )}
 
-      <span className="pointer-events-none text-[12px] text-cc-dim2">
+      <span className="pointer-events-none font-mono text-[11px] text-cc-dim2">
         {collection.courseCodes.length}
       </span>
 
@@ -108,7 +108,7 @@ export function CollectionChip({
           aria-haspopup="menu"
           aria-expanded={menu.isOpen}
           title={`More actions for ${collection.name}`}
-          className="flex size-[22px] cursor-pointer items-center justify-center rounded-[6px] text-cc-dim hover:bg-cc-pill"
+          className="flex size-[22px] cursor-pointer items-center justify-center rounded-[4px] text-cc-dim hover:bg-cc-pill"
         >
           <MoreHorizontal size={15} aria-hidden />
         </button>
@@ -118,7 +118,7 @@ export function CollectionChip({
             ref={menu.panelRef}
             role="menu"
             aria-label={`Actions for ${collection.name}`}
-            className="absolute top-[30px] right-0 z-20 w-[150px] rounded-[9px] border border-cc-rule2 bg-cc-surface p-1 shadow-[0_8px_24px_rgba(20,30,45,.14)]"
+            className="absolute top-[30px] right-0 z-20 w-[150px] rounded-[4px] border border-cc-rule2 bg-cc-surface p-1 shadow-[0_8px_24px_rgba(20,30,45,.14)]"
           >
             <button
               type="button"
@@ -127,7 +127,7 @@ export function CollectionChip({
                 menu.close();
                 renaming.start();
               }}
-              className="block w-full cursor-pointer rounded-[6px] px-[9px] py-2 text-left text-[12.5px] text-cc-ink2 hover:bg-cc-pill"
+              className="block w-full cursor-pointer rounded-[4px] px-[9px] py-2 text-left text-[12.5px] text-cc-ink2 hover:bg-cc-pill"
             >
               Rename
             </button>
@@ -143,7 +143,7 @@ export function CollectionChip({
                 menu.close();
                 onDelete();
               }}
-              className="block w-full cursor-pointer rounded-[6px] px-[9px] py-2 text-left text-[12.5px] text-cc-danger-ink hover:bg-cc-danger-tint"
+              className="block w-full cursor-pointer rounded-[4px] px-[9px] py-2 text-left text-[12.5px] text-cc-danger-ink hover:bg-cc-danger-tint"
             >
               Delete
             </button>

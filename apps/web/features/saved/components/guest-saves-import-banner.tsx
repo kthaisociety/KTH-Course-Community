@@ -45,7 +45,7 @@ export function GuestSavesImportBanner({
     return (
       <div
         aria-live="polite"
-        className="flex items-center gap-2.5 rounded-[10px] border border-cc-rule2 bg-cc-pill px-[14px] py-3 text-[12.5px] text-cc-brand"
+        className="flex items-center gap-2.5 rounded-[4px] border border-cc-rule2 bg-cc-pill px-[14px] py-3 text-[12.5px] text-cc-brand"
       >
         <Spinner />
         Adding the courses saved in this browser to your account…
@@ -57,7 +57,7 @@ export function GuestSavesImportBanner({
     return (
       <div
         aria-live="polite"
-        className="flex items-center gap-2.5 rounded-[10px] border border-cc-rule2 bg-cc-pill px-[14px] py-3 text-[12.5px] text-cc-brand"
+        className="flex items-center gap-2.5 rounded-[4px] border border-cc-rule2 bg-cc-pill px-[14px] py-3 text-[12.5px] text-cc-brand"
       >
         <Check size={15} strokeWidth={2.2} aria-hidden className="shrink-0" />
         <span className="flex-1">
@@ -74,7 +74,7 @@ export function GuestSavesImportBanner({
     return (
       <div
         aria-live="polite"
-        className="flex items-center gap-2.5 rounded-[10px] border border-cc-rule2 bg-cc-pg px-[14px] py-3 text-[12.5px] text-cc-muted"
+        className="flex items-center gap-2.5 rounded-[4px] border border-cc-rule2 bg-cc-pg px-[14px] py-3 text-[12.5px] text-cc-muted"
       >
         <Check
           size={15}
@@ -99,7 +99,7 @@ export function GuestSavesImportBanner({
     return (
       <div
         aria-live="polite"
-        className="flex items-center gap-3 rounded-[10px] border border-cc-danger-tint-border bg-cc-danger-tint px-[14px] py-3 text-[12.5px] text-cc-danger-ink"
+        className="flex items-center gap-3 rounded-[4px] border border-cc-danger-tint-border bg-cc-danger-tint px-[14px] py-3 text-[12.5px] text-cc-danger-ink"
       >
         <span className="flex-1">
           Some courses could not be added. They are still saved in this browser.
@@ -107,7 +107,7 @@ export function GuestSavesImportBanner({
         <button
           type="button"
           onClick={onRun}
-          className="flex h-[30px] cursor-pointer items-center rounded-lg bg-cc-btn px-3 font-semibold text-[12.5px] text-cc-btn-fg hover:opacity-[0.88]"
+          className="flex h-[30px] cursor-pointer items-center rounded-[4px] bg-cc-btn px-3 font-semibold text-[12.5px] text-cc-btn-fg hover:opacity-[0.88]"
         >
           Try again
         </button>
@@ -118,7 +118,7 @@ export function GuestSavesImportBanner({
   if (!guestCodes.length) return null;
 
   return (
-    <div className="flex items-center gap-3 rounded-[10px] border border-cc-rule2 bg-cc-surface px-[14px] py-3 text-[12.5px] text-cc-ink2">
+    <div className="flex items-center gap-3 rounded-[4px] border border-cc-rule2 bg-cc-surface px-[14px] py-3 text-[12.5px] text-cc-ink2">
       <span className="flex-1">
         {guestCodes.length === 1
           ? "1 course saved in this browser is ready to add to your account."
@@ -127,7 +127,7 @@ export function GuestSavesImportBanner({
       <button
         type="button"
         onClick={onRun}
-        className="flex h-[30px] shrink-0 cursor-pointer items-center rounded-lg bg-cc-btn px-3 font-semibold text-[12.5px] text-cc-btn-fg hover:opacity-[0.88]"
+        className="flex h-[30px] shrink-0 cursor-pointer items-center rounded-[4px] bg-cc-btn px-3 font-semibold text-[12.5px] text-cc-btn-fg hover:opacity-[0.88]"
       >
         Add to my account
       </button>

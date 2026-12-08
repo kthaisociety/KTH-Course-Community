@@ -32,8 +32,9 @@ export interface CollectionsStripProps {
  * Explore's is the search bar and the school filter; this is the reader's
  * collections and the button that makes one. Both are exactly
  * `--cc-search-block-h` tall at `@3xl`, which is what puts the two pages'
- * workspace tab strips on the same line — measured at y=229 on a 1920px
- * viewport, on both routes.
+ * workspace tab strips on the same line — measured at the same y on a
+ * 1920px viewport, on both routes (229 before the rebrand's 40px page title,
+ * about 241 now).
  *
  * Before #208 Saved had nothing to put here and *reserved* the height as blank
  * padding on its row. The token's meaning changes with this component: it was
@@ -90,7 +91,7 @@ function StripSkeleton() {
       {SKELETON_KEYS.map((key) => (
         <div
           key={key}
-          className={`w-[118px] flex-none animate-pulse rounded-[9px] border border-cc-rule bg-cc-surface ${CONTROL_H}`}
+          className={`w-[118px] flex-none animate-pulse rounded-[4px] border border-cc-rule bg-cc-surface ${CONTROL_H}`}
         />
       ))}
     </div>
@@ -184,15 +185,15 @@ function ChipRow({ state }: { state: CollectionsState }) {
         /*
           Two layers, not one: `--cc-info` is a **translucent** blue, so on its
           own it takes the colour of whatever it is over. In the band that is
-          the page — `--cc-pg`, which is warm — and the button came out a muddy
-          cream rather than the pale blue it is meant to be, and did not match
-          the chips beside it, which are `--cc-surface`. So the surface goes
+          the page — `--cc-pg`, which in dark is darker than `--cc-surface` — and the
+          button came out a different blue from the one it is meant to be, and
+          did not match the chips beside it, which are `--cc-surface`. So the surface goes
           underneath as the background *colour* and the tint sits on top as a
           background *image*: blue over white, on one element and with no extra
           node. It tracks the theme through both tokens rather than pinning a
           literal white, which would invert in dark.
         */
-        className={`box-border flex flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[9px] border border-cc-hov border-dashed bg-cc-surface bg-[linear-gradient(var(--cc-info),var(--cc-info))] px-[13px] font-semibold text-[13px] text-cc-brand hover:border-cc-brand ${CONTROL_H}`}
+        className={`box-border flex flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-cc-hov border-dashed bg-cc-surface bg-[linear-gradient(var(--cc-info),var(--cc-info))] px-[13px] font-semibold text-[13px] text-cc-brand hover:border-cc-brand ${CONTROL_H}`}
       >
         <Plus size={14} aria-hidden />
         New collection
