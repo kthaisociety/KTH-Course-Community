@@ -7,6 +7,9 @@ const {
   transaction,
   deleteRows,
   where,
+  updateRows,
+  setValues,
+  updateWhere,
   insertRows,
   values,
   onConflictDoUpdate,
@@ -14,6 +17,9 @@ const {
   transaction: vi.fn(),
   deleteRows: vi.fn(),
   where: vi.fn(),
+  updateRows: vi.fn(),
+  setValues: vi.fn(),
+  updateWhere: vi.fn(),
   insertRows: vi.fn(),
   values: vi.fn(),
   onConflictDoUpdate: vi.fn(),
@@ -26,6 +32,9 @@ describe("replaceCourseExaminations", () => {
     vi.mocked(db.transaction).mockReset();
     deleteRows.mockReset().mockReturnValue({ where });
     where.mockReset().mockResolvedValue(undefined);
+    updateRows.mockReset().mockReturnValue({ set: setValues });
+    setValues.mockReset().mockReturnValue({ where: updateWhere });
+    updateWhere.mockReset().mockResolvedValue(undefined);
     insertRows.mockReset().mockReturnValue({ values });
     values.mockReset().mockReturnValue({ onConflictDoUpdate });
     onConflictDoUpdate.mockReset().mockResolvedValue(undefined);
@@ -34,6 +43,7 @@ describe("replaceCourseExaminations", () => {
         callback({
           delete: deleteRows,
           insert: insertRows,
+          update: updateRows,
         } as never) as never,
     );
   });
@@ -49,25 +59,48 @@ describe("replaceCourseExaminations", () => {
       },
     ];
 
-    await replaceCourseExaminations(["DD1000"], currentExaminations);
+    await replaceCourseExaminations(
+      [{ courseCode: "DD1000", isComplete: true }],
+      currentExaminations,
+    );
 
     expect(vi.mocked(db.transaction)).toHaveBeenCalledOnce();
     expect(deleteRows).toHaveBeenCalledWith(courseExaminations);
     expect(where).toHaveBeenCalledOnce();
+    expect(updateRows).toHaveBeenCalledOnce();
+    expect(setValues).toHaveBeenCalledWith({ examinationDataComplete: true });
+    expect(updateWhere).toHaveBeenCalledOnce();
     expect(insertRows).toHaveBeenCalledWith(courseExaminations);
     expect(values).toHaveBeenCalledWith(currentExaminations);
   });
 
   it("removes stale rows when a current syllabus has no examination modules", async () => {
-    await replaceCourseExaminations(["DD1000"], []);
+    await replaceCourseExaminations(
+      [{ courseCode: "DD1000", isComplete: true }],
+      [],
+    );
 
     expect(vi.mocked(db.transaction)).toHaveBeenCalledOnce();
     expect(deleteRows).toHaveBeenCalledWith(courseExaminations);
     expect(where).toHaveBeenCalledOnce();
+    expect(setValues).toHaveBeenCalledWith({ examinationDataComplete: true });
     expect(insertRows).not.toHaveBeenCalled();
   });
 
-  it("leaves courses without a current syllabus untouched", async () => {
+  it("marks incomplete coverage unknown without replacing existing rows", async () => {
+    await replaceCourseExaminations(
+      [{ courseCode: "DD1000", isComplete: false }],
+      [],
+    );
+
+    expect(vi.mocked(db.transaction)).toHaveBeenCalledOnce();
+    expect(deleteRows).not.toHaveBeenCalled();
+    expect(updateRows).toHaveBeenCalledOnce();
+    expect(setValues).toHaveBeenCalledWith({ examinationDataComplete: false });
+    expect(insertRows).not.toHaveBeenCalled();
+  });
+
+  it("does nothing when no current syllabus was ingested", async () => {
     await replaceCourseExaminations([], []);
 
     expect(vi.mocked(db.transaction)).not.toHaveBeenCalled();

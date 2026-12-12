@@ -59,25 +59,45 @@ export async function upsertCourseExploreSearchState(input: {
     });
 }
 
-/** Replace examination rows only for courses with a successfully ingested current syllabus. */
+/** Persist examination rows and completeness atomically per course batch. */
 export async function replaceCourseExaminations(
-  courseCodes: string[],
+  coverage: Array<{ courseCode: string; isComplete: boolean }>,
   examinations: InsertCourseExamination[],
 ): Promise<void> {
   const courseChunkSize = 500;
   const examinationChunkSize = 1000;
 
-  for (let i = 0; i < courseCodes.length; i += courseChunkSize) {
-    const courseChunk = courseCodes.slice(i, i + courseChunkSize);
-    const coveredCourses = new Set(courseChunk);
+  for (let i = 0; i < coverage.length; i += courseChunkSize) {
+    const courseChunk = coverage.slice(i, i + courseChunkSize);
+    const completeCodes = courseChunk
+      .filter((course) => course.isComplete)
+      .map((course) => course.courseCode);
+    const incompleteCodes = courseChunk
+      .filter((course) => !course.isComplete)
+      .map((course) => course.courseCode);
+    const completeCourseSet = new Set(completeCodes);
     const currentExaminations = examinations.filter((examination) =>
-      coveredCourses.has(examination.courseCode),
+      completeCourseSet.has(examination.courseCode),
     );
 
     await db.transaction(async (tx) => {
-      await tx
-        .delete(courseExaminations)
-        .where(inArray(courseExaminations.courseCode, courseChunk));
+      if (completeCodes.length > 0) {
+        await tx
+          .delete(courseExaminations)
+          .where(inArray(courseExaminations.courseCode, completeCodes));
+
+        await tx
+          .update(courses)
+          .set({ examinationDataComplete: true })
+          .where(inArray(courses.code, completeCodes));
+      }
+
+      if (incompleteCodes.length > 0) {
+        await tx
+          .update(courses)
+          .set({ examinationDataComplete: false })
+          .where(inArray(courses.code, incompleteCodes));
+      }
 
       for (
         let j = 0;
