@@ -92,3 +92,5 @@ transcript_pdfs/
 
 #worktrees for git
 .claude/worktrees/
+# Course-analysis ingest output (bun run ingest:analyses)
+/apps/web/.course-analyses*/

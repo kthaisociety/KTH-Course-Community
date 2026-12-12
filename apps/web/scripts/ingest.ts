@@ -1,14 +1,13 @@
-import { runNeonIngest, runNeonTest } from "../server/ingest/ingest";
-
-const args = process.argv.slice(2);
-const test = args.includes("--test");
+import { parseIngestArgs } from "../server/ingest/args";
+import { runIngest, runTestIngest } from "../server/ingest/ingest";
 
 async function main() {
-  if (test) {
-    await runNeonTest();
+  const { testCourses } = parseIngestArgs(process.argv.slice(2));
+  if (testCourses !== undefined) {
+    await runTestIngest(testCourses);
     return;
   }
-  await runNeonIngest();
+  await runIngest();
 }
 
 main().catch((err) => {

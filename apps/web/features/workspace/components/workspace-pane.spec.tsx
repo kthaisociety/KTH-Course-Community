@@ -23,6 +23,7 @@ import { WorkspacePane } from "./workspace-pane";
 
 const useCourseDetails = vi.fn();
 const useCourseSummaries = vi.fn();
+const useCourseAnalysisDigest = vi.fn();
 const useReviewList = vi.fn();
 const addReview = vi.fn();
 const editReview = vi.fn();
@@ -43,6 +44,7 @@ vi.mock("@/lib/auth-client", () => ({
 vi.mock("@/features/courses", () => ({
   useCourseDetails: (code: string) => useCourseDetails(code),
   useCourseSummaries: (codes: string[]) => useCourseSummaries(codes),
+  useCourseAnalysisDigest: (code: string) => useCourseAnalysisDigest(code),
 }));
 
 // `ReviewList` is the reviews feature's own list of designed Review Cards.
@@ -275,6 +277,7 @@ beforeEach(() => {
     error: null,
   });
   setStats(REVIEWED);
+  useCourseAnalysisDigest.mockReturnValue({ data: null });
   setReviewList([]);
   useMe.mockReturnValue({
     isAuthenticated: true,
@@ -355,6 +358,101 @@ describe("WorkspacePane", () => {
 });
 
 describe("the details tab", () => {
+  describe("KTH's course evaluations", () => {
+    const digest = {
+      courseCode: "DD2380",
+      basedOn: {
+        from: "20231",
+        to: "20241",
+        analyses: 4,
+        surveyRespondents: 80,
+      },
+      passRatePercent: 69.7,
+      workloadHoursPerWeek: null,
+      highlights: [
+        {
+          topic: "structure",
+          view: "positive",
+          statement: "Clear course structure",
+          rounds: 4,
+        },
+        {
+          topic: "workload",
+          view: "negative",
+          statement: "Too much content",
+          rounds: 2,
+        },
+        {
+          topic: "assignments",
+          view: "positive",
+          statement: "Good labs",
+          rounds: 1,
+        },
+      ],
+      changedSince: {
+        term: "20242",
+        because: ["examiner"],
+        laterNotPublic: true,
+      },
+    };
+
+    it("shows them beside the reviews, from their own source", () => {
+      useCourseAnalysisDigest.mockReturnValue({ data: digest });
+      renderPane([openCourse("details")]);
+
+      expect(screen.getByText("Course evaluations")).toBeInTheDocument();
+      expect(screen.getByText("VT23 – VT24")).toBeInTheDocument();
+      expect(screen.getByText("70%")).toBeInTheDocument();
+      expect(screen.getByText("every time")).toBeInTheDocument();
+      // Colour and the word "often" are backed by text a screen reader reads.
+      expect(
+        screen.getByText("Raised in 4 of 4 course evaluations"),
+      ).toBeInTheDocument();
+      expect(screen.getAllByText("Positive:")).toHaveLength(2);
+      expect(screen.getByText(/Structure ·/)).toBeInTheDocument();
+      expect(screen.getByText("sometimes")).toBeInTheDocument();
+      expect(
+        screen.getByText(
+          /New examiner since HT24\. Later analyses are not public/,
+        ),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: /4 reports · 80 survey answers/ }),
+      ).toHaveAttribute("href", "https://www.kth.se/kursutveckling/DD2380");
+      // The reviews link is still there, once.
+      expect(
+        screen.getAllByRole("button", { name: /Read all \d+ reviews/ }),
+      ).toHaveLength(1);
+    });
+
+    it("does not call later analyses private when they are PDFs it could not read", () => {
+      useCourseAnalysisDigest.mockReturnValue({
+        data: {
+          ...digest,
+          changedSince: { ...digest.changedSince, laterNotPublic: false },
+        },
+      });
+      renderPane([openCourse("details")]);
+      expect(screen.getByText(/New examiner since HT24/)).toBeInTheDocument();
+      expect(screen.queryByText(/not public/)).not.toBeInTheDocument();
+    });
+
+    it("still shows them on a course nobody here has reviewed", () => {
+      setStats(UNREVIEWED);
+      useCourseAnalysisDigest.mockReturnValue({ data: digest });
+      renderPane([openCourse("details")]);
+      expect(
+        screen.getByText("No reviews yet — be the first to write one."),
+      ).toBeInTheDocument();
+      expect(screen.getByText("Course evaluations")).toBeInTheDocument();
+    });
+
+    it("draws nothing of theirs for a course KTH published none for", () => {
+      renderPane([openCourse("details")]);
+      expect(screen.queryByText("Course evaluations")).not.toBeInTheDocument();
+    });
+  });
+
   it("renders the catalogue entry and its offerings", () => {
     renderPane([openCourse("details")]);
 

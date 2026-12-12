@@ -24,6 +24,7 @@
     "ingest": "bun run --filter kth-course-community-web ingest",
     "reindex:search": "bun run --filter kth-course-community-web reindex:search",
     "ingest:programmes": "bun run --filter kth-course-community-web ingest:programmes",
+    "ingest:analyses": "bun run --filter kth-course-community-web ingest:analyses",
     "backfill:tiers": "bun run --filter kth-course-community-web backfill:tiers",
     "backfill:placements": "bun run --filter kth-course-community-web backfill:placements",
     "db:push": "bun run --filter kth-course-community-web db:push",

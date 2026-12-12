@@ -14,6 +14,7 @@
     "ingest": "bun --env-file=.env.local scripts/ingest.ts",
     "reindex:search": "bun --env-file=.env.local scripts/reindex-search.ts",
     "ingest:programmes": "bun scripts/ingest-programmes.ts",
+    "ingest:analyses": "bun --env-file=.env.local scripts/ingest-course-analyses.ts",
     "backfill:tiers": "bun --env-file=.env.local scripts/backfill-personalization-tiers.ts",
     "backfill:placements": "bun --env-file=.env.local scripts/backfill-graph-placements.ts",
     "db:generate": "drizzle-kit generate --config server/db/drizzle.config.ts",
