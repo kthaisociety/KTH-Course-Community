@@ -131,7 +131,51 @@ describe("toCourseDetail", () => {
             gradeScaleCode: "PF",
           },
         ],
+        isComplete: true,
       },
+    });
+  });
+
+  it("marks an exam set incomplete when any module cannot be parsed", () => {
+    const syllabus = sv.syllabusList[1];
+    const detailWithPartialExams = toCourseDetail(
+      {
+        ...sv,
+        syllabusList: [
+          {
+            ...syllabus,
+            course_examination:
+              "<ul><li>TEN1 - Tentamen, 7,5 hp, betygsskala: A, B, C, D, E, FX, F</li><li>unreadable project module</li></ul>",
+          },
+        ],
+      },
+      en,
+      vi.fn(),
+    );
+
+    expect(detailWithPartialExams.examinationSets["20192"]).toMatchObject({
+      examinationRounds: [{ examCode: "TEN1" }],
+      isComplete: false,
+    });
+  });
+
+  it("marks a missing examination field incomplete", () => {
+    const detailWithoutExamField = toCourseDetail(
+      {
+        ...sv,
+        syllabusList: [
+          {
+            course_valid_from: { year: 2020, semesterNumber: 1 },
+          },
+        ],
+      },
+      en,
+      vi.fn(),
+    );
+
+    expect(detailWithoutExamField.examinationSets["20201"]).toEqual({
+      examinationRounds: [],
+      isComplete: false,
     });
   });
 
