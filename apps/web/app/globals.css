@@ -310,7 +310,7 @@
 
      Resolved: light `#9dbfe4` — 1.91:1 on `--cc-surface`, 3.98:1 against the
      `--cc-bar` half beside it, and 3.98:1 under its `--cc-brand` label.
-     Dark `#1e4470` — 1.86:1 on `--cc-surface` (light's own 1.91:1), and 4.63:1
+     Dark `#1e4470` — 1.72:1 on `--cc-surface` (light's own is 1.91:1), and 4.63:1
      both against the `--cc-bar` half and under its `--cc-brand` label. Neither
      disappears into its ground and neither is mistakable for the half beside
      it. */
@@ -405,17 +405,18 @@
    terms of these and `.dark` lands on that same `<html>` element, so the whole
    primitive set swaps with them.
 
-   The ground is near-black and the brand is carried by fields: the rail and
+   The ground is a deep blue — Brand Blue's hue taken very dark, not a neutral
+   black, so the rail sits on its own family — and the brand is carried by fields: the rail and
    the landing band are Brand Blue, and so is a filled button. Brand Blue is
-   2.6:1 on this page, so it is never text here — `--cc-brand` and `--cc-bar`
-   are the tint `#8bb3ef` (9.2:1), and `--cc-btn` is Brand Blue under white.
+   2.5:1 on this page, so it is never text here — `--cc-brand` and `--cc-bar`
+   are the tint `#8bb3ef` (8.7:1), and `--cc-btn` is Brand Blue under white.
    That split is the thing to keep in mind when painting with `--cc-btn`: it is
    a button's background and nothing else. */
 .dark {
-  --cc-pg: #0a0a0a;
-  --cc-surface: #141414;
-  --cc-inset: #0f0f0f;
-  --cc-pill: #262626;
+  --cc-pg: #0a1220;
+  --cc-surface: #111c30;
+  --cc-inset: #0d1729;
+  --cc-pill: #1e2c47;
   --cc-rail: #1751a6;
   --cc-rail-fg: #ffffff;
   --cc-rail-muted: rgba(255, 255, 255, 0.82);
@@ -424,14 +425,14 @@
   --cc-rail-active: rgba(255, 255, 255, 0.16);
   --cc-rail-active-fg: #ffffff;
   --cc-ink: #fafafa;
-  --cc-ink2: #e5e5e5;
-  --cc-muted: #a8a8a8;
-  --cc-dim: #a8a8a8;
-  --cc-dim2: #8f8f8f;
-  --cc-chip-ink: #d4d4d4;
-  --cc-rule: #262626;
-  --cc-rule2: #333333;
-  --cc-rule3: #454545;
+  --cc-ink2: #e3e7ee;
+  --cc-muted: #a7b0c0;
+  --cc-dim: #a7b0c0;
+  --cc-dim2: #8d97ab;
+  --cc-chip-ink: #d0d6e0;
+  --cc-rule: #1e2c47;
+  --cc-rule2: #2a3b5c;
+  --cc-rule3: #3d5078;
   --cc-hov: #8bb3ef;
   --cc-brand: #8bb3ef;
   --cc-btn: #1751a6;
@@ -444,7 +445,7 @@
   --cc-info: rgba(139, 179, 239, 0.1);
   /* The review draft's call to action is amber here where light is blue. That
      hue change is the design's, not a mistake: `--cc-warn-btn` is also the
-     accent on a review card, where it is read as text, and Brand Blue is 2.6:1
+     accent on a review card, where it is read as text, and Brand Blue is 2.5:1
      on this ground. */
   --cc-warn: rgba(223, 165, 60, 0.16);
   --cc-warn-border: rgba(223, 165, 60, 0.3);
@@ -452,7 +453,7 @@
   --cc-warn-btn: #dfa53c;
   --cc-warn-btn-fg: #1a1305;
   --cc-score-workload: #e8b563;
-  --cc-info-solid: #14233b;
+  --cc-info-solid: #16294a;
   --cc-warn-solid: #2a2212;
   --cc-success: #5fd08a;
   --cc-success-fg: #0c2417;
@@ -461,7 +462,7 @@
 
   /* Community graph node colours — dark. The design lifts each light hue to the
      same hue at a much higher lightness, because the light set is mixed for the
-     white page and disappears into `--cc-pg`'s near-black. The names, and which
+     white page and disappears into `--cc-pg`'s deep blue. The names, and which
      name means which hue, do not change. */
   --cc-node-aurora: #5fd8c4;
   --cc-node-ember: #f2946f;

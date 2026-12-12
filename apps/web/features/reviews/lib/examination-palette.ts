@@ -27,9 +27,9 @@ type ExaminationKey = (typeof EXAMINATION_DISTRIBUTION_KEYS)[number];
  * problem, so the repo says one thing about green rather than two.
  *
  * The 2026-12-08 export retuned `exam`, `assignments` and `projects` for its
- * white and `#141414` grounds, so every segment is at least 3:1 against both
- * (`exam` was 2.4:1 on `#141414`, `assignments` 2.2:1 on white, `projects`
- * 2.9:1 on `#141414`). `exam` is therefore no longer exactly Brand Blue: a
+ * white and dark-surface grounds (`#141414` then, `#111c30` since), so every segment is at least 3:1 against both
+ * (`exam` was 2.4:1 on the dark surface, `assignments` 2.2:1 on white,
+ * `projects` 2.9:1 on the dark surface). `exam` is therefore no longer exactly Brand Blue: a
  * categorical colour that must hold in both themes cannot be one that fails
  * 3:1 in dark.
  *

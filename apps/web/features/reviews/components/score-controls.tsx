@@ -23,7 +23,7 @@ import { MAX_REVIEW_SCORE, MIN_REVIEW_SCORE } from "@/types";
  *    pane drew a different slider from the card. A duplicate that is only wrong
  *    in one theme is why this kind of copy survives review. The track is now
  *    `--cc-bar`, not `--cc-btn`: it is a meter fill, not a button, and dark
- *    Brand Blue under `--cc-btn` is 2.6:1 on the page while `--cc-bar` is the
+ *    Brand Blue under `--cc-btn` is 2.5:1 on the page while `--cc-bar` is the
  *    `#8bb3ef` tint (`docs/design_ref/2026-12-08/README.md`, "Dark").
  *
  * It lives in `features/reviews` and not in `pane-parts.tsx` because the score

@@ -302,7 +302,7 @@ function readPalette(canvas: HTMLCanvasElement): Palette {
   }
   return {
     // A grey rather than a brand tint, so the nodes are the only blue on the
-    // canvas and the edges read as quiet structure on white and on near-black
+    // canvas and the edges read as quiet structure on white and on deep blue
     // alike (`docs/design_ref/2026-12-08/README.md`: Brand Blue is the single
     // accent).
     line: read("--cc-muted"),

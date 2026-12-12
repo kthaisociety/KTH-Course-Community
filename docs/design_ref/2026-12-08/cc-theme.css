@@ -7,8 +7,9 @@
    and nine names are added for surfaces that used to be painted without one.
 
    Light is a white page and a white rail with Brand Blue `#1751a6` as the one
-   accent. Dark is a near-black page on which the rail and the landing band
-   become fields of Brand Blue. Brand Blue is 2.6:1 on that ground, so in dark
+   accent. Dark is a deep blue page (Brand Blue's hue taken
+   very dark, `#0a1220`, with its greys cooled to match) on which the rail and the landing band
+   become fields of Brand Blue. Brand Blue is 2.5:1 on that ground, so in dark
    it is a fill and never text: `--brand` (links, brand text) and `--bar`
    (meters) are the tint `#8bb3ef`, `--btn` is Brand Blue under white.
 
@@ -93,10 +94,10 @@
 }
 
 [data-cc-theme="dark"] {
-  --pg: #0a0a0a;
-  --surface: #141414;
-  --inset: #0f0f0f;
-  --pill: #262626;
+  --pg: #0a1220;
+  --surface: #111c30;
+  --inset: #0d1729;
+  --pill: #1e2c47;
   --rail: #1751a6;
   --railFg: #ffffff;
   --railMuted: rgba(255, 255, 255, .82);
@@ -107,14 +108,14 @@
   --railBtn: #ffffff;
   --railBtnFg: #1751a6;
   --ink: #fafafa;
-  --ink2: #e5e5e5;
-  --muted: #a8a8a8;
-  --dim: #a8a8a8;
-  --dim2: #8f8f8f;
-  --chipInk: #d4d4d4;
-  --rule: #262626;
-  --rule2: #333333;
-  --rule3: #454545;
+  --ink2: #e3e7ee;
+  --muted: #a7b0c0;
+  --dim: #a7b0c0;
+  --dim2: #8d97ab;
+  --chipInk: #d0d6e0;
+  --rule: #1e2c47;
+  --rule2: #2a3b5c;
+  --rule3: #3d5078;
   --hov: #8bb3ef;
   --brand: #8bb3ef;
   --btn: #1751a6;
@@ -131,7 +132,7 @@
   --warnBtn: #dfa53c;
   --warnBtnFg: #1a1305;
   --scoreWorkload: #e8b563;
-  --infoSolid: #14233b;
+  --infoSolid: #16294a;
   --warnSolid: #2a2212;
   --success: #5fd08a;
   --successFg: #0c2417;

@@ -14,7 +14,8 @@ rules in full and whose `cc-theme.css` is the only definition of the palette.
 - **Three typefaces, one job each.** A title looks like a title because of its face,
   not its weight.
 - **Both themes are the brand.** Dark is not light inverted: it carries Brand Blue
-  as fields rather than as text.
+  as fields rather than as text, on a ground that is Brand Blue's own hue taken
+  very dark rather than a neutral black.
 
 ## Colour
 
@@ -25,18 +26,18 @@ colour change starts in `cc-theme.css`. Do not write a hex in a component.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `pg` | `#ffffff` | `#0a0a0a` | Page |
-| `surface` | `#ffffff` | `#141414` | Cards, fields, menus |
-| `pill` | `#eceef1` | `#262626` | Chips, tracks, hover fills |
-| `ink` / `muted` | `#000000` / `#5e5e5e` | `#fafafa` / `#a8a8a8` | Text |
-| `rule` / `rule2` / `rule3` | `#e5e6eb` / `#c4c6cd` / `#c4c6cd` | `#262626` / `#333333` / `#454545` | Row hairline, card border, control border |
+| `pg` | `#ffffff` | `#0a1220` | Page |
+| `surface` | `#ffffff` | `#111c30` | Cards, fields, menus |
+| `pill` | `#eceef1` | `#1e2c47` | Chips, tracks, hover fills |
+| `ink` / `muted` | `#000000` / `#5e5e5e` | `#fafafa` / `#a7b0c0` | Text |
+| `rule` / `rule2` / `rule3` | `#e5e6eb` / `#c4c6cd` / `#c4c6cd` | `#1e2c47` / `#2a3b5c` / `#3d5078` | Row hairline, card border, control border |
 | `brand` | `#1751a6` | `#8bb3ef` | Links and brand-coloured text |
 | `btn` / `btn-fg` | `#1751a6` / `#ffffff` | `#1751a6` / `#ffffff` | A filled button and its label |
 | `bar` | `#1751a6` | `#8bb3ef` | The filled part of a meter, slider or progress track |
 | `rail` | `#ffffff` | `#1751a6` | The sidebar; draw on it with `rail-fg`, `rail-muted`, `rail-active` |
 | `band` | `#ffffff` | `#1751a6` | The landing's three-column band |
 
-The rule that is easy to get wrong: **in dark, Brand Blue is 2.6:1 on the page, so it
+The rule that is easy to get wrong: **in dark, Brand Blue is 2.5:1 on the page, so it
 is a fill and never text or a thin mark.** `btn` is a button's background and
 nothing else. Brand-coloured text is `brand`; a meter's fill is `bar`. In light all
 three are the same blue, so a mistake only shows in dark — check both.

@@ -27,9 +27,12 @@ Brand Blue `#1751a6` as the single accent. `cc-theme.css` is the only definition
 **Light.** White page, white rail. Brand Blue is links, the active nav item, filled
 buttons and meters.
 
-**Dark.** Near-black page `#0a0a0a`, surfaces `#141414`. The rail and the landing's
+**Dark.** A deep blue page `#0a1220` with surfaces `#111c30`: Brand Blue's own hue
+(216°) taken very dark, not a neutral black, so the Brand Blue rail sits on a ground
+of its own family instead of cutting against it. The greys that sit on it are cooled
+to match. The rail and the landing's
 three-column band become fields of Brand Blue, and filled buttons stay Brand Blue
-under white. Brand Blue is 2.6:1 on this ground, so it is never text or a thin
+under white. Brand Blue is 2.5:1 on this ground, so it is never text or a thin
 mark in dark: brand text and meter fills are the tint `#8bb3ef`.
 
 **Type.** Three faces, each with one job.
