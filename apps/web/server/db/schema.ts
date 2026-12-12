@@ -87,6 +87,9 @@ export const courses = pgTable(
     department: text("department").notNull(),
     educationalLevelCode: text("educational_level_code"),
     gradeScaleCode: text("grade_scale_code"),
+    examinationDataComplete: boolean("examination_data_complete")
+      .notNull()
+      .default(false),
 
     // from latest publicSyllabusVersions entry
     goals: text("goals"),

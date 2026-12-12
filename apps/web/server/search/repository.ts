@@ -18,7 +18,7 @@ const coursesWithoutFinalExam = sql`NOT EXISTS (
       OR lower(coalesce(exam_module.title, '')) LIKE '%tentamen%'
       OR lower(coalesce(exam_module.title, '')) LIKE '%final exam%'
     )
-)`;
+) AND ${schema.courses.examinationDataComplete}`;
 
 /**
  * `size` is the LIMIT, exactly — never inflated to leave room for a filter

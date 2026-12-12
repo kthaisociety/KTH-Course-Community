@@ -215,6 +215,7 @@ async function convertCourses(courses: z.infer<typeof CoursesSchema>): Promise<{
         department: detail.course.department.name,
         educationalLevelCode: detail.course.educationalLevelCode,
         gradeScaleCode: detail.course.gradeScaleCode,
+        examinationDataComplete: false,
         goals: latest?.courseSyllabus.goals ?? "",
         content: latest?.courseSyllabus.content ?? "",
         eligibility: latest?.courseSyllabus.eligibility ?? "",
@@ -237,6 +238,7 @@ async function convertCourses(courses: z.infer<typeof CoursesSchema>): Promise<{
       const latestExamSet = Object.entries(detail.examinationSets).sort(
         ([a], [b]) => b.localeCompare(a),
       )[0]?.[1];
+      insertCourse.examinationDataComplete = latestExamSet?.isComplete === true;
       const insertExaminations: InsertCourseExamination[] = (
         latestExamSet?.examinationRounds ?? []
       ).map((e) => ({
@@ -291,6 +293,7 @@ async function upsertCourses(courses: InsertCourse[]) {
           department: sql`excluded.department`,
           educationalLevelCode: sql`excluded.educational_level_code`,
           gradeScaleCode: sql`excluded.grade_scale_code`,
+          examinationDataComplete: sql`excluded.examination_data_complete`,
           goals: sql`excluded.goals`,
           content: sql`excluded.content`,
           eligibility: sql`excluded.eligibility`,
