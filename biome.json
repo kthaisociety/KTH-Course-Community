@@ -17,7 +17,8 @@
       "!migrations",
       "!drizzle",
       "!docs/design_ref",
-      "!apps/web/server/programme/data"
+      "!apps/web/server/programme/data",
+      "!apps/web/server/course-analysis/data"
     ]
   },
   "formatter": {

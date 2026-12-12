@@ -1,5 +1,6 @@
 import { collectionsRouter } from "../collections/router";
 import { courseRouter } from "../course/router";
+import { courseAnalysisRouter } from "../course-analysis/router";
 import { feedbackRouter } from "../feedback/router";
 import { graphRouter } from "../graph/router";
 import { healthRouter } from "../health/router";
@@ -14,6 +15,7 @@ import { createTRPCRouter } from "./trpc";
 
 export const appRouter = createTRPCRouter({
   course: courseRouter,
+  courseAnalysis: courseAnalysisRouter,
   search: searchRouter,
   reviews: reviewsRouter,
   saved: savedRouter,
