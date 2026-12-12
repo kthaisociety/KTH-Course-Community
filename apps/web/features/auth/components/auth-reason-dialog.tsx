@@ -57,7 +57,7 @@ const REASONS: Record<
   },
   /**
    * The Taken Courses gate. Its kicker and title are the artboard's own —
-   * `docs/design_ref/2026-09-06/Course Community - Taken Courses.dc.html`
+   * `docs/design_ref/2026-12-08/Course Community - Taken Courses.dc.html`
    * draws "ONE STEP LEFT" over "Sign in to keep this list", and puts the second
    * of those on the confirm button that opens this. The body is the artboard's
    * `authReturnLine` for a reader who has rows waiting.
@@ -128,10 +128,10 @@ export function AuthReasonDialog({
     <Dialog open={reason !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         showCloseButton={false}
-        className="cc-theme w-[400px] max-w-[calc(100vw-2rem)] gap-0 rounded-[14px] bg-cc-surface p-6 text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
+        className="cc-theme w-[400px] max-w-[calc(100vw-2rem)] gap-0 rounded-[4px] bg-cc-surface p-6 text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
       >
         <div className="flex items-center justify-between gap-3">
-          <span className="font-semibold text-[11px] text-cc-brand uppercase tracking-[0.06em]">
+          <span className="font-medium font-mono text-[11px] text-cc-brand uppercase">
             {copy.kicker}
           </span>
           <button
@@ -139,13 +139,13 @@ export function AuthReasonDialog({
             onClick={onClose}
             title="Close"
             aria-label="Close"
-            className="cursor-pointer flex size-[26px] items-center justify-center rounded-[7px] text-[17px] text-cc-dim leading-none hover:bg-cc-pill"
+            className="cursor-pointer flex size-[26px] items-center justify-center rounded-[4px] text-[17px] text-cc-dim leading-none hover:bg-cc-pill"
           >
             ×
           </button>
         </div>
 
-        <DialogTitle className="mt-2 font-semibold text-[19px] leading-[1.25] tracking-[-0.012em]">
+        <DialogTitle className="mt-2 font-normal font-serif text-[24px] leading-[1.15] tracking-[-0.02em]">
           {copy.title}
         </DialogTitle>
         <DialogDescription className="mt-1.5 text-[13.5px] text-cc-muted leading-[1.5]">
@@ -157,7 +157,7 @@ export function AuthReasonDialog({
             type="button"
             disabled={pending !== null}
             onClick={() => signInWith("google")}
-            className="cursor-pointer flex h-[42px] items-center justify-center gap-2 rounded-[9px] bg-cc-btn font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88] disabled:opacity-60 [&>svg]:size-4 [&>svg]:shrink-0"
+            className="cursor-pointer flex h-[42px] items-center justify-center gap-2 rounded-[4px] bg-cc-btn font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88] disabled:opacity-60 [&>svg]:size-4 [&>svg]:shrink-0"
           >
             {pending === "google" ? <Spinner /> : <GoogleIcon />}
             Continue with Google
@@ -166,7 +166,7 @@ export function AuthReasonDialog({
             type="button"
             disabled={pending !== null}
             onClick={() => signInWith("github")}
-            className="cursor-pointer flex h-[42px] items-center justify-center gap-2 rounded-[9px] border border-cc-rule3 bg-cc-surface font-medium text-[13.5px] text-cc-ink hover:border-cc-hov disabled:opacity-60 [&>svg]:size-4 [&>svg]:shrink-0"
+            className="cursor-pointer flex h-[42px] items-center justify-center gap-2 rounded-[4px] border border-cc-rule3 bg-cc-surface font-medium text-[13.5px] text-cc-ink hover:border-cc-hov disabled:opacity-60 [&>svg]:size-4 [&>svg]:shrink-0"
           >
             {pending === "github" ? <Spinner /> : <GithubIcon />}
             Continue with GitHub
@@ -175,7 +175,7 @@ export function AuthReasonDialog({
             type="button"
             disabled={pending !== null}
             onClick={() => router.push(authHref(destination()))}
-            className="cursor-pointer flex h-[42px] items-center justify-center rounded-[9px] border border-cc-rule3 bg-cc-surface font-medium text-[13.5px] text-cc-ink hover:border-cc-hov disabled:opacity-60"
+            className="cursor-pointer flex h-[42px] items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-surface font-medium text-[13.5px] text-cc-ink hover:border-cc-hov disabled:opacity-60"
           >
             Continue with email
           </button>

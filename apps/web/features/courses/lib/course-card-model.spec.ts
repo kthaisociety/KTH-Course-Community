@@ -132,7 +132,7 @@ describe("toCourseCardModel", () => {
       );
       expect(c.prereq).toBe("DD1337, SF1918");
       expect(c.prereqCourses[0]?.radius).toBe("999px");
-      expect(c.prereqCourses[1]?.radius).toBe("6px");
+      expect(c.prereqCourses[1]?.radius).toBe("4px");
       // The tick is display-only; nothing here marks the prerequisite taken.
       expect(c.prereqCourses[1]?.taken).toBeUndefined();
     });

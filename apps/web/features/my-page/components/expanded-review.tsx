@@ -36,7 +36,7 @@ type Props = {
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-[12px] border border-cc-rule bg-cc-pg p-4">
+    <div className="rounded-[4px] border border-cc-rule bg-cc-pg p-4">
       {children}
     </div>
   );
@@ -52,7 +52,7 @@ function Card({ children }: { children: React.ReactNode }) {
  * state, and it is the review editor every other surface writes a review in.
  *
  * The header band is the one
- * `docs/design_ref/2026-09-06/Course Community - My Page.dc.html:211` draws for
+ * `docs/design_ref/2026-12-08/Course Community - My Page.dc.html:211` draws for
  * its `isDetail` branch, and the band is all this keeps of that branch: the
  * review no longer takes the whole tab, so the columns and the reviews the
  * reader upvoted stay where they were. ADR 0010 records that choice, and that
@@ -142,14 +142,14 @@ export function ExpandedReview({
         </button>
       ) : null}
 
-      <div className="overflow-hidden rounded-[12px] border border-cc-rule bg-cc-surface">
+      <div className="overflow-hidden rounded-[4px] border border-cc-rule2 bg-cc-surface">
         <div className="border-cc-warn-border border-b bg-cc-warn-solid px-[22px] pt-5 pb-[18px]">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <div className="font-medium font-mono text-[12.5px] text-cc-brand">
+              <div className="font-medium font-mono text-[11.5px] text-cc-brand">
                 {review.courseCode}
               </div>
-              <h2 className="mt-[7px] font-semibold text-[21px] leading-[1.25]">
+              <h2 className="mt-[7px] font-normal font-serif text-[23px] text-cc-brand leading-[1.15] tracking-[-0.01em]">
                 {course?.titleEng ?? review.courseCode}
               </h2>
               <p className="mt-1.5 text-[12.5px] text-cc-dim">{meta}</p>
@@ -239,7 +239,7 @@ export function ExpandedReview({
                 }
                 onClick={save}
                 className={cn(
-                  "flex h-[38px] cursor-pointer items-center rounded-[9px] px-4 font-semibold text-[13px] disabled:cursor-not-allowed",
+                  "flex h-[38px] cursor-pointer items-center rounded-[4px] px-4 font-semibold text-[13px] disabled:cursor-not-allowed",
                   isAnswered(shown)
                     ? "bg-cc-btn text-cc-btn-fg"
                     : "bg-cc-pill text-cc-dim",
@@ -252,14 +252,14 @@ export function ExpandedReview({
                 <button
                   type="button"
                   onClick={onDelete}
-                  className="flex h-[38px] cursor-pointer items-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink transition-colors hover:border-cc-danger hover:text-cc-danger"
+                  className="flex h-[38px] cursor-pointer items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink transition-colors hover:border-cc-danger hover:text-cc-danger"
                 >
                   Delete review
                 </button>
                 <button
                   type="button"
                   onClick={startEditing}
-                  className="flex h-[38px] cursor-pointer items-center gap-2 rounded-[9px] bg-cc-btn px-4 font-semibold text-[13px] text-cc-btn-fg"
+                  className="flex h-[38px] cursor-pointer items-center gap-2 rounded-[4px] bg-cc-btn px-4 font-semibold text-[13px] text-cc-btn-fg"
                 >
                   <Pencil
                     aria-hidden

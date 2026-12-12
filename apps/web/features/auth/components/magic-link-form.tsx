@@ -15,9 +15,10 @@ const formSchema = z.object({
 
 /**
  * The design's **field**, from the "Controls" row of
- * `docs/design_ref/2026-09-06/Course Community - Design System.dc.html`: 40px
- * tall, 10px radius, 14px of side padding, `--rule3` around `--surface`, 14px
- * text. shadcn's `Input` is 32px at a 10px radius, which is what this was.
+ * `docs/design_ref/2026-12-08/Course Community - Design System.dc.html`: 40px
+ * tall, 14px of side padding, `--rule3` around `--surface`, 14px text, at the
+ * rebrand's 4px radius (`.field` in `docs/design_ref/2026-12-08/rebrand/c.css`).
+ * shadcn's `Input` is 32px, which is what this was.
  *
  * Focus is `globals.css`'s. The hand-rolled treatment that used to sit here
  * answered an export that drew no focus state; the 2026-09-06 one does.
@@ -30,15 +31,15 @@ const formSchema = z.object({
  * halves of "this is wrong" are the same colour.
  */
 const FIELD =
-  "h-10 w-full rounded-[10px] border border-cc-rule3 bg-cc-surface px-[14px] text-[14px] text-cc-ink outline-none aria-invalid:border-cc-danger";
+  "h-10 w-full rounded-[4px] border border-cc-rule3 bg-cc-surface px-[14px] text-[14px] text-cc-ink outline-none aria-invalid:border-cc-danger";
 
 /**
- * The design's **Primary action**, same row: 38px tall, 9px radius, 16px of
+ * The design's **Primary action**, same row: 38px tall, 4px radius, 16px of
  * side padding, `--btn` under `--btnFg` at 13.5px/600, and `.88` opacity on
  * hover.
  */
 const SUBMIT =
-  "flex h-[38px] w-full cursor-pointer items-center justify-center gap-2 rounded-[9px] bg-cc-btn px-4 font-semibold text-[13.5px] text-cc-btn-fg outline-none hover:opacity-[0.88] disabled:cursor-not-allowed disabled:opacity-60";
+  "flex h-[38px] w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-cc-btn px-4 font-semibold text-[13.5px] text-cc-btn-fg outline-none hover:opacity-[0.88] disabled:cursor-not-allowed disabled:opacity-60";
 
 /**
  * The first thing wrong with the address, in the words `formSchema` gave it.
@@ -99,7 +100,7 @@ export function MagicLinkForm() {
       // — "if an account exists for this email" — where we know perfectly well
       // that one was just sent, to an address the visitor typed a moment ago
       // and may want to check for a typo, and that it does not last long.
-      <output className="mt-4 flex animate-in items-start gap-[11px] rounded-[12px] border border-cc-success-tint-border bg-cc-success-tint px-4 py-[15px] duration-200 ease-out fade-in slide-in-from-bottom-[6px]">
+      <output className="mt-4 flex animate-in items-start gap-[11px] rounded-[4px] border border-cc-success-tint-border bg-cc-success-tint px-4 py-[15px] duration-200 ease-out fade-in slide-in-from-bottom-[6px]">
         <Mail
           size={17}
           strokeWidth={2.1}

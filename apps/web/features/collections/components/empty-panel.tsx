@@ -18,14 +18,14 @@ type Props = {
  */
 export function EmptyPanel({ title, body, action }: Props) {
   return (
-    <div className="rounded-[11px] border border-cc-rule bg-cc-surface p-6 text-center">
+    <div className="rounded-[4px] border border-cc-rule bg-cc-surface p-6 text-center">
       <div className="font-semibold text-[14.5px]">{title}</div>
       <div className="mt-[5px] text-[12.5px] text-cc-muted">{body}</div>
       {action ? (
         <button
           type="button"
           onClick={action.onClick}
-          className="mx-auto mt-[13px] flex h-[34px] w-max cursor-pointer items-center rounded-[9px] bg-cc-btn px-3.5 font-semibold text-[13px] text-cc-btn-fg hover:opacity-[0.88]"
+          className="mx-auto mt-[13px] flex h-[34px] w-max cursor-pointer items-center rounded-[4px] bg-cc-btn px-3.5 font-semibold text-[13px] text-cc-btn-fg hover:opacity-[0.88]"
         >
           {action.label}
         </button>

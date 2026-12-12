@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import { type AuthReason, AuthReasonDialog } from "@/features/auth";
+import { AccentTitle } from "@/features/shell/components/page-header";
 import { Rail } from "@/features/shell/components/rail";
 import { RailDrawer } from "@/features/shell/components/rail-drawer";
 import { SearchMorphProvider } from "@/features/shell/components/search-morph";
@@ -12,7 +13,7 @@ import { ThemeToggle } from "@/features/shell/components/theme-toggle";
 import { pageTitleFor } from "@/features/shell/lib/page-title";
 
 /**
- * The frame every route renders inside: the blue rail, the topbar, and the
+ * The frame every route renders inside: the rail, the topbar, and the
  * scrolling content column between them.
  *
  * Responsive is a container query on the frame itself, not a viewport media
@@ -65,15 +66,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open menu"
-            className="flex size-[36px] shrink-0 cursor-pointer items-center justify-center rounded-[9px] text-cc-brand hover:bg-cc-pill @3xl/shell:hidden"
+            className="flex size-[36px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-cc-brand hover:bg-cc-pill @3xl/shell:hidden"
           >
             <Menu size={19} strokeWidth={2} aria-hidden />
           </button>
           {/* The page you are on, named the way the Mobile Preview names it —
               from the route, so it is right on the first paint. The brand is
               not lost with the rail: the drawer carries it, as it does there. */}
-          <h1 className="min-w-0 flex-1 truncate font-semibold text-[16px] leading-[1.2] @3xl/shell:hidden">
-            {pageTitleFor(pathname)}
+          <h1 className="min-w-0 flex-1 truncate font-normal font-serif text-[22px] leading-[1.2] tracking-[-0.02em] @3xl/shell:hidden">
+            <AccentTitle>{pageTitleFor(pathname)}</AccentTitle>
           </h1>
           <ThemeToggle />
         </header>

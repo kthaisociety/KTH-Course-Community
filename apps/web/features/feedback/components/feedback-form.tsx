@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { useSubmitFeedback } from "../api/mutations";
 
 /**
- * The **Feedback form** — `docs/design_ref/2026-09-06/Course Community - Contact Form.dc.html`,
+ * The **Feedback form** — `docs/design_ref/2026-12-08/Course Community - Contact Form.dc.html`,
  * which the About artboard imports as a section and `/contact` renders on its
  * own.
  *
@@ -64,7 +64,7 @@ const LABEL = "mb-1.5 block font-medium text-[12.5px] text-cc-ink2";
  * and the whole app follows the same ring.
  */
 const CONTROL =
-  "w-full rounded-[9px] border border-cc-rule3 bg-cc-surface text-[14px] text-cc-ink outline-none";
+  "w-full rounded-[4px] border border-cc-rule3 bg-cc-surface text-[14px] text-cc-ink outline-none";
 
 export function FeedbackForm() {
   const submitFeedback = useSubmitFeedback();
@@ -112,7 +112,7 @@ export function FeedbackForm() {
       // `--cc-success-ink` verbatim, and the Design System artboard's `BANNERS`
       // names this exact combination "Upload success banner". The
       // tick stays, because a colour is not what should carry "this worked".
-      <output className="mt-4 flex animate-in items-start gap-[11px] rounded-[12px] border border-cc-success-tint-border bg-cc-success-tint px-4 py-[15px] duration-200 ease-out fade-in slide-in-from-bottom-[6px]">
+      <output className="mt-4 flex animate-in items-start gap-[11px] rounded-[4px] border border-cc-success-tint-border bg-cc-success-tint px-4 py-[15px] duration-200 ease-out fade-in slide-in-from-bottom-[6px]">
         <CircleCheck
           size={17}
           strokeWidth={2.1}
@@ -201,7 +201,7 @@ export function FeedbackForm() {
           type="submit"
           disabled={submitFeedback.isPending}
           className={cn(
-            "inline-flex h-[42px] cursor-pointer items-center rounded-[9px] px-5 font-semibold text-[13.5px] hover:opacity-[0.88]",
+            "inline-flex h-[42px] cursor-pointer items-center rounded-[4px] px-5 font-semibold text-[13.5px] hover:opacity-[0.88]",
             complete
               ? "bg-cc-btn text-cc-btn-fg"
               : // `--cc-btn-fg` is white, which is invisible on `--cc-pill`.

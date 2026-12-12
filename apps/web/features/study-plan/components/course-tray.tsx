@@ -66,7 +66,7 @@ const ROW_ACTION =
 
 /** Adding straight into the period the student picked on the grid: the filled twin of "Add to plan". */
 const ADD_ACTION =
-  "inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-cc-btn px-3.5 font-medium text-[13px] text-cc-btn-fg hover:opacity-90";
+  "inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-cc-btn px-3.5 font-medium text-[13px] text-cc-btn-fg hover:opacity-90";
 
 const periodName = (p: Period) => (p === 5 ? "summer" : `P${p}`);
 
@@ -124,12 +124,12 @@ function TrayRow({
     <li
       draggable
       onDragStart={onDragStart}
-      className="cursor-grab rounded-[14px] border border-cc-rule bg-cc-surface px-4 py-3.5 transition-[box-shadow,border-color] duration-150 hover:border-cc-rule2 hover:shadow-[0_8px_20px_-14px_rgba(20,30,45,0.45)] active:cursor-grabbing motion-reduce:transition-none"
+      className="cursor-grab rounded-[4px] border border-cc-rule bg-cc-surface px-4 py-3.5 transition-[border-color] duration-150 hover:border-cc-rule2 active:cursor-grabbing motion-reduce:transition-none"
     >
       {/* Where it sits, or else its syllabus category, in the corner, as a course bar's status does. */}
       <div className="flex items-start justify-between gap-2">
         <p className="min-w-0 font-semibold text-[14px] text-cc-ink leading-snug">
-          <span className="mr-1.5 font-mono font-normal text-[12.5px] text-cc-brand">
+          <span className="mr-1.5 font-mono font-normal text-[11.5px] text-cc-brand">
             {row.code}
           </span>
           {row.title}
@@ -176,7 +176,7 @@ function TrayRow({
           {row.overlapsWith.map((c) => (
             <span
               key={c}
-              className="rounded-full bg-cc-pill px-1.5 py-px font-mono text-[10.5px] text-cc-chip-ink"
+              className="rounded-full bg-cc-pill px-1.5 py-px font-mono text-[10px] text-cc-chip-ink"
             >
               {c}
             </span>
@@ -409,10 +409,10 @@ export function CourseTray({
   return (
     <section
       aria-label="Courses to add"
-      className="rounded-[16px] border border-cc-rule bg-cc-surface"
+      className="rounded-[4px] border border-cc-rule bg-cc-surface"
     >
       {target ? (
-        <div className="m-3 mb-0 flex items-center justify-between gap-2 rounded-[12px] bg-cc-checked-tint py-1.5 pr-1.5 pl-3 text-[12.5px] text-cc-ink">
+        <div className="m-3 mb-0 flex items-center justify-between gap-2 rounded-[4px] bg-cc-checked-tint py-1.5 pr-1.5 pl-3 text-[12.5px] text-cc-ink">
           <span className="min-w-0">
             Adding to <b className="font-semibold">{slotLabel(target)}</b>
             {showAll ? null : (

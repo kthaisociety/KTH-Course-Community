@@ -25,7 +25,7 @@ import {
 /**
  * What a reviewer who answered "I don't remember" gets drawn in place of a
  * chart. Copy from the review detail in
- * `docs/design_ref/2026-09-06/Course Community - My Page.dc.html`, with its
+ * `docs/design_ref/2026-12-08/Course Community - My Page.dc.html`, with its
  * "student" changed to the reviewer, who is the one person the sentence is
  * actually about.
  */
@@ -35,7 +35,7 @@ const UNANSWERED_NOTE =
 /** The dashed panel that stands in for a chart nobody answered. */
 export function UnansweredPanel() {
   return (
-    <div className="mt-[11px] flex min-h-[38px] items-center rounded-lg border border-cc-rule3 border-dashed bg-cc-surface px-[13px] py-2 text-[12.5px] text-cc-dim">
+    <div className="mt-[11px] flex min-h-[38px] items-center rounded-[4px] border border-cc-rule3 border-dashed bg-cc-surface px-[13px] py-2 text-[12.5px] text-cc-dim">
       {UNANSWERED_NOTE}
     </div>
   );
@@ -59,7 +59,7 @@ export function SectionHead({
       className={cn("flex items-baseline justify-between gap-2.5", className)}
     >
       <div className="font-semibold text-[14.5px]">{title}</div>
-      <div className="flex-none rounded-full bg-cc-pill px-[9px] py-0.5 font-semibold text-[12px] text-cc-brand tabular-nums">
+      <div className="flex-none rounded-full bg-cc-pill px-[9px] py-0.5 font-medium font-mono text-[11.5px] text-cc-brand tabular-nums">
         {value}
       </div>
     </div>
@@ -87,7 +87,7 @@ export function Meter({ label, score, low, high }: Readonly<MeterProps>) {
       />
       <div className="h-2 w-full overflow-hidden rounded-[4px] bg-cc-rule">
         <div
-          className="h-full bg-cc-btn"
+          className="h-full bg-cc-bar"
           style={{ width: `${(score / MAX_REVIEW_SCORE) * 100}%` }}
         />
       </div>
@@ -127,7 +127,7 @@ export function ExaminationBlock({
         className="mt-1.5"
       />
       {segments.length > 0 ? (
-        <div className="mt-[11px] flex h-[38px] overflow-hidden rounded-lg bg-cc-rule">
+        <div className="mt-[11px] flex h-[38px] overflow-hidden rounded-[4px] bg-cc-rule">
           {segments.map((segment) => (
             <div
               key={segment.key}
@@ -159,9 +159,9 @@ export function ExaminationBlock({
       {approachTheoryPercent === null ? (
         <UnansweredPanel />
       ) : (
-        <div className="mt-[11px] flex h-[38px] overflow-hidden rounded-lg bg-cc-rule">
+        <div className="mt-[11px] flex h-[38px] overflow-hidden rounded-[4px] bg-cc-rule">
           <div
-            className="flex items-center overflow-hidden whitespace-nowrap bg-cc-btn pl-[11px] font-semibold text-[12px] text-cc-btn-fg"
+            className="flex items-center overflow-hidden whitespace-nowrap bg-cc-bar pl-[11px] font-semibold text-[12px] text-cc-pg"
             style={{ width: `${approachTheoryPercent}%` }}
           >
             Theoretical

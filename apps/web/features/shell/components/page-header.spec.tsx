@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PageHeader } from "./page-header";
+import { AccentTitle, PageHeader } from "./page-header";
 
 describe("PageHeader", () => {
   it("titles the page at heading level one", () => {
@@ -57,5 +57,48 @@ describe("PageHeader", () => {
     const { container } = render(<PageHeader title="Explore courses" />);
     expect(container.firstElementChild).toHaveClass("hidden");
     expect(container.firstElementChild).toHaveClass("@3xl/shell:block");
+  });
+});
+
+describe("AccentTitle", () => {
+  it("sets the second of two words in the brand colour", () => {
+    const { container } = render(<AccentTitle>Taken courses</AccentTitle>);
+    const accent = container.querySelector("span");
+    expect(accent).toHaveTextContent("courses");
+    expect(accent).toHaveClass("text-cc-brand");
+    expect(container).toHaveTextContent("Taken courses");
+  });
+
+  // The rule is for exactly two words. One word has nothing to contrast with,
+  // and a longer title would turn mostly blue.
+  it.each(["Collections", "About & contact", "Get in touch"])(
+    "leaves %s in one colour",
+    (title) => {
+      const { container } = render(<AccentTitle>{title}</AccentTitle>);
+      expect(container.querySelector("span")).toBeNull();
+      expect(container).toHaveTextContent(title);
+    },
+  );
+});
+
+describe("PageHeader titles", () => {
+  // A person's name is two words too. `/profile` passes it as a node so the
+  // surname is not painted as an accent.
+  it("draws a node title as given", () => {
+    render(<PageHeader title={<>Elsa Lindqvist</>} />);
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading).toHaveTextContent("Elsa Lindqvist");
+    expect(heading.querySelector(".text-cc-brand")).toBeNull();
+  });
+
+  it("two-tones a string title without changing its accessible name", () => {
+    render(<PageHeader title="Saved courses" />);
+    const heading = screen.getByRole("heading", {
+      level: 1,
+      name: "Saved courses",
+    });
+    expect(heading.querySelector(".text-cc-brand")).toHaveTextContent(
+      "courses",
+    );
   });
 });

@@ -69,11 +69,16 @@ apps/web/
 - Tests colocate as `*.spec.ts` next to server code; mock repositories, not the database.
 - Domain words: `CONTEXT.md`. Decisions: `docs/adr/NNNN-slug.md`.
 - Design: `docs/design_ref/` holds the artboards, in one dated folder per export.
-  **The newest dated folder is the authority** — today `docs/design_ref/2026-09-06/`.
+  **The newest dated folder is the authority** — today `docs/design_ref/2026-12-08/`.
   It governs layout, spacing, type, colour, copy, states and responsive behaviour.
   Where it contradicts the schema or `CONTEXT.md`, those win and the design adapts by
   the smallest edit that keeps it intact. Style against the `--cc-*` tokens, which
   mirror its `cc-theme.css`.
+- 2026-12-08 is the KTH AI Society rebrand, and it is two layers: `cc-theme.css` and
+  `rebrand/` restate colour, type, corner radius and the logo, and the
+  `Course Community - *.dc.html` artboards are carried over unrevised for layout,
+  copy and states. Where the two disagree on how something looks, the rebrand layer
+  wins; `docs/design_ref/2026-12-08/README.md` lists the rules.
 - Cite an artboard by its full dated path. Earlier exports lived at `docs/design/`
   and `docs/design_ref_new/`; both are gone, and the artboards are **revised** at each
   export rather than merely moved — so a comment citing an older path may be wrong
@@ -89,6 +94,7 @@ apps/web/
 - `CLAUDE.md`: concise repo guidance for Claude-oriented workflows
 - `AGENTS.md`: same project guidance for OpenAI/Codex-style agents
 - `CONTEXT.md`: the project's domain language
+- `DESIGN.md`: the visual rules in brief — colour tokens, type, shape, logo
 - `docs/adr/`: architecture decision records
 - `docs/design_ref/<date>/`: the artboards and `cc-theme.css` — the visual authority;
   the newest dated folder wins

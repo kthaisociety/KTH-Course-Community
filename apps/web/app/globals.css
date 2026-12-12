@@ -43,13 +43,31 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Course Community design tokens — see `docs/design_ref/2026-09-06/cc-theme.css`,
+  /* The three brand faces — `docs/design_ref/2026-12-08/README.md`.
+     Arial is the interface, Times New Roman the display face (page titles,
+     course titles and the large numerals), Martian Mono the course codes and
+     figures. Arial and Times are named as system fonts on purpose: the brand
+     specifies exactly those two, every target platform ships them or a metric
+     twin, and nothing is downloaded for them. Martian Mono is the one webfont,
+     loaded by `next/font` in `app/layout.tsx`. */
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: "Times New Roman", Times, serif;
+  --font-mono:
+    var(--font-martian-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Course Community design tokens — see `docs/design_ref/2026-12-08/cc-theme.css`,
      which the `:root` and `.dark` blocks below mirror verbatim. */
   --color-cc-pg: var(--cc-pg);
   --color-cc-surface: var(--cc-surface);
   --color-cc-inset: var(--cc-inset);
   --color-cc-pill: var(--cc-pill);
   --color-cc-rail: var(--cc-rail);
+  --color-cc-rail-fg: var(--cc-rail-fg);
+  --color-cc-rail-muted: var(--cc-rail-muted);
+  --color-cc-rail-rule: var(--cc-rail-rule);
+  --color-cc-rail-border: var(--cc-rail-border);
+  --color-cc-rail-active: var(--cc-rail-active);
+  --color-cc-rail-active-fg: var(--cc-rail-active-fg);
   --color-cc-rail-btn: var(--cc-rail-btn);
   --color-cc-rail-btn-fg: var(--cc-rail-btn-fg);
   --color-cc-ink: var(--cc-ink);
@@ -65,6 +83,11 @@
   --color-cc-brand: var(--cc-brand);
   --color-cc-btn: var(--cc-btn);
   --color-cc-btn-fg: var(--cc-btn-fg);
+  --color-cc-bar: var(--cc-bar);
+  --color-cc-band: var(--cc-band);
+  --color-cc-band-fg: var(--cc-band-fg);
+  --color-cc-band-muted: var(--cc-band-muted);
+  --color-cc-band-kicker: var(--cc-band-kicker);
   --color-cc-info: var(--cc-info);
   --color-cc-warn: var(--cc-warn);
   --color-cc-warn-border: var(--cc-warn-border);
@@ -103,7 +126,7 @@
 
 :root {
   /* Course Community — light palette, mirrored verbatim from
-     `docs/design_ref/2026-09-06/cc-theme.css`. That file is the design's single
+     `docs/design_ref/2026-12-08/cc-theme.css`. That file is the design's single
      definition of both palettes, so nothing here is tuned locally: a colour
      change belongs in the design and arrives here as a re-mirror.
 
@@ -112,34 +135,53 @@
      `cc-theme.css` has never named. It is the only token in either palette with
      no line to mirror.
 
+     This is the KTH AI Society palette: white, black, the society's greys and
+     Brand Blue `#1751a6` as the single accent.
+
      pg page background  surface cards, fields, menus  inset recessed panel
      pill chips, tracks and hover fills
-     rail the sidebar — it darkens with the theme rather than holding one brand
-     blue across both, which is what `cc-theme.css` now says and what #127 §2
-     corrects: light `#1751a6`, dark `#0d2e5e`
+     rail the sidebar — white here, a field of Brand Blue in dark. Because it
+     changes ground between the themes, everything drawn on it has its own
+     token rather than a `white/nn` utility: rail-fg and rail-muted for text,
+     rail-rule for its dividers, rail-border for its outer edge, rail-active
+     and rail-active-fg for the current nav item
      ink primary text  ink2 secondary  muted supporting  dim/dim2 labels and hints
      chip-ink text on a pill
      rule/rule2/rule3 hairline between rows, card border, control border
      hov hover and focus border  brand links and brand text
-     btn/btn-fg the filled button and its foreground */
-  --cc-pg: #faf8f1;
+     btn/btn-fg the filled button and its foreground
+     bar the filled part of a meter or progress track. It equals `--cc-btn`
+     here and does not in dark, so a fill that is not a button takes this one
+     band/band-fg/band-muted/band-kicker the landing's three-column band */
+  --cc-pg: #ffffff;
   --cc-surface: #ffffff;
-  --cc-inset: #faf8f1;
-  --cc-pill: #f2efe6;
-  --cc-rail: #1751a6;
-  --cc-ink: #16202b;
-  --cc-ink2: #3d4650;
-  --cc-muted: #5c6570;
-  --cc-dim: #6b6355;
-  --cc-dim2: #8a857a;
-  --cc-chip-ink: #4a5560;
-  --cc-rule: #eae6da;
-  --cc-rule2: #e5e0d2;
-  --cc-rule3: #ddd8c9;
-  --cc-hov: #b9c9de;
+  --cc-inset: #f6f7f9;
+  --cc-pill: #eceef1;
+  --cc-rail: #ffffff;
+  --cc-rail-fg: #000000;
+  --cc-rail-muted: #5e5e5e;
+  --cc-rail-rule: #c4c6cd;
+  --cc-rail-border: #e5e6eb;
+  --cc-rail-active: #eef3fa;
+  --cc-rail-active-fg: #1751a6;
+  --cc-ink: #000000;
+  --cc-ink2: #262626;
+  --cc-muted: #5e5e5e;
+  --cc-dim: #5e5e5e;
+  --cc-dim2: #6f6f6f;
+  --cc-chip-ink: #333333;
+  --cc-rule: #e5e6eb;
+  --cc-rule2: #c4c6cd;
+  --cc-rule3: #c4c6cd;
+  --cc-hov: #6f93c7;
   --cc-brand: #1751a6;
   --cc-btn: #1751a6;
   --cc-btn-fg: #ffffff;
+  --cc-bar: #1751a6;
+  --cc-band: #ffffff;
+  --cc-band-fg: #000000;
+  --cc-band-muted: #5e5e5e;
+  --cc-band-kicker: #1751a6;
   --cc-info: rgba(23, 81, 166, 0.07);
 
   /* `--cc-warn-*` is the **review draft** family, not "the nudge to write a
@@ -165,7 +207,7 @@
   --cc-warn-btn: #1751a6;
   --cc-warn-btn-fg: #ffffff;
   --cc-score-workload: #b3691f;
-  --cc-info-solid: #eef4fb;
+  --cc-info-solid: #eef3fa;
   --cc-warn-solid: #fdf7ea;
   --cc-success: #1c7a4a;
   --cc-success-fg: #ffffff;
@@ -206,23 +248,23 @@
   --cc-checked-tint: rgba(23, 81, 166, 0.08);
   --cc-checked-hover-tint: rgba(23, 81, 166, 0.14);
 
-  /* Keyboard focus, and the rail's own pair because brand blue vanishes on it.
+  /* Keyboard focus, and the rail's own pair.
 
-     `--cc-focus` is `--cc-brand`, which is also `--cc-rail` — so a ring drawn in
-     it on a sidebar control is the same colour as its background and cannot be
-     seen. Every brand-blue token has this problem on the rail; the design
-     answers it as a rule rather than a case, and so does this. */
+     The rail is white in this theme, so the two pairs are the same value here.
+     They diverge in dark, where the rail is a field of Brand Blue and a ring in
+     the page pair would sit on a ground too close to its own colour. The rail
+     keeps a pair of its own in both themes so the rule in this file is one
+     rule, not a light case and a dark case. */
   --cc-focus: #1751a6;
   --cc-focus-ring: rgba(23, 81, 166, 0.25);
-  --cc-rail-focus: #ffffff;
-  --cc-rail-focus-ring: rgba(255, 255, 255, 0.35);
+  --cc-rail-focus: #1751a6;
+  --cc-rail-focus-ring: rgba(23, 81, 166, 0.25);
 
-  /* The rail's "Sign up". The export disagrees with itself — six artboards
-     draw it `#8bb3ef`/`#0a2449`, Landing draws `#fff`/`#12417f` — and it is
-     settled per theme: white here, the six artboards' blue on the dark rail.
-     Not `--cc-btn`, which is `--cc-rail` itself in light. */
-  --cc-rail-btn: #ffffff;
-  --cc-rail-btn-fg: var(--cc-rail);
+  /* The rail's "Sign up": Brand Blue on the white rail, and inverted to white
+     on the Brand Blue rail in dark. It is its own pair rather than `--cc-btn`
+     because `--cc-btn` in dark is `--cc-rail` itself. */
+  --cc-rail-btn: #1751a6;
+  --cc-rail-btn-fg: #ffffff;
 
   /* The applied end of a theory/applied bar — the one colour on these screens
      the design uses without ever having named.
@@ -238,23 +280,23 @@
 
      Deriving it as `color-mix(in srgb, var(--cc-btn) 40%, var(--cc-surface))` is
      the wrong shape for a token. A mix is a standing promise that the derivation
-     keeps being correct, and nobody re-checks it: `--cc-btn` inverts between the
-     themes — `#1751a6` light, `#8bb3ef` dark — so the mix silently re-resolves
-     every time either input moves. Colours that quietly track each other are how
-     a `--cc-btn` "Sign up" can land on a `--cc-rail` that is the same
-     `#1751a6`; the rail block below is white on purpose for that reason. Two
-     flat values are checked once and reviewed when changed.
+     keeps being correct, and nobody re-checks it: the colour of the half beside
+     it differs between the themes — `--cc-bar` is `#1751a6` light, `#8bb3ef`
+     dark — so the mix silently re-resolves every time either input moves.
+     Colours that quietly track each other are how a `--cc-btn` "Sign up" can
+     land on a `--cc-rail` that is the same `#1751a6`, which is why the rail
+     has a button pair of its own. Two flat values are checked once and
+     reviewed when changed.
 
      Light is the artboard's own literal rather than an approximation of it: the
      mix resolved to `#a2b9db`, which held the "Applied" label (`--cc-brand`
      `#1751a6`, 12px semibold) at 3.80:1 where the design's value gives 3.98:1.
 
-     Dark is chosen for the dark page, by the design's own reflection: it moves
-     `--cc-btn` from HSL lightness 37% to 74% and keeps hue and saturation, so
-     this moves its light value (H211 S57% L75%) to L38% the same way. Pinning
-     `#9dbfe4` in dark cannot work — at luminance 0.50 against `--cc-btn`'s 0.44
-     the quieter half of the bar would read *brighter* than the brand half it
-     sits beside, 1.12:1 apart.
+     Dark is chosen for the dark page and set by its label. The "Applied" label
+     is drawn on this fill in `--cc-brand` (`#8bb3ef`, 12px bold), so the fill
+     is the light value's hue taken dark enough to hold that label at 4.6:1
+     while still standing off `--cc-surface`. Pinning `#9dbfe4` in dark cannot
+     work — it would read *brighter* than the brand half it sits beside.
 
      ## What it is not for
 
@@ -267,10 +309,11 @@
      dashed border is worth its own name it is worth all three call sites.
 
      Resolved: light `#9dbfe4` — 1.91:1 on `--cc-surface`, 3.98:1 against the
-     `--cc-btn` half beside it, and 3.98:1 under its `--cc-brand` label.
-     Dark `#2a5f98` — 2.31:1 on `--cc-surface`, 3.07:1 against `--cc-btn`, and
-     5.09:1 under `--cc-brand`. Neither disappears into its ground and neither
-     is mistakable for the half beside it. */
+     `--cc-bar` half beside it, and 3.98:1 under its `--cc-brand` label.
+     Dark `#1e4470` — 1.72:1 on `--cc-surface` (light's own is 1.91:1), and 4.63:1
+     both against the `--cc-bar` half and under its `--cc-brand` label. Neither
+     disappears into its ground and neither is mistakable for the half beside
+     it. */
   --cc-applied: #9dbfe4;
 
   /* ── shadcn primitives, expressed in Course Community tokens ──────────────
@@ -323,33 +366,24 @@
      already what the feedback form focuses to, so the ring matches the design
      instead of introducing a colour the design does not have. */
   --ring: var(--cc-hov);
-  --radius: 0.625rem;
+  /* 4px. The brand draws square-shouldered panels with hairline borders and no
+     shadow, so every primitive's corner scales from this one length. */
+  --radius: 0.25rem;
 
   /* The rail family. `bg-sidebar` has no consumer today — this repo's rail is
      `features/shell/components/rail.tsx`, not shadcn's `Sidebar`, which is not
      even vendored — but leaving these on stock greys would reintroduce the
-     second palette the moment anyone reached for one.
-
-     The rail is the one surface the design paints without tokens: there is no
-     `--cc-rail-fg`, and the artboard draws on it in plain white at varying
-     alpha in both themes. `rail.tsx` says the same and uses the same `white/nn`
-     values, so these mirror it — `.16` is the active nav item and `.20` the
-     divider above the signed-out block.
-
-     `--sidebar-primary` is **not** the artboard's "Sign up". Six of the seven
-     artboards that draw the rail give that button `background:#8bb3ef;
-     color:#0a2449`; the seventh, Landing, gives it `#fff` / `#12417f`. Neither
-     is white on `--cc-rail`. What `rail.tsx` paints is `--cc-rail-btn` above;
-     these aliases stay white because they are shadcn's `Sidebar` contract and
-     have no consumer. Do not read them as authority for the rail's button. */
+     second palette the moment anyone reached for one. Each is an alias onto the
+     `--cc-rail-*` token that means the same thing, so they follow the rail
+     from white to Brand Blue with the theme. */
   --sidebar: var(--cc-rail);
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #ffffff;
-  --sidebar-primary-foreground: var(--cc-rail);
-  --sidebar-accent: rgba(255, 255, 255, 0.16);
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.2);
-  --sidebar-ring: #ffffff;
+  --sidebar-foreground: var(--cc-rail-fg);
+  --sidebar-primary: var(--cc-rail-btn);
+  --sidebar-primary-foreground: var(--cc-rail-btn-fg);
+  --sidebar-accent: var(--cc-rail-active);
+  --sidebar-accent-foreground: var(--cc-rail-active-fg);
+  --sidebar-border: var(--cc-rail-border);
+  --sidebar-ring: var(--cc-rail-focus);
 
   /* `--chart-*` stays on its stock neutral ramp: it has no honest `--cc-*`
      counterpart. The six `--cc-node-*` are the community graph's palette, and
@@ -369,38 +403,58 @@
 /* Course Community — dark palette, again `cc-theme.css` verbatim. Only the
    `--cc-*` tokens are restated: every shadcn alias in `:root` is written in
    terms of these and `.dark` lands on that same `<html>` element, so the whole
-   primitive set swaps with them. */
+   primitive set swaps with them.
+
+   The ground is a deep blue — Brand Blue's hue taken very dark, not a neutral
+   black, so the rail sits on its own family — and the brand is carried by fields: the rail and
+   the landing band are Brand Blue, and so is a filled button. Brand Blue is
+   2.5:1 on this page, so it is never text here — `--cc-brand` and `--cc-bar`
+   are the tint `#8bb3ef` (8.7:1), and `--cc-btn` is Brand Blue under white.
+   That split is the thing to keep in mind when painting with `--cc-btn`: it is
+   a button's background and nothing else. */
 .dark {
-  --cc-pg: #071831;
-  --cc-surface: #0b254c;
-  --cc-inset: #040f1f;
-  --cc-pill: rgba(244, 238, 226, 0.16);
-  --cc-rail: #0d2e5e;
-  --cc-ink: #e6eaef;
-  --cc-ink2: #d7dde4;
-  --cc-muted: #c3cedf;
-  --cc-dim: #b4c3da;
-  --cc-dim2: #9daec8;
-  --cc-chip-ink: #dadfe7;
-  --cc-rule: rgba(244, 238, 226, 0.16);
-  --cc-rule2: rgba(244, 238, 226, 0.22);
-  --cc-rule3: rgba(244, 238, 226, 0.32);
-  --cc-hov: #dbe8fa;
-  --cc-brand: #d7e3f7;
-  --cc-btn: #8bb3ef;
-  --cc-btn-fg: #0a2449;
-  --cc-info: rgba(226, 236, 251, 0.1);
+  --cc-pg: #0a1220;
+  --cc-surface: #111c30;
+  --cc-inset: #0d1729;
+  --cc-pill: #1e2c47;
+  --cc-rail: #1751a6;
+  --cc-rail-fg: #ffffff;
+  --cc-rail-muted: rgba(255, 255, 255, 0.82);
+  --cc-rail-rule: rgba(255, 255, 255, 0.35);
+  --cc-rail-border: #1751a6;
+  --cc-rail-active: rgba(255, 255, 255, 0.16);
+  --cc-rail-active-fg: #ffffff;
+  --cc-ink: #fafafa;
+  --cc-ink2: #e3e7ee;
+  --cc-muted: #a7b0c0;
+  --cc-dim: #a7b0c0;
+  --cc-dim2: #8d97ab;
+  --cc-chip-ink: #d0d6e0;
+  --cc-rule: #1e2c47;
+  --cc-rule2: #2a3b5c;
+  --cc-rule3: #3d5078;
+  --cc-hov: #8bb3ef;
+  --cc-brand: #8bb3ef;
+  --cc-btn: #1751a6;
+  --cc-btn-fg: #ffffff;
+  --cc-bar: #8bb3ef;
+  --cc-band: #1751a6;
+  --cc-band-fg: #ffffff;
+  --cc-band-muted: rgba(255, 255, 255, 0.86);
+  --cc-band-kicker: #ffffff;
+  --cc-info: rgba(139, 179, 239, 0.1);
   /* The review draft's call to action is amber here where light is blue. That
-     hue change is the design's, not a mistake: on the dark blue surface a blue
-     button vanishes. */
+     hue change is the design's, not a mistake: `--cc-warn-btn` is also the
+     accent on a review card, where it is read as text, and Brand Blue is 2.5:1
+     on this ground. */
   --cc-warn: rgba(223, 165, 60, 0.16);
   --cc-warn-border: rgba(223, 165, 60, 0.3);
   --cc-warn-ink: #f2c879;
   --cc-warn-btn: #dfa53c;
   --cc-warn-btn-fg: #1a1305;
   --cc-score-workload: #e8b563;
-  --cc-info-solid: #21395e;
-  --cc-warn-solid: #2d3949;
+  --cc-info-solid: #16294a;
+  --cc-warn-solid: #2a2212;
   --cc-success: #5fd08a;
   --cc-success-fg: #0c2417;
   --cc-danger: #ff8a80;
@@ -408,7 +462,7 @@
 
   /* Community graph node colours — dark. The design lifts each light hue to the
      same hue at a much higher lightness, because the light set is mixed for the
-     cream page and disappears into `--cc-pg`'s deep blue. The names, and which
+     white page and disappears into `--cc-pg`'s deep blue. The names, and which
      name means which hue, do not change. */
   --cc-node-aurora: #5fd8c4;
   --cc-node-ember: #f2946f;
@@ -427,29 +481,23 @@
   --cc-danger-tint-border: rgba(255, 138, 128, 0.3);
   --cc-danger-ink: #ff8a80;
   --cc-danger-ink2: #ffb3ab;
-  --cc-checked-tint: rgba(142, 194, 255, 0.22);
-  --cc-checked-hover-tint: rgba(142, 194, 255, 0.32);
+  --cc-checked-tint: rgba(139, 179, 239, 0.22);
+  --cc-checked-hover-tint: rgba(139, 179, 239, 0.32);
 
-  /* The rail darkens with the theme, so the page pair already reads on it and
-     both are the same value here — see the light block for why they diverge
-     there. */
+  /* The rail is Brand Blue here, so its pair is white — see the light block. */
   --cc-focus: #8bb3ef;
   --cc-focus-ring: rgba(139, 179, 239, 0.3);
-  --cc-rail-focus: #8bb3ef;
-  --cc-rail-focus-ring: rgba(139, 179, 239, 0.3);
+  --cc-rail-focus: #ffffff;
+  --cc-rail-focus-ring: rgba(255, 255, 255, 0.35);
 
   /* The applied end of a theory/applied bar, chosen for this page rather than
-     mixed for it — see the light block. The artboards hardcode the light hex
-     here too, which is what makes this the one value in the file that no export
-     has ever stated for dark. Same hue and saturation as the light value
-     (H211 S57%), lightness dropped 75% → 38% the way `--cc-btn` itself is
-     reflected between the two palettes. */
-  --cc-applied: #2a5f98;
+     mixed for it — see the light block, which also says why it is this dark:
+     the bar's label sits on it. No export has ever stated this value. */
+  --cc-applied: #1e4470;
 
-  /* The six artboards' pair. White was too loud on the dark rail for what is
-     only a secondary invitation; light keeps it. */
-  --cc-rail-btn: #8bb3ef;
-  --cc-rail-btn-fg: #0a2449;
+  /* Inverted from light: white on the Brand Blue rail. */
+  --cc-rail-btn: #ffffff;
+  --cc-rail-btn-fg: #1751a6;
 }
 
 /* The height of Explore's search block, and the one number that keeps the two
@@ -488,7 +536,7 @@
    the overhang is a known, bounded 48px.
 
    Both are declared here rather than in the `:root` above because that block is
-   a verbatim mirror of `docs/design_ref/2026-09-06/cc-theme.css`, which names
+   a verbatim mirror of `docs/design_ref/2026-12-08/cc-theme.css`, which names
    colours only. These are layout constants with no line there to mirror. */
 :root {
   --cc-search-block-h: 74px;
@@ -504,8 +552,8 @@
   }
 }
 
-/* One focus treatment for the whole app, mirroring `cc-theme.css` in the
-   2026-09-06 export.
+/* One focus treatment for the whole app, mirroring
+   `docs/design_ref/2026-12-08/cc-theme.css`.
 
    `:focus-visible` and not `:focus`, so a mouse click does not ring the control
    it just pressed — that is what gets a focus style deleted again a week later.
@@ -515,9 +563,9 @@
    get no help from the shadcn primitives' own ring.
 
    The second rule exists because the rail is painted in `--cc-rail`, which in
-   light *is* `--cc-brand` and therefore `--cc-focus` — a ring drawn in the page
-   pair there is the same colour as its background. `AppShell` marks the rail
-   with `data-cc-sidebar` for this.
+   dark is a field of Brand Blue — a ring drawn in the page pair there sits on
+   a ground too close to its own colour. `AppShell` marks the rail with
+   `data-cc-sidebar` for this.
 
    ## `:not([tabindex="-1"])`
 
@@ -530,8 +578,8 @@
    That is measured, not assumed. In Chrome, a `tabindex="-1"` element focused
    by script matches `:focus-visible` when the interaction before it was the
    keyboard and not when it was the mouse — so `getComputedStyle(content)
-   .boxShadow` returns the artboard's `0 18px 48px rgba(20,30,45,.24)` after a
-   click and this rule's `0 0 0 4px rgba(23,81,166,.25)` after Enter.
+   .boxShadow` returns the dialog's own drop shadow after a click and this
+   rule's `0 0 0 4px rgba(23,81,166,.25)` after Enter.
 
    No dialog in the app reaches that state today: Radix hands focus on to the
    first focusable descendant, and every one of ours has one — a button, a field
@@ -606,9 +654,8 @@
    instantly. `cc-theme` transitions `border-color` over 0.34s on every element
    inside it, and the focus border inherits that — so `getComputedStyle` read in
    the same tick as `.focus()` returns the *unfocused* colour, and the treatment
-   looks broken when it is only mid-transition. Measured at rest: `#f4eee252`
-   (`--cc-rule3`) unfocused, `rgb(139, 179, 239)` (`--cc-focus`, dark) 600ms
-   after focus. */
+   looks broken when it is only mid-transition. Read it at rest, 600ms after
+   focus: `--cc-rule3` unfocused, `--cc-focus` focused. */
 [data-cc-field]:focus-visible:not([tabindex="-1"]) {
   /* biome-ignore lint/complexity/noImportantStyles: it overrides an `!important` rule, which a plain declaration cannot do however specific it is. */
   outline: none !important;
@@ -651,9 +698,9 @@
    utility renders the browser's default bar, which the artboards never draw. If
    you add `overflow-auto` anywhere, add one of these with it.
 
-   The thumb is a light tint of `--cc-brand`, the rail's blue, so it reads as part
-   of the app rather than as grey OS chrome, and it follows the theme on its own:
-   the dark theme's brand is a pale blue, so the same mix stays light there. */
+   The thumb is a light tint of `--cc-brand`, so it reads as part of the app
+   rather than as grey OS chrome, and it follows the theme on its own: the dark
+   theme's brand is a pale blue, so the same mix stays light there. */
 @utility scrollbar-subtle {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in oklab, var(--cc-brand) 28%, transparent)

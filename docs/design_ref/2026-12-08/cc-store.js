@@ -29,10 +29,10 @@ export const EXAMINATION_LABELS = {
   sv: { exam: "Salstentamen", assignments: "Inlämningar", labs: "Laborationer", projects: "Projekt", other: "Övrigt" }
 };
 export const EXAMINATION_COLORS = {
-  exam: "#1751a6", assignments: "#dfa53c", labs: "#2f9e8e", projects: "#6a4ea8", other: "#57646f"
+  exam: "#2f6bc4", assignments: "#c4851c", labs: "#2f9e8e", projects: "#7f62c4", other: "#57646f"
 };
 export const EXAMINATION_INK = {
-  exam: "#ffffff", assignments: "#3a2a06", labs: "#06251f", projects: "#ffffff", other: "#ffffff"
+  exam: "#ffffff", assignments: "#241904", labs: "#06251f", projects: "#ffffff", other: "#ffffff"
 };
 
 /* Which school a department belongs to. Configuration, not per-course data. */

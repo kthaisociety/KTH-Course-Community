@@ -66,7 +66,7 @@ export interface ReviewerProps {
 
 /**
  * The **fast-track reviewer** — the full-screen card stack drawn by the
- * `isReviewer` branch of `docs/design_ref/2026-09-06/Course Community - Taken
+ * `isReviewer` branch of `docs/design_ref/2026-12-08/Course Community - Taken
  * Courses.dc.html`, reached from the unreviewed prompt, from My Page's own
  * prompt via `/taken?review=1`, and from a row in either.
  *
@@ -186,7 +186,7 @@ export function Reviewer({
           <p className="m-0 font-semibold text-[11px] text-cc-warn-ink uppercase tracking-[0.09em]">
             Quick review
           </p>
-          <h2 className="m-0 mt-[7px] font-semibold text-[19px] leading-[1.25]">
+          <h2 className="m-0 mt-[7px] font-normal font-serif tracking-[-0.02em] text-[19px] leading-[1.25]">
             One card per course
           </h2>
           <p className="m-0 mt-2 max-w-[560px] text-[13.5px] text-cc-muted leading-[1.5]">
@@ -197,7 +197,7 @@ export function Reviewer({
         <button
           type="button"
           onClick={onClose}
-          className="flex h-[38px] flex-none cursor-pointer items-center gap-2 rounded-[9px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink hover:border-cc-hov"
+          className="flex h-[38px] flex-none cursor-pointer items-center gap-2 rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink hover:border-cc-hov"
         >
           <ArrowLeft size={15} strokeWidth={2} aria-hidden />
           Back to courses
@@ -225,7 +225,7 @@ export function Reviewer({
               className={cn(
                 "h-1.5 flex-1 rounded-full",
                 round.done[code]
-                  ? "bg-cc-btn"
+                  ? "bg-cc-bar"
                   : code === activeCode
                     ? "bg-cc-brand/50"
                     : "bg-cc-pill",
@@ -242,7 +242,7 @@ export function Reviewer({
               <div
                 key={peek.translate}
                 aria-hidden
-                className="absolute inset-0 rounded-[16px] border border-cc-rule2 bg-cc-surface"
+                className="absolute inset-0 rounded-[4px] border border-cc-rule2 bg-cc-surface"
                 style={{
                   transform: `translateY(${peek.translate}) scale(${peek.scale})`,
                   opacity: peek.opacity,
@@ -277,11 +277,11 @@ export function Reviewer({
         </div>
       ) : (
         <div className="flex flex-1 justify-center pt-7 pb-10">
-          <div className="w-full max-w-[520px] rounded-[16px] border border-cc-rule bg-cc-surface px-[26px] pt-[30px] pb-[26px] text-center">
+          <div className="w-full max-w-[520px] rounded-[4px] border border-cc-rule bg-cc-surface px-[26px] pt-[30px] pb-[26px] text-center">
             <span className="inline-flex size-11 items-center justify-center rounded-full bg-cc-success-tint text-cc-success-ink">
               <Check size={22} strokeWidth={2.2} aria-hidden />
             </span>
-            <h3 className="m-0 mt-3.5 font-semibold text-[21px] tracking-[-0.01em]">
+            <h3 className="m-0 mt-3.5 font-normal font-serif text-[21px] tracking-[-0.02em]">
               {savedCount === 0
                 ? "Nothing reviewed this round"
                 : savedCount === 1
@@ -305,7 +305,7 @@ export function Reviewer({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-10 cursor-pointer items-center justify-center rounded-[9px] bg-cc-btn px-[18px] font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88]"
+                className="flex h-10 cursor-pointer items-center justify-center rounded-[4px] bg-cc-btn px-[18px] font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88]"
               >
                 Back to my courses
               </button>
@@ -321,7 +321,7 @@ export function Reviewer({
                       drafts: current.drafts,
                     }))
                   }
-                  className="flex h-10 cursor-pointer items-center justify-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-chip-ink hover:border-cc-hov"
+                  className="flex h-10 cursor-pointer items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-chip-ink hover:border-cc-hov"
                 >
                   Go through the skipped ones
                 </button>

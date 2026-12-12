@@ -21,7 +21,7 @@ type Props = {
 };
 
 /**
- * Where a Ladok transcript goes in — `docs/design_ref/2026-09-06/Course Community -
+ * Where a Ladok transcript goes in — `docs/design_ref/2026-12-08/Course Community -
  * Taken Courses.dc.html`, the `isEmpty` screen and the `isUpdateModal` body,
  * which draw the same zone at two sizes.
  *
@@ -69,7 +69,7 @@ export function TranscriptDropZone({
   return (
     <div className="w-full">
       {isFirst ? (
-        <div className="flex items-start gap-2.5 rounded-[10px] bg-cc-pill px-[13px] py-[11px] text-left">
+        <div className="flex items-start gap-2.5 rounded-[4px] bg-cc-pill px-[13px] py-[11px] text-left">
           <Info
             size={15}
             aria-hidden
@@ -93,7 +93,7 @@ export function TranscriptDropZone({
         className={`mt-3.5 flex items-start justify-between gap-4 ${
           isFirst
             ? "border-cc-rule border-b py-3.5"
-            : "rounded-[12px] border border-cc-rule bg-cc-pg p-[15px]"
+            : "rounded-[4px] border border-cc-rule bg-cc-pg p-[15px]"
         }`}
       >
         <div className="min-w-0">
@@ -132,11 +132,11 @@ export function TranscriptDropZone({
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={drop}
-        className={`mt-5 flex w-full cursor-pointer flex-col items-center rounded-[14px] border-2 border-dashed bg-cc-pill text-center ${
+        className={`mt-5 flex w-full cursor-pointer flex-col items-center rounded-[4px] border-2 border-dashed bg-cc-pill text-center ${
           isFirst ? "px-7 py-10" : "px-[22px] py-[30px]"
         } ${dragging ? "border-cc-brand" : "border-cc-hov"}`}
       >
-        <span className="flex size-12 items-center justify-center rounded-[13px] bg-cc-pill text-cc-brand">
+        <span className="flex size-12 items-center justify-center rounded-[4px] bg-cc-pill text-cc-brand">
           <Upload size={21} strokeWidth={1.9} aria-hidden />
         </span>
         <span className="mt-3.5 font-semibold text-[16px]">
@@ -149,7 +149,7 @@ export function TranscriptDropZone({
         <span className="mt-[5px] text-[12.5px] text-cc-muted">
           PDF from Ladok · up to {MAX_TRANSCRIPT_LABEL}
         </span>
-        <span className="mt-4 flex h-[38px] items-center gap-2 rounded-[9px] bg-cc-btn px-[15px] font-semibold text-[13px] text-cc-btn-fg">
+        <span className="mt-4 flex h-[38px] items-center gap-2 rounded-[4px] bg-cc-btn px-[15px] font-semibold text-[13px] text-cc-btn-fg">
           <FileText size={14} strokeWidth={2} aria-hidden />
           Choose a PDF
         </span>

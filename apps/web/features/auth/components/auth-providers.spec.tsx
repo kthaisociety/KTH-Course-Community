@@ -43,15 +43,16 @@ function google() {
 
 describe("AuthProviders", () => {
   // The numbers the "Controls" row of
-  // `docs/design_ref/2026-09-06/Course Community - Design System.dc.html` gives
-  // for its Secondary button. shadcn's default is 32px at a 10px radius, which
-  // is what these were and what nothing else on any other screen looks like.
+  // `docs/design_ref/2026-12-08/Course Community - Design System.dc.html` gives
+  // for its Secondary button, at the rebrand's 4px radius. shadcn's default is
+  // 32px, which is what these were and what nothing else on any other screen
+  // looks like.
   it("wears the design's secondary control, not shadcn's default", () => {
     render(<AuthProviders />);
     for (const provider of ["Google", "GitHub"] as const) {
       expect(providerButton(provider)).toHaveClass(
         "h-[38px]",
-        "rounded-[9px]",
+        "rounded-[4px]",
         "border-cc-rule3",
         "bg-cc-surface",
         "text-[13.5px]",

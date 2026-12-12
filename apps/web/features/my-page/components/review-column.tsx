@@ -71,11 +71,11 @@ export function ReviewColumn({
   const expandable = onOpenReviewChange !== undefined;
   return (
     <section>
-      <h2 className="m-0 mb-2.5 font-semibold text-[12px] text-cc-dim uppercase tracking-[0.05em]">
+      <h2 className="m-0 mb-2.5 font-normal font-serif text-[26px] leading-[1.15] tracking-[-0.02em]">
         {heading}
       </h2>
       {reviews.length === 0 ? (
-        <div className="rounded-[12px] border border-cc-rule3 border-dashed bg-cc-surface px-5 py-11 text-center">
+        <div className="rounded-[4px] border border-cc-rule3 border-dashed bg-cc-surface px-5 py-11 text-center">
           <div className="font-semibold text-[16px]">{emptyTitle}</div>
           <p className="mx-auto mt-[7px] max-w-[420px] text-[13px] text-cc-muted leading-[1.5]">
             {emptyBody}
@@ -84,7 +84,7 @@ export function ReviewColumn({
             <button
               type="button"
               onClick={emptyAction.onClick}
-              className="mt-4 inline-flex h-10 cursor-pointer items-center rounded-[9px] bg-cc-btn px-[17px] font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[.88]"
+              className="mt-4 inline-flex h-10 cursor-pointer items-center rounded-[4px] bg-cc-btn px-[17px] font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[.88]"
             >
               {emptyAction.label}
             </button>

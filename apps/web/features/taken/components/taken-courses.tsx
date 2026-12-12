@@ -124,7 +124,7 @@ function importedSummary(added: number, filled: number): string {
 }
 
 /**
- * The reader's taken courses — `docs/design_ref/2026-09-06/Course Community - Taken
+ * The reader's taken courses — `docs/design_ref/2026-12-08/Course Community - Taken
  * Courses.dc.html`.
  *
  * Four things about this screen are worth knowing before changing it.
@@ -793,13 +793,14 @@ export function TakenCourses() {
 
                   Two background layers, because `--cc-info` is translucent: on
                   its own it takes the colour of whatever it is over, which here
-                  is the warm `--cc-pg`, and it came out cream rather than pale
-                  blue. So the surface goes underneath as the background
+                  is `--cc-pg` — darker than `--cc-surface` in dark, so the
+                  band would sink below the cards beside it. So the surface
+                  goes underneath as the background
                   *colour* and the tint sits on top as a background *image*.
                   Both are tokens, so it follows the theme instead of pinning a
                   white that would invert in dark.
                 */
-                className="flex h-[38px] cursor-pointer items-center gap-2 rounded-[9px] border border-cc-hov border-dashed bg-cc-surface bg-[linear-gradient(var(--cc-info),var(--cc-info))] px-3.5 font-semibold text-[13px] text-cc-brand hover:border-cc-brand"
+                className="flex h-[38px] cursor-pointer items-center gap-2 rounded-[4px] border border-cc-hov border-dashed bg-cc-surface bg-[linear-gradient(var(--cc-info),var(--cc-info))] px-3.5 font-semibold text-[13px] text-cc-brand hover:border-cc-brand"
               >
                 <RefreshCw size={15} strokeWidth={1.9} aria-hidden />
                 Update transcript
@@ -813,7 +814,7 @@ export function TakenCourses() {
           </div>
 
           {banner ? (
-            <output className="mt-4 flex items-start gap-[11px] rounded-[11px] border border-cc-success/40 bg-cc-surface px-[15px] py-[13px]">
+            <output className="mt-4 flex items-start gap-[11px] rounded-[4px] border border-cc-success/40 bg-cc-surface px-[15px] py-[13px]">
               <CircleCheck
                 size={16}
                 strokeWidth={2.1}
@@ -832,7 +833,7 @@ export function TakenCourses() {
                 type="button"
                 onClick={() => setBanner(null)}
                 aria-label="Dismiss"
-                className="flex size-6 flex-none cursor-pointer items-center justify-center rounded-[6px] text-[16px] text-cc-success leading-none"
+                className="flex size-6 flex-none cursor-pointer items-center justify-center rounded-[4px] text-[16px] text-cc-success leading-none"
               >
                 ×
               </button>
@@ -857,9 +858,9 @@ export function TakenCourses() {
             />
           ) : null}
 
-          <div className="scrollbar-subtle overflow-x-auto overflow-y-hidden rounded-[12px] border border-cc-rule bg-cc-surface">
+          <div className="scrollbar-subtle overflow-x-auto overflow-y-hidden rounded-[4px] border border-cc-rule bg-cc-surface">
             <div
-              className={`${TAKEN_GRID} border-cc-rule border-b bg-cc-pg px-4 py-3.5 font-semibold text-[11px] text-cc-dim uppercase tracking-[0.06em]`}
+              className={`${TAKEN_GRID} border-cc-rule border-b bg-cc-pg px-4 py-3.5 font-medium font-mono text-[11px] text-cc-dim uppercase`}
             >
               {COLUMNS.map((column) => (
                 <div
@@ -874,7 +875,7 @@ export function TakenCourses() {
             <button
               type="button"
               onClick={startManualAdd}
-              className="m-px flex w-[calc(100%-2px)] min-w-[600px] cursor-pointer items-center gap-2.5 rounded-[9px] border border-cc-brand/40 border-dashed bg-cc-brand/6 px-[15px] py-[11px] text-cc-brand hover:border-cc-brand hover:bg-cc-brand/11"
+              className="m-px flex w-[calc(100%-2px)] min-w-[600px] cursor-pointer items-center gap-2.5 rounded-[4px] border border-cc-brand/40 border-dashed bg-cc-brand/6 px-[15px] py-[11px] text-cc-brand hover:border-cc-brand hover:bg-cc-brand/11"
             >
               <Plus size={15} strokeWidth={2} aria-hidden />
               <span className="font-medium text-[13.5px]">
@@ -938,9 +939,9 @@ export function TakenCourses() {
       <Dialog open={updateOpen} onOpenChange={setUpdateOpen}>
         <DialogContent
           showCloseButton={false}
-          className="cc-theme w-[460px] max-w-[calc(100vw-2rem)] gap-0 rounded-[14px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
+          className="cc-theme w-[460px] max-w-[calc(100vw-2rem)] gap-0 rounded-[4px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.26)]"
         >
-          <DialogTitle className="font-semibold text-[19px] leading-[1.25]">
+          <DialogTitle className="font-normal font-serif tracking-[-0.02em] text-[19px] leading-[1.25]">
             Read a newer transcript
           </DialogTitle>
           <DialogDescription className="sr-only">
@@ -999,7 +1000,7 @@ function ReadingTranscript() {
   return (
     <div className="flex justify-center px-5 pt-[30px] pb-10">
       <div className="w-full max-w-[520px]">
-        <h2 className="m-0 font-semibold text-[22px] leading-[1.2] tracking-[-0.015em]">
+        <h2 className="m-0 font-normal font-serif text-[26px] leading-[1.15] tracking-[-0.02em]">
           Reading your transcript
         </h2>
         <p className="m-0 mt-2 text-[13.5px] text-cc-muted">
@@ -1009,7 +1010,7 @@ function ReadingTranscript() {
           aria-label="Reading your transcript"
           className="mt-5 block h-1.5 overflow-hidden rounded-full bg-cc-pill"
         >
-          <span className="block h-full w-1/3 animate-pulse rounded-full bg-cc-btn" />
+          <span className="block h-full w-1/3 animate-pulse rounded-full bg-cc-bar" />
         </output>
       </div>
     </div>
@@ -1037,11 +1038,11 @@ function ReadFailed({
           <span className="flex size-[26px] items-center justify-center rounded-full bg-cc-danger/12 text-cc-danger">
             <FileWarning size={15} strokeWidth={2.2} aria-hidden />
           </span>
-          <p className="m-0 font-semibold text-[11px] text-cc-danger uppercase tracking-[0.09em]">
+          <p className="m-0 font-medium font-mono text-[11px] text-cc-danger uppercase">
             Reading failed
           </p>
         </div>
-        <h2 className="m-0 mt-3 font-semibold text-[22px] leading-[1.2] tracking-[-0.015em]">
+        <h2 className="m-0 mt-3 font-normal font-serif text-[26px] leading-[1.15] tracking-[-0.02em]">
           {READ_FAILED_TITLE}
         </h2>
         <p
@@ -1050,7 +1051,7 @@ function ReadFailed({
         >
           {message}
         </p>
-        <p className="m-0 mt-4 flex items-center gap-3 rounded-[12px] border border-cc-danger/30 bg-cc-surface px-4 py-3.5 text-[13px] text-cc-ink2">
+        <p className="m-0 mt-4 flex items-center gap-3 rounded-[4px] border border-cc-danger/30 bg-cc-surface px-4 py-3.5 text-[13px] text-cc-ink2">
           <span className="flex-1">
             Download the certificate straight from Ladok rather than scanning it
             — if no text selects in the PDF, it is a scan and there is nothing
@@ -1064,14 +1065,14 @@ function ReadFailed({
           <button
             type="button"
             onClick={onRetry}
-            className="flex h-11 cursor-pointer items-center rounded-[9px] bg-cc-btn px-5 font-semibold text-[14px] text-cc-btn-fg hover:opacity-[0.88]"
+            className="flex h-11 cursor-pointer items-center rounded-[4px] bg-cc-btn px-5 font-semibold text-[14px] text-cc-btn-fg hover:opacity-[0.88]"
           >
             Try another file
           </button>
           <button
             type="button"
             onClick={onAddByHand}
-            className="flex h-11 cursor-pointer items-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-chip-ink hover:border-cc-hov"
+            className="flex h-11 cursor-pointer items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-chip-ink hover:border-cc-hov"
           >
             Add courses manually
           </button>
@@ -1097,11 +1098,11 @@ function ListFailed({ onRetry }: { onRetry: () => void }) {
           <span className="flex size-[26px] items-center justify-center rounded-full bg-cc-danger/12 text-cc-danger">
             <FileWarning size={15} strokeWidth={2.2} aria-hidden />
           </span>
-          <p className="m-0 font-semibold text-[11px] text-cc-danger uppercase tracking-[0.09em]">
+          <p className="m-0 font-medium font-mono text-[11px] text-cc-danger uppercase">
             Could not load
           </p>
         </div>
-        <h2 className="m-0 mt-3 font-semibold text-[22px] leading-[1.2] tracking-[-0.015em]">
+        <h2 className="m-0 mt-3 font-normal font-serif text-[26px] leading-[1.15] tracking-[-0.02em]">
           Your taken courses did not load
         </h2>
         <p
@@ -1116,14 +1117,14 @@ function ListFailed({ onRetry }: { onRetry: () => void }) {
           <button
             type="button"
             onClick={onRetry}
-            className="flex h-11 cursor-pointer items-center gap-2 rounded-[9px] bg-cc-btn px-5 font-semibold text-[14px] text-cc-btn-fg hover:opacity-[0.88]"
+            className="flex h-11 cursor-pointer items-center gap-2 rounded-[4px] bg-cc-btn px-5 font-semibold text-[14px] text-cc-btn-fg hover:opacity-[0.88]"
           >
             <RefreshCw size={15} strokeWidth={1.9} aria-hidden />
             Try again
           </button>
           <Link
             href="/search"
-            className="flex h-11 items-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-chip-ink no-underline hover:border-cc-hov"
+            className="flex h-11 items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-chip-ink no-underline hover:border-cc-hov"
           >
             Browse courses instead
           </Link>
@@ -1136,7 +1137,7 @@ function ListFailed({ onRetry }: { onRetry: () => void }) {
 function ListSkeleton() {
   return (
     <div aria-hidden className="px-5 pt-5">
-      <div className="h-[300px] animate-pulse rounded-[12px] border border-cc-rule bg-cc-surface" />
+      <div className="h-[300px] animate-pulse rounded-[4px] border border-cc-rule bg-cc-surface" />
     </div>
   );
 }

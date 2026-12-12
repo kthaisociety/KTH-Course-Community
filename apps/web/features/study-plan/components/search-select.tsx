@@ -61,20 +61,20 @@ export function SearchSelect({
     setOpen(false);
   };
   const item =
-    "flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-[13px] text-cc-ink outline-none data-[selected=true]:bg-cc-pill";
+    "flex cursor-pointer items-center gap-2.5 rounded-[4px] px-2.5 py-2 text-[13px] text-cc-ink outline-none data-[selected=true]:bg-cc-pill";
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         id={id}
         className={cn(
-          "flex h-10 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[10px] border border-cc-rule2 bg-cc-surface px-3 text-left text-[13.5px] outline-none hover:bg-cc-pill/50 focus-visible:ring-[3px] focus-visible:ring-cc-focus/30 data-[state=open]:ring-[3px] data-[state=open]:ring-cc-focus/20",
+          "flex h-10 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[4px] border border-cc-rule2 bg-cc-surface px-3 text-left text-[13.5px] outline-none hover:bg-cc-pill/50 focus-visible:ring-[3px] focus-visible:ring-cc-focus/30 data-[state=open]:ring-[3px] data-[state=open]:ring-cc-focus/20",
         )}
       >
         {chosen ? (
           <span className="flex min-w-0 flex-1 items-baseline gap-2">
             {chosen.code ? (
-              <span className="shrink-0 font-mono text-[12px] text-cc-brand">
+              <span className="shrink-0 font-mono text-[11px] text-cc-brand">
                 {chosen.code}
               </span>
             ) : null}
@@ -89,7 +89,7 @@ export function SearchSelect({
       </PopoverTrigger>
       <PopoverContent
         align="start"
-        className="w-[var(--radix-popover-trigger-width)] min-w-[280px] overflow-hidden rounded-[14px] border border-cc-rule bg-cc-surface p-0 text-cc-ink shadow-[0_18px_48px_-12px_rgba(20,30,45,0.45)] ring-0"
+        className="w-[var(--radix-popover-trigger-width)] min-w-[280px] overflow-hidden rounded-[4px] border border-cc-rule bg-cc-surface p-0 text-cc-ink shadow-[0_18px_48px_-12px_rgba(20,30,45,0.45)] ring-0"
       >
         <Command
           // Matches the code or any word of the name, so "data" finds CDATE and "cdate" does too.
@@ -155,7 +155,7 @@ export function SearchSelect({
                     className={item}
                   >
                     {o.code ? (
-                      <span className="w-[50px] shrink-0 font-mono text-[11.5px] text-cc-brand">
+                      <span className="w-[62px] shrink-0 font-mono text-[11px] text-cc-brand">
                         {o.code}
                       </span>
                     ) : null}

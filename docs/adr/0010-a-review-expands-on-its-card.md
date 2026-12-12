@@ -64,7 +64,7 @@ considered and rejected — each of them reintroduces the disappearing act in a
 quieter form.
 
 **This deviates from the artboard.**
-`docs/design_ref/2026-09-06/Course Community - My Page.dc.html:211` draws the
+`docs/design_ref/2026-12-08/Course Community - My Page.dc.html:211` draws the
 `isDetail` branch and this no longer builds it. The departure is at the owner's
 request and is recorded here rather than argued from the artboard, which
 normally governs. The header band that branch draws survives intact, so the

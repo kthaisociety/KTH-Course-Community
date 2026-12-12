@@ -155,12 +155,12 @@ export function CourseDetail({
   return (
     <section
       aria-label={`${item.code} in your plan`}
-      className="rounded-[16px] border border-cc-rule bg-cc-surface px-5 py-4"
+      className="rounded-[4px] border border-cc-rule bg-cc-surface px-5 py-4"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="font-mono text-[12px] text-cc-brand">{item.code}</div>
-          <h3 className="font-semibold text-[15px] text-cc-ink leading-snug">
+          <div className="font-mono text-[11px] text-cc-brand">{item.code}</div>
+          <h3 className="font-normal font-serif text-[19px] text-cc-brand leading-snug tracking-[-0.01em]">
             {item.title}
           </h3>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -207,7 +207,7 @@ export function CourseDetail({
         </button>
       </div>
       {/* The facts as figures with captions: quieter than a row of chips. */}
-      <dl className="mt-4 grid grid-cols-3 divide-x divide-cc-rule rounded-[12px] border border-cc-rule py-2.5 text-center">
+      <dl className="mt-4 grid grid-cols-3 divide-x divide-cc-rule rounded-[4px] border border-cc-rule py-2.5 text-center">
         {[
           ["Credits", `${item.credits.toLocaleString("sv-SE")} hp`],
           [
@@ -262,7 +262,7 @@ export function CourseDetail({
             <Score
               label="Learning"
               mean={reviews.learningMean}
-              fill="var(--cc-btn)"
+              fill="var(--cc-bar)"
             />
             <Score
               label="Workload"
@@ -287,12 +287,12 @@ export function CourseDetail({
           <div className="grid grid-cols-2 gap-4">
             {[0, 1].map((i) => (
               <div key={i}>
-                <div className="h-[18px] animate-pulse rounded-[6px] bg-cc-pill motion-reduce:animate-none" />
+                <div className="h-[18px] animate-pulse rounded-[4px] bg-cc-pill motion-reduce:animate-none" />
                 <div className="mt-1.5 h-1.5 animate-pulse rounded-full bg-cc-pill motion-reduce:animate-none" />
               </div>
             ))}
           </div>
-          <div className="mt-2.5 h-[15px] w-1/2 animate-pulse rounded-[6px] bg-cc-pill motion-reduce:animate-none" />
+          <div className="mt-2.5 h-[15px] w-1/2 animate-pulse rounded-[4px] bg-cc-pill motion-reduce:animate-none" />
         </div>
       ) : null}
 
@@ -300,7 +300,7 @@ export function CourseDetail({
         <div
           key={c.key}
           className={cn(
-            "mt-3 rounded-[12px] border px-3 py-2.5",
+            "mt-3 rounded-[4px] border px-3 py-2.5",
             c.severity === "warning"
               ? "border-cc-warn-border bg-cc-warn"
               : "border-cc-rule bg-cc-info",

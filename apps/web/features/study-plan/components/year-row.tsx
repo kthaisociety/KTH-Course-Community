@@ -218,7 +218,7 @@ export function YearRow({
       onClick={() => onAddTo({ ay, p })}
       aria-label={`Add a course to ${slotLabel({ ay, p })}`}
       className={cn(
-        "flex min-h-[76px] cursor-pointer items-center justify-center gap-1.5 rounded-[12px] border border-dashed text-[12px] outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-cc-focus/30",
+        "flex min-h-[76px] cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-dashed text-[12px] outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-cc-focus/30",
         isTarget(p)
           ? "border-cc-brand/60 bg-cc-checked-tint text-cc-brand"
           : "border-cc-rule2 text-cc-muted hover:border-cc-brand/50 hover:bg-cc-pill hover:text-cc-ink",
@@ -236,7 +236,7 @@ export function YearRow({
   return (
     <section
       aria-label={`Year ${studyYear}, ${ayLabel(ay)}`}
-      className="@container rounded-[16px] border border-cc-rule bg-cc-surface"
+      className="@container rounded-[4px] border border-cc-rule bg-cc-surface"
     >
       <button
         type="button"
@@ -245,12 +245,12 @@ export function YearRow({
           setOpen(!open);
         }}
         aria-expanded={shown}
-        className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[16px] px-5 py-3.5 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-cc-focus/30"
+        className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[4px] px-5 py-3.5 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-cc-focus/30"
       >
         <span className="flex min-w-0 items-center gap-3">
           {/* The study year is the title; the calendar year is its caption, not a rival on the same line. */}
           <span className="flex flex-col leading-tight">
-            <span className="font-semibold text-[15px] text-cc-ink">
+            <span className="font-normal font-serif text-[20px] text-cc-ink">
               Year {studyYear}
             </span>
             <span className="text-[11.5px] text-cc-muted tabular-nums">
@@ -334,7 +334,7 @@ export function YearRow({
                   key={p}
                   style={idx < nowIdx ? PAST_HATCH : undefined}
                   className={cn(
-                    "rounded-[12px] p-2",
+                    "rounded-[4px] p-2",
                     idx === nowIdx && "bg-cc-info",
                   )}
                 >
@@ -351,7 +351,7 @@ export function YearRow({
                     </span>
                     <span
                       className={cn(
-                        "tabular-nums",
+                        "font-mono text-[11px]",
                         credits > 15.05 && "text-cc-warn-ink",
                       )}
                     >
@@ -379,7 +379,7 @@ export function YearRow({
                         key={b.it.code}
                         type="button"
                         onClick={() => onSelect(b.it.code)}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-[10px] px-2 py-1 text-left text-[12px] text-cc-muted hover:bg-cc-pill"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-[4px] px-2 py-1 text-left text-[12px] text-cc-muted hover:bg-cc-pill"
                       >
                         <CornerDownRight aria-hidden size={13} />
                         <span className="font-mono text-cc-brand">
@@ -438,7 +438,7 @@ export function YearRow({
                         key={p}
                         style={idx < nowIdx ? PAST_HATCH : undefined}
                         className={cn(
-                          "rounded-[12px]",
+                          "rounded-[4px]",
                           idx === nowIdx && "bg-cc-info",
                           (dropCol === i || isTarget(p)) &&
                             "outline-2 outline-cc-brand/50 outline-dashed",

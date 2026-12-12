@@ -8,7 +8,7 @@ type ExaminationKey = (typeof EXAMINATION_DISTRIBUTION_KEYS)[number];
 
 /**
  * Fill colours for the examination split, extracted from `EXAMINATION_COLORS`
- * in `docs/design_ref/2026-09-06/cc-store.js`.
+ * in `docs/design_ref/2026-12-08/cc-store.js`.
  *
  * These are literal hexes rather than `--cc-*` tokens on purpose, and it is the
  * one place in this feature that is not styled against a token. A stacked bar
@@ -26,14 +26,21 @@ type ExaminationKey = (typeof EXAMINATION_DISTRIBUTION_KEYS)[number];
  * the same value `--cc-node-moss` took when the graph palette hit this exact
  * problem, so the repo says one thing about green rather than two.
  *
+ * The 2026-12-08 export retuned `exam`, `assignments` and `projects` for its
+ * white and dark-surface grounds (`#141414` then, `#111c30` since), so every segment is at least 3:1 against both
+ * (`exam` was 2.4:1 on the dark surface, `assignments` 2.2:1 on white,
+ * `projects` 2.9:1 on the dark surface). `exam` is therefore no longer exactly Brand Blue: a
+ * categorical colour that must hold in both themes cannot be one that fails
+ * 3:1 in dark.
+ *
  * Its Swedish label is settled as "seminarier". The repo has no i18n layer, so
  * that is recorded here for whoever adds one and nothing more.
  */
 export const EXAMINATION_COLORS: Record<ExaminationKey, string> = {
-  exam: "#1751a6",
-  assignments: "#dfa53c",
+  exam: "#2f6bc4",
+  assignments: "#c4851c",
   labs: "#2f9e8e",
-  projects: "#6a4ea8",
+  projects: "#7f62c4",
   seminars: "#4a7c2f",
   other: "#57646f",
 };
@@ -45,7 +52,7 @@ export const EXAMINATION_COLORS: Record<ExaminationKey, string> = {
  */
 export const EXAMINATION_INK: Record<ExaminationKey, string> = {
   exam: "#ffffff",
-  assignments: "#3a2a06",
+  assignments: "#241904",
   labs: "#06251f",
   projects: "#ffffff",
   seminars: "#ffffff",

@@ -172,7 +172,7 @@ function toPrerequisiteChip(
   return {
     ...prerequisite,
     bg: prerequisite.taken ? "var(--cc-info)" : "transparent",
-    radius: prerequisite.taken ? "999px" : "6px",
+    radius: prerequisite.taken ? "999px" : "4px",
     padding: "0 8px 0 5px",
     gap: "5px",
   };

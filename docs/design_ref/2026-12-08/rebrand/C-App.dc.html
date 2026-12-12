@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course Community, direction C</title>
+<script src="../support.js"></script>
+<link rel="stylesheet" href="c.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sym{display:inline-block;aspect-ratio:1/1;background:currentColor;-webkit-mask:url(assets/symbol_thin.png) center/contain no-repeat;mask:url(assets/symbol_thin.png) center/contain no-repeat}
+.ais-lockup{display:inline-block;aspect-ratio:1445/297;background:currentColor;-webkit-mask:url(assets/lockup_mask.png) left center/contain no-repeat;mask:url(assets/lockup_mask.png) left center/contain no-repeat}
+</style>
+</helmet>
+<div class="cc" data-theme="{{ theme }}">
+
+<!-- ================= Landing ================= -->
+<sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+<div>
+<header class="lhead">
+<button type="button" class="logo" onClick="{{ goLanding }}" aria-label="Course Community home"><span class="sym" aria-hidden="true"></span><span class="bar"></span><span class="wm"><i>Course</i><b>Community</b></span></button>
+<div class="lhead-r">
+<button type="button" class="tbtn" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ themeIcon }}"></path></svg></button>
+<button type="button" class="btn btn--line" onClick="{{ goExplore }}">Log in</button>
+<button type="button" class="btn" onClick="{{ goExplore }}">Sign up</button>
+</div>
+</header>
+<section class="hero">
+<canvas ref="{{ vizRef }}" data-cc-viz="1" aria-hidden="true"></canvas>
+<div class="hero-in">
+<div class="kicker">Run by students at KTH</div>
+<h1 class="hero-title">Find the course <span class="acc">you will be happy you took</span></h1>
+<label class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg><input type="search" aria-label="Search" placeholder="Search a course, code or subject"></label>
+<div class="try"><span>Try</span><button type="button" class="chip" onClick="{{ goExplore }}">deep learning</button><button type="button" class="chip" onClick="{{ goExplore }}">machine learning</button><button type="button" class="chip" onClick="{{ goCourse }}"><span class="code">DD2380</span></button></div>
+<p class="member">Already a member? <button type="button" class="link" onClick="{{ goMy }}">Find your dot.</button></p>
+</div>
+</section>
+<section class="band">
+<div class="band-in">
+<div><div class="kicker">Search</div><h2>Every KTH course, one field</h2><p>Filter by school, credits or rating. Open as many courses as you like side by side.</p></div>
+<div><div class="kicker">Read</div><h2>Numbers, not vibes</h2><p>Examination mix, theoretical versus applied, workload and learning — aggregated per course.</p></div>
+<div><div class="kicker">Review</div><h2>Write first, sign in last</h2><p>Fill in a review as a guest. You only need an account at the moment you post it.</p></div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- ================= App shell ================= -->
+<sc-if value="{{ isShell }}" hint-placeholder-val="{{ false }}">
+<div class="shell">
+<aside class="rail">
+<button type="button" class="logo" onClick="{{ goLanding }}" aria-label="Course Community home"><span class="sym" aria-hidden="true"></span><span class="bar"></span><span class="wm"><i>Course</i><b>Community</b></span></button>
+<nav class="nav" aria-label="Sections">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+<button type="button" class="navb" aria-current="{{ n.cur }}" onClick="{{ n.go }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg><span>{{ n.label }}</span><sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}"><span class="count">{{ n.count }}</span></sc-if></button>
+</sc-for>
+</nav>
+<div class="rail-foot">
+<button type="button" class="navb" aria-current="{{ aboutCur }}" onClick="{{ goAbout }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span>About &amp; contact</span></button>
+<button type="button" class="navb" onClick="{{ toggleTheme }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ themeIcon }}"></path></svg><span>{{ themeLabel }}</span></button>
+<div class="me"><span class="av" aria-hidden="true">EL</span><span>Elsa Lindqvist</span><button type="button" class="me-out" onClick="{{ goLanding }}" aria-label="Sign out" title="Sign out"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></button></div>
+</div>
+</aside>
+
+<main class="main">
+
+<!-- Explore and Saved share the list -->
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+<div class="col">
+<h1 class="pg-title">{{ listTitle1 }} <span class="acc">{{ listTitle2 }}</span></h1>
+<p class="sub">{{ listSub }}</p>
+<sc-if value="{{ isExplore }}" hint-placeholder-val="{{ false }}">
+<label class="search" style="align-self: center; margin: 4px 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg><input type="search" aria-label="Search" value="machine learning" placeholder="Search a course, code or subject"></label>
+</sc-if>
+<sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+<div class="chips"><button type="button" class="chip chip--on">All saved <span class="n">3</span></button><button type="button" class="chip">Autumn 2026 <span class="n">2</span></button><button type="button" class="chip">Maybe later <span class="n">1</span></button><button type="button" class="chip">+ New collection</button></div>
+</sc-if>
+<div class="results">{{ listNote }}</div>
+<sc-for list="{{ courses }}" as="c" hint-placeholder-count="3">
+<article class="card">
+<div class="card-body">
+<div class="card-head">
+<div><button type="button" class="c-title" onClick="{{ c.open }}">{{ c.title }}</button><div class="c-meta"><span class="code">{{ c.code }}</span> · {{ c.meta }}</div></div>
+<span class="taken" title="Students who took it"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zM9 12l2 2 4-4"></path></svg>{{ c.taken }}</span>
+</div>
+<div class="facts">
+<div><div class="lab">Keywords</div><div class="kw">{{ c.keywords }}</div></div>
+<div><div class="lab">Prerequisites</div><div><sc-for list="{{ c.prereqs }}" as="p" hint-placeholder-count="2"><span class="pre">{{ p }}</span></sc-for></div></div>
+</div>
+<p class="sum">{{ c.summary }}</p>
+<div class="row-actions" style="margin-top: auto">
+<button type="button" class="btn"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"></path></svg>Write a review</button>
+<button type="button" class="btn btn--line"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="{{ saveFill }}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>{{ saveLabel }}</button>
+</div>
+</div>
+<div class="card-stats">
+<span class="exam">{{ c.exam }}</span>
+<div><div class="pct">{{ c.pct }}</div><div class="pct-note">of {{ c.reviews }} reviewers are happy they took the course</div></div>
+<div><div class="meter"><span>Workload</span><b>{{ c.workload }}</b></div><div class="track"><span class="fill" style="width: {{ c.workloadBar }}"></span></div></div>
+<div><div class="meter"><span>Learning</span><b>{{ c.learning }}</b></div><div class="track"><span class="fill" style="width: {{ c.learningBar }}"></span></div></div>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- Course page -->
+<sc-if value="{{ isCourse }}" hint-placeholder-val="{{ false }}">
+<div class="col col--wide">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<h1 class="pg-title">Machine <span class="acc">Learning</span></h1>
+<p class="c-meta" style="margin-top: 8px"><span class="code">DD2421</span> · 7.5 hp · EECS · <a href="#">Open on KTH.se ↗</a></p>
+</div>
+<div class="row-actions"><button type="button" class="btn">Write a review</button><button type="button" class="btn btn--line">Save course</button><button type="button" class="btn btn--line">Mark as taken</button></div>
+</div>
+<div class="split">
+<div class="grow">
+<section class="box"><h2 class="h2">Offerings</h2>
+<div class="c-meta"><span class="code">P1</span> · English · Campus</div>
+<div class="c-meta"><span class="code">P3</span> · English · Campus</div>
+</section>
+<section class="box"><h2 class="h2">Content</h2>
+<p class="sum">An introduction to the main methods of machine learning and the theory behind them, with labs that put each method to work on data. The text here is quoted from KTH’s course page.</p>
+<div><span class="lab">Prerequisites</span> <span class="pre">SF1624</span><span class="pre">SF1901</span></div>
+</section>
+<section>
+<h2 class="h2" style="margin: 10px 0 12px">Reviews · <span class="code" style="font-size: 16px">42</span></h2>
+<sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+<article class="review"><span class="{{ r.cls }}">{{ r.happy }}</span><q>{{ r.text }}</q><div class="c-meta"><span class="code">{{ r.term }}</span> · {{ r.helpful }} found this helpful</div></article>
+</sc-for>
+</section>
+</div>
+<aside class="side">
+<section class="box">
+<div class="kicker">What students report</div>
+<div><div class="pct pct--xl">86%</div><div class="pct-note">of 42 reviewers are happy they took the course</div></div>
+<div><div class="meter"><span>Examination</span><b>Labs 45% · Exam 55%</b></div><div class="track"><span class="fill" style="width: 45%"></span><span class="fill fill--2" style="width: 55%"></span></div></div>
+<div><div class="meter"><span>Approach</span><b>60% theoretical</b></div><div class="track"><span class="fill" style="width: 60%"></span></div><div class="meter" style="margin: 4px 0 0"><span>Theoretical</span><span>Applied</span></div></div>
+<div><div class="meter"><span>Workload</span><b>6.8 / 10</b></div><div class="track"><span class="fill" style="width: 68%"></span></div></div>
+<div><div class="meter"><span>Learning experience</span><b>8.4 / 10</b></div><div class="track"><span class="fill" style="width: 84%"></span></div></div>
+<a href="#" style="padding: 10px 0; font-size: 13px">Read all 42 reviews →</a>
+</section>
+<p class="note">Taken this course? Your review helps the next student decide. Scores on this page are illustrative.</p>
+</aside>
+</div>
+</div>
+</sc-if>
+
+<!-- My Page -->
+<sc-if value="{{ isMy }}" hint-placeholder-val="{{ false }}">
+<div class="col col--wide">
+<h1 class="pg-title">My <span class="acc">Page</span></h1>
+<p class="sub">Your course list, reviews and average stay private to you and sync across devices.</p>
+<div class="tiles">
+<div class="tile"><div class="kicker">Completed courses</div><div class="pct">14</div><div class="note">From your transcript</div></div>
+<div class="tile"><div class="kicker">Credits earned</div><div class="pct">97.5 <span style="font-size: 18px">hp</span></div><div class="note">Self-reported</div></div>
+<div class="tile"><div class="kicker">Written reviews</div><div class="pct">3</div><div class="note">12 students found them helpful</div></div>
+<div class="tile"><div class="kicker">Average grade</div><div class="pct">4.2</div><div class="note">Private to you</div></div>
+</div>
+<div class="split">
+<div class="grow">
+<section>
+<h2 class="h2" style="margin: 10px 0 12px">Your reviews</h2>
+<sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+<article class="review"><div class="c-meta"><span class="code" style="color: var(--brand)">{{ r.code }}</span> · {{ r.course }}</div><q>{{ r.text }}</q><div class="c-meta"><span class="{{ r.cls }}">{{ r.happy }}</span>&nbsp; {{ r.helpful }} helpful</div></article>
+</sc-for>
+</section>
+</div>
+<aside class="side">
+<section class="box"><h2 class="h2">Your node on the landing page</h2>
+<p class="note">Review courses to unlock how your dot looks in the network. Go quiet for a while and it settles back to default.</p>
+<div class="swatches"><span class="sw"><span class="dot" style="width: 8px; height: 8px"></span>Default</span><span class="sw"><span class="dot" style="width: 13px; height: 13px"></span>3 reviews</span><span class="sw"><span class="dot" style="width: 18px; height: 18px; box-shadow: 0 0 0 4px var(--tint)"></span>10 reviews</span></div>
+</section>
+<section class="box"><h2 class="h2">GPA and grades</h2>
+<p class="note">Grades are private to you in every case. These two switches decide whether they are stored at all, and whether an average is worked out from them.</p>
+<label class="switch"><input type="checkbox" role="switch" checked>Store grades from my transcript</label>
+<label class="switch"><input type="checkbox" role="switch" checked>Calculate my average</label>
+</section>
+<p class="note">Course Community is built and run by KTH AI Society, a student organisation. It is not an official KTH service. For the official record, use Ladok.</p>
+</aside>
+</div>
+</div>
+</sc-if>
+
+<!-- Taken courses -->
+<sc-if value="{{ isTaken }}" hint-placeholder-val="{{ false }}">
+<div class="col col--wide">
+<h1 class="pg-title">Taken <span class="acc">courses</span></h1>
+<p class="sub">Upload a Ladok transcript and we will read the rows out of it, or add one by hand.</p>
+<div class="banner">
+<div><div style="font-weight: 700">Read grades from transcript</div><div class="note">Remember to pick Resultatintyg in Ladok, and make sure course codes are included. PDF from Ladok · up to 10 MB</div></div>
+<div class="row-actions"><button type="button" class="btn">Upload a transcript</button><button type="button" class="btn btn--line">Add a course by hand</button></div>
+</div>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Code</th><th>Course</th><th>Credits</th><th>Grade</th><th>Year</th><th>Reviewed</th><th>Actions</th></tr></thead>
+<tbody>
+<sc-for list="{{ taken }}" as="t" hint-placeholder-count="6">
+<tr><td><span class="code" style="color: var(--brand)">{{ t.code }}</span></td><td class="name">{{ t.name }}</td><td><span class="code">{{ t.hp }}</span></td><td><span class="code">{{ t.grade }}</span></td><td><span class="code">{{ t.year }}</span></td><td><span class="{{ t.cls }}">{{ t.reviewed }}</span></td><td><button type="button" class="btn btn--line" style="min-height: 36px">{{ t.action }}</button></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p class="note">Course Community is run by KTH AI Society, a student organisation. Credits, grades and any average shown here are your own entries — not an official KTH record. Rows are illustrative.</p>
+</div>
+</sc-if>
+
+<!-- Study plan -->
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}">
+<div class="col col--wide">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div><h1 class="pg-title">Study <span class="acc">plan</span></h1><p class="c-meta" style="margin-top: 8px"><span class="code">CINTE</span> · intake <span class="code">HT 2024</span></p></div>
+<div class="row-actions"><button type="button" class="btn btn--line">Plan settings</button><button type="button" class="btn btn--line">Start over</button></div>
+</div>
+<div class="split">
+<div class="grow">
+<div class="scroll">
+<div class="plan">
+<span></span><span class="ph">Period 1</span><span class="ph">Period 2</span><span class="ph">Period 3</span><span class="ph">Period 4</span>
+<sc-for list="{{ years }}" as="y" hint-placeholder-count="2">
+<div style="display: contents">
+<div class="yr">{{ y.label }}</div>
+<sc-for list="{{ y.cells }}" as="cell" hint-placeholder-count="4">
+<div class="cell"><sc-for list="{{ cell }}" as="b" hint-placeholder-count="1"><div class="{{ b.cls }}"><span class="code">{{ b.code }}</span><span>{{ b.name }}</span></div></sc-for></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="swatches"><span class="sw"><span style="display: inline-block; width: 3px; height: 14px; background: var(--bar)"></span>Mandatory</span><span class="sw"><span style="display: inline-block; width: 3px; height: 14px; background: var(--rule3)"></span>Elective</span><span class="note">Plan is illustrative</span></div>
+</div>
+<aside class="side">
+<section class="box"><div class="kicker">In your plan</div>
+<div><div class="pct">52.5 <span style="font-size: 18px">hp</span></div><div class="pct-note">placed across two years</div></div>
+<div class="track"><span class="fill" style="width: 44%"></span></div>
+</section>
+<section class="box"><div class="kicker">To place</div>
+<div class="cbar"><span class="code">II1305</span><span>Project in Information and Communication Technology</span></div>
+<div class="cbar cbar--el"><span class="code">DD2421</span><span>Machine Learning</span></div>
+</section>
+</aside>
+</div>
+</div>
+</sc-if>
+
+<!-- About and contact -->
+<sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+<div class="col col--wide">
+<div class="kicker" style="margin-top: 30px">Open source, on GitHub</div>
+<h1 class="pg-title" style="margin-top: 0">The code is out there. <span class="acc">So are we.</span></h1>
+<div class="split">
+<div class="grow">
+<p style="font-size: 15px; line-height: 1.55; max-width: 560px">Every part of this — the reviews, the ratings, the way courses are matched — is open for anyone to read, fork, or improve. If something looks wrong or you'd rather build it differently, open an issue or send a pull request.</p>
+<div class="row-actions"><a class="btn" href="https://github.com/kthaisociety/KTH-Course-Community" style="color: var(--fillFg); text-decoration: none">View the repository</a></div>
+<section class="box" style="margin-top: 12px; max-width: 560px"><div class="kicker">Who runs this service</div>
+<span class="ais-lockup" role="img" aria-label="KTH AI Society" style="height: 26px; color: var(--logoMark)"></span>
+<p class="note">Course Community is built and run by KTH AI Society, a student organisation. It is not an official KTH service. Reviews are the opinions of individual students, and courses change between rounds.</p>
+</section>
+</div>
+<aside class="side">
+<form class="box" style="margin: 0"><h2 class="h2">Get in touch</h2>
+<p class="note">Bug, idea, or just want to say hi — we read everything.</p>
+<label class="field">Name<input type="text" autocomplete="name"></label>
+<label class="field">Email<input type="email" autocomplete="email"></label>
+<label class="field">Message<textarea rows="5"></textarea></label>
+<button type="button" class="btn">Send message</button>
+</form>
+</aside>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["landing","explore","course","saved","mypage","taken","plan","about"],"default":"landing","section":"Prototype"},"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Prototype"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+state = { screen: null, theme: null };
+vizRef = React.createRef();
+
+screen() { return this.state.screen || this.props.screen || 'landing'; }
+theme() { return this.state.theme || this.props.theme || 'light'; }
+go(s) { return () => this.setState({ screen: s }); }
+
+componentDidMount() {
+this.onResize = () => this.draw();
+window.addEventListener('resize', this.onResize);
+this.draw();
+this.timer = setTimeout(() => this.draw(), 400);
+}
+componentDidUpdate() { this.draw(); }
+componentWillUnmount() { window.removeEventListener('resize', this.onResize); clearTimeout(this.timer); }
+
+/* The landing network: dots are students, drawn once per layout, brand blue only. */
+draw() {
+const c = this.vizRef.current || document.querySelector('canvas[data-cc-viz]');
+if (!c) return;
+const box = c.getBoundingClientRect();
+if (!box.width || !box.height) return;
+const w = box.width, h = box.height, dpr = window.devicePixelRatio || 1;
+c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+const g = c.getContext('2d');
+g.setTransform(dpr, 0, 0, dpr, 0, 0);
+g.clearRect(0, 0, w, h);
+const dark = this.theme() === 'dark';
+const rgb = dark ? '139,179,239' : '23,81,166';
+const halton = (i, b) => { let f = 1, x = 0; while (i > 0) { f /= b; x += f * (i % b); i = Math.floor(i / b); } return x; };
+const count = Math.round((w * h) / 8500);
+const pts = [];
+for (let i = 1; i <= count; i++) {
+const x = halton(i, 2) * w, y = halton(i, 3) * h;
+const dx = (x - w / 2) / (Math.min(w, 860) * 0.5), dy = (y - h / 2) / (h * 0.44);
+const k = Math.sqrt(dx * dx + dy * dy);
+if (k < 1) continue;
+pts.push({ x: x, y: y, a: Math.min(1, (k - 1) * 1.8 + 0.18), r: i % 11 === 0 ? 5 : i % 4 === 0 ? 3.2 : 2.2, hot: i % 11 === 0 });
+}
+g.lineWidth = 1;
+pts.forEach((p, i) => {
+pts.map((q, j) => ({ j: j, d: Math.hypot(q.x - p.x, q.y - p.y) })).filter((e) => e.j > i && e.d < 170).sort((m, n) => m.d - n.d).slice(0, 3).forEach((e) => {
+const q = pts[e.j];
+g.strokeStyle = 'rgba(' + rgb + ',' + (0.24 * Math.min(p.a, q.a)).toFixed(3) + ')';
+g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke();
+});
+});
+pts.forEach((p) => {
+g.fillStyle = p.hot ? (dark ? 'rgba(255,255,255,' + p.a.toFixed(3) + ')' : 'rgba(23,81,166,' + p.a.toFixed(3) + ')') : 'rgba(' + rgb + ',' + (0.6 * p.a).toFixed(3) + ')';
+g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2); g.fill();
+});
+}
+
+renderVals() {
+const s = this.screen(), dark = this.theme() === 'dark';
+const cur = (k) => (s === k || (k === 'explore' && s === 'course')) ? 'page' : 'false';
+const nav = [
+['explore', 'Explore', 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM16.5 16.5L21 21'],
+['saved', 'Saved courses', 'm19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z', '3'],
+['mypage', 'My Page', 'M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM5.5 21a6.5 6.5 0 0 1 13 0'],
+['taken', 'Taken courses', 'M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zM9 12l2 2 4-4'],
+['plan', 'Study plan', 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4']
+].map((n) => ({ label: n[1], d: n[2], cur: cur(n[0]), go: this.go(n[0]), hasCount: Boolean(n[3]), count: n[3] || '' }));
+const saved = s === 'saved';
+const courses = [
+{ code: 'DD2421', title: 'Machine Learning', meta: '7.5 hp · EECS', taken: '212', keywords: 'Classification, regression, probabilistic models', prereqs: ['SF1624', 'SF1901'], summary: 'An introduction to the main methods of machine learning and the theory behind them, with labs that put each method to work on data.', exam: 'Labs 45% · Exam 55%', pct: '86%', reviews: '42', workload: 3.4, learning: 4.2 },
+{ code: 'DD2424', title: 'Deep Learning in Data Science', meta: '7.5 hp · EECS', taken: '148', keywords: 'Neural networks, optimisation, convolutional models', prereqs: ['DD2421'], summary: 'Training and understanding deep networks, from back-propagation to modern architectures, through programming assignments and a project.', exam: 'Assignments 60% · Project 40%', pct: '91%', reviews: '37', workload: 4.1, learning: 4.6 },
+{ code: 'DD2434', title: 'Machine Learning, Advanced Course', meta: '7.5 hp · EECS', taken: '96', keywords: 'Bayesian inference, graphical models, kernels', prereqs: ['DD2421'], summary: 'A deeper, more mathematical treatment of probabilistic machine learning for students who have taken a first course.', exam: 'Assignments 100%', pct: '78%', reviews: '23', workload: 4.4, learning: 4.3 }
+].map((r) => ({ ...r, open: this.go('course'), workloadBar: (r.workload * 20) + '%', learningBar: (r.learning * 20) + '%', workload: r.workload.toFixed(1), learning: r.learning.toFixed(1) }));
+const reviews = [
+{ code: 'DD2421', course: 'Machine Learning', term: 'HT 2025', yes: true, helpful: '7', text: 'The labs are where it clicks. Start them early and the exam takes care of itself.' },
+{ code: 'DD2424', course: 'Deep Learning in Data Science', term: 'VT 2025', yes: true, helpful: '4', text: 'A lot of work, and worth every hour. The project is the best part.' },
+{ code: 'SF1624', course: 'Algebra and Geometry', term: 'HT 2024', yes: false, helpful: '1', text: 'Fast pace and a lot to cover in one period. I would have liked more time on the later lectures.' }
+].map((r) => ({ ...r, happy: r.yes ? 'Happy they took it' : 'Not happy they took it', cls: r.yes ? 'happy' : 'happy happy--no' }));
+const taken = [
+['DD1337', 'Programming', '7.0', 'A', '2024', true], ['SF1624', 'Algebra and Geometry', '7.5', 'C', '2024', true],
+['SF1625', 'Calculus in One Variable', '7.5', 'B', '2024', false], ['ID1021', 'Algorithms and Data Structures', '7.5', 'B', '2025', false],
+['DD2421', 'Machine Learning', '7.5', 'A', '2025', true], ['DD2424', 'Deep Learning in Data Science', '7.5', 'P', '2025', true]
+].map((t) => ({ code: t[0], name: t[1], hp: t[2], grade: t[3], year: t[4], reviewed: t[5] ? 'Done' : 'Not yet', cls: t[5] ? 'happy' : 'happy happy--no', action: t[5] ? 'Edit review' : 'Review' }));
+const bar = (code, name, el) => ({ code: code, name: name, cls: el ? 'cbar cbar--el' : 'cbar' });
+const years = [
+{ label: 'Year 1', cells: [[bar('ID1018', 'Programming I')], [bar('SF1624', 'Algebra and Geometry'), bar('IS1200', 'Computer Hardware Engineering')], [bar('SF1625', 'Calculus in One Variable')], [bar('ID1021', 'Algorithms and Data Structures')]] },
+{ label: 'Year 2', cells: [[bar('SF1610', 'Discrete Mathematics')], [bar('IE1204', 'Digital Design')], [bar('DD2380', 'Artificial Intelligence', true)], []] }
+];
+return {
+theme: dark ? 'dark' : 'light',
+themeLabel: dark ? 'Light mode' : 'Dark mode',
+themeIcon: dark ? 'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' : 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',
+toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
+vizRef: this.vizRef,
+isLanding: s === 'landing', isShell: s !== 'landing',
+isList: s === 'explore' || saved, isExplore: s === 'explore', isSaved: saved,
+isCourse: s === 'course', isMy: s === 'mypage', isTaken: s === 'taken', isPlan: s === 'plan', isAbout: s === 'about',
+aboutCur: s === 'about' ? 'page' : 'false',
+goLanding: this.go('landing'), goExplore: this.go('explore'), goCourse: this.go('course'), goMy: this.go('mypage'), goAbout: this.go('about'),
+nav: nav, courses: courses, reviews: reviews, taken: taken, years: years,
+listTitle1: saved ? 'Saved' : 'Explore', listTitle2: 'courses',
+listSub: saved ? 'All the courses you have saved, including any already grouped into a collection.' : 'Search the KTH catalogue and see what students said about a course before you pick it.',
+listNote: saved ? '3 saved courses (illustrative data)' : '3 courses match “machine learning” (illustrative data)',
+saveLabel: saved ? 'Saved' : 'Save course', saveFill: saved ? 'currentColor' : 'none'
+};
+}
+}
+</script>
+</body>
+</html>

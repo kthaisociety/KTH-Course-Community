@@ -21,15 +21,17 @@ export function StatCard({
 }: Props) {
   return (
     <div
-      className={`rounded-[12px] border px-[17px] py-4 ${
+      className={`rounded-[4px] border px-[17px] py-4 ${
         emphasis
           ? "border-cc-hov bg-cc-info-solid"
-          : "border-cc-rule bg-cc-surface"
+          : "border-cc-rule2 bg-cc-surface"
       }`}
     >
-      <div className="font-medium text-[11.5px] text-cc-dim">{label}</div>
+      <div className="font-medium font-mono text-[11px] text-cc-dim uppercase">
+        {label}
+      </div>
       <div
-        className={`mt-[7px] font-semibold text-[28px] tracking-[-0.02em] tabular-nums ${
+        className={`mt-[7px] font-normal font-serif text-[36px] leading-none tracking-[-0.02em] tabular-nums ${
           emphasis ? "text-cc-brand" : ""
         }`}
       >

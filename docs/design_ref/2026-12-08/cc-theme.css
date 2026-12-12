@@ -2,34 +2,63 @@
    The single definition of the light and dark palettes. Pages link this file
    from their helmet and consume the variables inline; nothing else belongs here.
 
+   2026-12-08 is the KTH AI Society rebrand ("direction C", drawn in `rebrand/`).
+   The token names are the ones the 2026-09-06 export had; the values are new,
+   and nine names are added for surfaces that used to be painted without one.
+
+   Light is a white page and a white rail with Brand Blue `#1751a6` as the one
+   accent. Dark is a deep blue page (Brand Blue's hue taken
+   very dark, `#0a1220`, with its greys cooled to match) on which the rail and the landing band
+   become fields of Brand Blue. Brand Blue is 2.5:1 on that ground, so in dark
+   it is a fill and never text: `--brand` (links, brand text) and `--bar`
+   (meters) are the tint `#8bb3ef`, `--btn` is Brand Blue under white.
+
    pg      page background            surface  cards, fields, menus
    inset   recessed panel             pill     chips, tracks, hover fills
-   rail    the sidebar (darkens with the theme)
+   rail    the sidebar: white in light, Brand Blue in dark
+   railFg/railMuted  text on the rail  railRule/railBorder  its dividers and edge
+   railActive/railActiveFg  the current nav item
+   railBtn/railBtnFg  the rail's filled button
    ink     primary text               ink2     secondary text
    muted   supporting text            dim/dim2 labels and hints
    chipInk text on a pill             rule/2/3 hairline, border, strong border
    hov     hover border               brand    links and brand text
-   btn/btnFg  filled button and its foreground */
+   btn/btnFg  filled button and its foreground
+   bar     the filled part of a meter or progress track
+   band/bandFg/bandMuted/bandKicker  the landing's three-column band */
 
 :root {
-  --pg: #faf8f1;
+  --pg: #ffffff;
   --surface: #ffffff;
-  --inset: #faf8f1;
-  --pill: #f2efe6;
-  --rail: #1751a6;
-  --ink: #16202b;
-  --ink2: #3d4650;
-  --muted: #5c6570;
-  --dim: #6b6355;
-  --dim2: #8a857a;
-  --chipInk: #4a5560;
-  --rule: #eae6da;
-  --rule2: #e5e0d2;
-  --rule3: #ddd8c9;
-  --hov: #b9c9de;
+  --inset: #f6f7f9;
+  --pill: #eceef1;
+  --rail: #ffffff;
+  --railFg: #000000;
+  --railMuted: #5e5e5e;
+  --railRule: #c4c6cd;
+  --railBorder: #e5e6eb;
+  --railActive: #eef3fa;
+  --railActiveFg: #1751a6;
+  --railBtn: #1751a6;
+  --railBtnFg: #ffffff;
+  --ink: #000000;
+  --ink2: #262626;
+  --muted: #5e5e5e;
+  --dim: #5e5e5e;
+  --dim2: #6f6f6f;
+  --chipInk: #333333;
+  --rule: #e5e6eb;
+  --rule2: #c4c6cd;
+  --rule3: #c4c6cd;
+  --hov: #6f93c7;
   --brand: #1751a6;
   --btn: #1751a6;
   --btnFg: #ffffff;
+  --bar: #1751a6;
+  --band: #ffffff;
+  --bandFg: #000000;
+  --bandMuted: #5e5e5e;
+  --bandKicker: #1751a6;
   --info: rgba(23, 81, 166, .07);
   --warn: #fdf7ea;
   --warnBorder: #f0e6d2;
@@ -37,7 +66,7 @@
   --warnBtn: #1751a6;
   --warnBtnFg: #ffffff;
   --scoreWorkload: #b3691f;
-  --infoSolid: #eef4fb;
+  --infoSolid: #eef3fa;
   --warnSolid: #fdf7ea;
   --success: #1c7a4a;
   --successFg: #ffffff;
@@ -60,38 +89,51 @@
   --checkedHoverTint: rgba(23, 81, 166, .14);
   --focus: #1751a6;
   --focusRing: rgba(23, 81, 166, .25);
-  --railFocus: #ffffff;
-  --railFocusRing: rgba(255, 255, 255, .35);
+  --railFocus: #1751a6;
+  --railFocusRing: rgba(23, 81, 166, .25);
 }
 
 [data-cc-theme="dark"] {
-  --pg: #071831;
-  --surface: #0b254c;
-  --inset: #040f1f;
-  --pill: rgba(244, 238, 226, .16);
-  --rail: #0d2e5e;
-  --ink: #e6eaef;
-  --ink2: #d7dde4;
-  --muted: #c3cedf;
-  --dim: #b4c3da;
-  --dim2: #9daec8;
-  --chipInk: #dadfe7;
-  --rule: rgba(244, 238, 226, .16);
-  --rule2: rgba(244, 238, 226, .22);
-  --rule3: rgba(244, 238, 226, .32);
-  --hov: #dbe8fa;
-  --brand: #d7e3f7;
-  --btn: #8bb3ef;
-  --btnFg: #0a2449;
-  --info: rgba(226, 236, 251, .10);
+  --pg: #0a1220;
+  --surface: #111c30;
+  --inset: #0d1729;
+  --pill: #1e2c47;
+  --rail: #1751a6;
+  --railFg: #ffffff;
+  --railMuted: rgba(255, 255, 255, .82);
+  --railRule: rgba(255, 255, 255, .35);
+  --railBorder: #1751a6;
+  --railActive: rgba(255, 255, 255, .16);
+  --railActiveFg: #ffffff;
+  --railBtn: #ffffff;
+  --railBtnFg: #1751a6;
+  --ink: #fafafa;
+  --ink2: #e3e7ee;
+  --muted: #a7b0c0;
+  --dim: #a7b0c0;
+  --dim2: #8d97ab;
+  --chipInk: #d0d6e0;
+  --rule: #1e2c47;
+  --rule2: #2a3b5c;
+  --rule3: #3d5078;
+  --hov: #8bb3ef;
+  --brand: #8bb3ef;
+  --btn: #1751a6;
+  --btnFg: #ffffff;
+  --bar: #8bb3ef;
+  --band: #1751a6;
+  --bandFg: #ffffff;
+  --bandMuted: rgba(255, 255, 255, .86);
+  --bandKicker: #ffffff;
+  --info: rgba(139, 179, 239, .1);
   --warn: rgba(223, 165, 60, .16);
   --warnBorder: rgba(223, 165, 60, .3);
   --warnInk: #f2c879;
   --warnBtn: #dfa53c;
   --warnBtnFg: #1a1305;
   --scoreWorkload: #e8b563;
-  --infoSolid: #21395e;
-  --warnSolid: #2d3949;
+  --infoSolid: #16294a;
+  --warnSolid: #2a2212;
   --success: #5fd08a;
   --successFg: #0c2417;
   --successTint: rgba(95, 208, 138, .14);
@@ -109,12 +151,12 @@
   --nodeMoss: #a5d47c;
   --nodeSlate: #b3c1d0;
   --nodeViolet: #bda2f0;
-  --checkedTint: rgba(142, 194, 255, .22);
-  --checkedHoverTint: rgba(142, 194, 255, .32);
+  --checkedTint: rgba(139, 179, 239, .22);
+  --checkedHoverTint: rgba(139, 179, 239, .32);
   --focus: #8bb3ef;
   --focusRing: rgba(139, 179, 239, .3);
-  --railFocus: #8bb3ef;
-  --railFocusRing: rgba(139, 179, 239, .3);
+  --railFocus: #ffffff;
+  --railFocusRing: rgba(255, 255, 255, .35);
 }
 
 /* Colour changes cross-fade; nothing else about a page animates from here. */
@@ -133,10 +175,10 @@ input::placeholder { color: var(--dim); }
   box-shadow: 0 0 0 4px var(--focusRing) !important;
 }
 
-/* The rail is painted in brand blue itself, so any --focus-family token
-   resolves to the same colour as its background and vanishes — same failure
-   as the on-rail --btn case. Anything focusable inside [data-cc-sidebar] gets
-   the on-rail pair instead. */
+/* The rail is a field of Brand Blue in dark, where a --focus-family token is
+   too close to its background to read. Anything focusable inside
+   [data-cc-sidebar] gets the on-rail pair instead: white there, and the page
+   pair again on the white light rail. */
 [data-cc-theme] [data-cc-sidebar] :focus-visible {
   outline: 2px solid var(--railFocus) !important;
   outline-offset: 2px !important;

@@ -301,7 +301,11 @@ function readPalette(canvas: HTMLCanvasElement): Palette {
     node[variable] = read(variable);
   }
   return {
-    line: read("--cc-hov"),
+    // A grey rather than a brand tint, so the nodes are the only blue on the
+    // canvas and the edges read as quiet structure on white and on deep blue
+    // alike (`docs/design_ref/2026-12-08/README.md`: Brand Blue is the single
+    // accent).
+    line: read("--cc-muted"),
     ink: read("--cc-ink"),
     surface: read("--cc-surface"),
     node,
@@ -500,7 +504,7 @@ function draw(scene: Scene) {
  * header.
  *
  * The hero is a crop of a bigger network on every side — the artboard says so
- * itself, `docs/design_ref/2026-09-06/Course Community - Landing.dc.html`
+ * itself, `docs/design_ref/2026-12-08/Course Community - Landing.dc.html`
  * `layoutViz`: "edges and signals cross the edges". On three sides that reads
  * as continuation. On the fourth the canvas ends at the header's bottom rule,
  * and a line cut there reads as passing *behind* the navigation bar instead.
@@ -855,7 +859,7 @@ function drawYou(scene: Scene, palette: Palette, you: FieldNode) {
   ctx.stroke();
 
   const label = "You";
-  ctx.font = "600 11px Geist, system-ui, sans-serif";
+  ctx.font = "700 11px Arial, Helvetica, sans-serif";
   const width = ctx.measureText(label).width;
   const lx = Math.min(Math.max(x - width / 2 - 7, 6), scene.w - width - 20);
   const ly = y + 17;
@@ -1097,8 +1101,9 @@ export function HeroNetwork({
      *
      * The keep-out is measured off the rendered text — `getClientRects()` per
      * line — so it is measured against whatever font was in place at the time.
-     * A fallback face swapping to Geist reflows those lines without necessarily
-     * resizing the section, so the `ResizeObserver` need not fire and the
+     * The kicker is set in Martian Mono, the one web font, and its fallback
+     * swapping to it reflows those lines without necessarily resizing the
+     * section, so the `ResizeObserver` need not fire and the
      * keep-out would go on protecting copy that has moved.
      *
      * `fonts.ready` cannot be cancelled, so the flag is the only teardown there
