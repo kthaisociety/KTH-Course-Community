@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/kthaisociety/KTH-Course-Community/compare/v1.1.0...v1.2.0) (2026-12-12)
+
+
+### Features
+
+* **course-analyses:** show KTH's published course analyses beside the reviews ([#272](https://github.com/kthaisociety/KTH-Course-Community/issues/272)) ([daf06b1](https://github.com/kthaisociety/KTH-Course-Community/commit/daf06b1532c5cfc565c2d662b1c655fff64b0476))
+* **dev:** a local Postgres in Docker, and a test ingest of any size ([#269](https://github.com/kthaisociety/KTH-Course-Community/issues/269)) ([0bf44d8](https://github.com/kthaisociety/KTH-Course-Community/commit/0bf44d8f200704a00527483909b182d4d4c5831a))
+
 ## [1.1.0](https://github.com/kthaisociety/KTH-Course-Community/compare/v1.0.1...v1.1.0) (2026-11-26)
 
 
