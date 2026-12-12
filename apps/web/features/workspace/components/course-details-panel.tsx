@@ -3,7 +3,11 @@
 import { useCallback, useRef, useState } from "react";
 import { Kicker } from "@/components/ui/kicker";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useCourseDetails, useCourseSummaries } from "@/features/courses";
+import {
+  useCourseAnalysisDigest,
+  useCourseDetails,
+  useCourseSummaries,
+} from "@/features/courses";
 import {
   APPLIED_FILL,
   examinationSegments,
@@ -15,6 +19,7 @@ import { sanitizeCourseHtml } from "@/lib/sanitize-html";
 import { cn } from "@/lib/utils";
 import type { CourseReviewStats } from "@/types";
 import { EXAMINATION_DISTRIBUTION_LABELS, MAX_REVIEW_SCORE } from "@/types";
+import type { CourseAnalysisDigest } from "@/types/course-analysis";
 
 function Figure({ label, value }: { label: string; value: string }) {
   return (
@@ -56,18 +61,204 @@ function ScoreBar({
   );
 }
 
+function ReviewsIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--cc-warn-ink)"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <title>Reviews</title>
+      <path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z" />
+      <path d="M18.6 15.4l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z" />
+    </svg>
+  );
+}
+
+/** "20231" -> "VT23". */
+function termLabel(term: string): string {
+  return `${term.endsWith("1") ? "VT" : "HT"}${term.slice(2, 4)}`;
+}
+
+/**
+ * How often a point came up, in words: a fraction like "3/4" reads as a score.
+ * Only points raised in two or more evaluations reach the page at all.
+ */
+function howOften(rounds: number, of: number): string {
+  if (rounds >= of) return "every time";
+  if (rounds * 2 >= of) return "often";
+  return "sometimes";
+}
+
+const TOPIC_LABEL: Record<string, string> = {
+  teaching: "Teaching",
+  structure: "Structure",
+  workload: "Workload",
+  pace: "Pace",
+  examination: "Exam",
+  course_material: "Material",
+  assignments: "Assignments",
+  prerequisites: "Prerequisites",
+  support: "Support",
+};
+
+/** Said in words too: the dot's colour alone is lost on a screen reader and to colour blindness. */
+const VIEW_LABEL: Record<
+  CourseAnalysisDigest["highlights"][number]["view"],
+  string
+> = {
+  positive: "Positive",
+  negative: "Negative",
+  mixed: "Mixed",
+};
+
+const VIEW_DOT: Record<
+  CourseAnalysisDigest["highlights"][number]["view"],
+  string
+> = {
+  positive: "bg-cc-success",
+  negative: "bg-cc-danger",
+  mixed: "bg-cc-warn-ink",
+};
+
+/**
+ * KTH's own course analyses, in a few lines beside the reviews: what the
+ * teachers' reports and their student surveys say, from the newest period of
+ * the course that has any (server/ingest/course-analyses/rollup.ts).
+ */
+export function CourseAnalysisDigestBlock({
+  digest,
+}: {
+  digest: CourseAnalysisDigest;
+}) {
+  const { basedOn, changedSince } = digest;
+  return (
+    <div className="rounded-[4px] border border-cc-rule bg-cc-surface/55 px-[15px] py-3.5">
+      <div className="flex items-baseline justify-between gap-2">
+        <Kicker>From KTH</Kicker>
+        {basedOn && (
+          <span className="whitespace-nowrap text-[10.5px] text-cc-dim">
+            {basedOn.from === basedOn.to
+              ? termLabel(basedOn.from)
+              : `${termLabel(basedOn.from)} – ${termLabel(basedOn.to)}`}
+          </span>
+        )}
+      </div>
+      <div className="mt-[5px] mb-3 font-semibold text-[14.5px]">
+        Course evaluations
+      </div>
+
+      <div className="flex flex-col gap-2.5">
+        {digest.passRatePercent !== null && (
+          <div>
+            <Figure
+              label="Pass rate"
+              value={`${Math.round(digest.passRatePercent)}%`}
+            />
+            <div className="mt-[7px] h-1.5 overflow-hidden rounded-[3px] bg-cc-pill">
+              <div
+                className="h-full bg-cc-success"
+                style={{ width: `${digest.passRatePercent}%` }}
+              />
+            </div>
+          </div>
+        )}
+        {digest.workloadHoursPerWeek !== null && (
+          <Figure
+            label="Reported workload"
+            value={`~${Math.round(digest.workloadHoursPerWeek)} h/week`}
+          />
+        )}
+      </div>
+
+      {digest.highlights.length > 0 && basedOn && (
+        <>
+          <div className="mt-3 text-[10.5px] text-cc-dim">
+            What students keep saying in KTH's course evaluations
+          </div>
+          <ul className="mt-1.5 flex flex-col gap-1.5">
+            {digest.highlights.map((h) => (
+              <li
+                key={h.statement}
+                className="flex items-baseline gap-2 text-[11.5px] text-cc-ink2 leading-[1.4]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "size-1.5 flex-none translate-y-[-1px] rounded-full",
+                    VIEW_DOT[h.view],
+                  )}
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="sr-only">{VIEW_LABEL[h.view]}: </span>
+                  {TOPIC_LABEL[h.topic] && (
+                    <span className="text-cc-dim">
+                      {TOPIC_LABEL[h.topic]} ·{" "}
+                    </span>
+                  )}
+                  {h.statement}
+                </span>
+                <span className="flex-none text-[10.5px] text-cc-dim">
+                  <span aria-hidden="true">
+                    {howOften(h.rounds, basedOn.analyses)}
+                  </span>
+                  <span className="sr-only">
+                    Raised in {h.rounds} of {basedOn.analyses} course
+                    evaluations
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {changedSince && (
+        <p className="mt-2.5 text-[11px] text-cc-warn-ink leading-[1.4]">
+          {changedSince.because.includes("examiner")
+            ? "New examiner"
+            : "New syllabus"}{" "}
+          since {termLabel(changedSince.term)}.
+          {changedSince.laterNotPublic && " Later analyses are not public."}
+        </p>
+      )}
+
+      <a
+        href={`https://www.kth.se/kursutveckling/${encodeURIComponent(digest.courseCode)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 inline-block font-semibold text-[11px] text-cc-dim hover:underline"
+      >
+        {basedOn && basedOn.analyses > 0
+          ? `${basedOn.analyses} reports · ${basedOn.surveyRespondents} survey answers →`
+          : "Course analyses on KTH.se →"}
+      </a>
+    </div>
+  );
+}
+
 function ReviewsSummary({
   stats,
+  digest,
   onReadReviews,
   reviewsOpen,
 }: {
   stats: CourseReviewStats;
+  digest: CourseAnalysisDigest | null;
   onReadReviews: () => void;
   reviewsOpen: boolean;
 }) {
   // The same slices the Review Card draws, from the reviews feature's own
   // palette — one examination bar in the app, not two that drift apart.
   const shares = examinationSegments(stats.examinationDistribution);
+  const readReviewsLabel = `Read all ${stats.reviewCount} reviews →`;
   const theory = stats.approachTheoryPercent;
 
   return (
@@ -142,34 +333,40 @@ function ReviewsSummary({
               fill="var(--cc-bar)"
             />
           </div>
+
+          {digest && (
+            <button
+              type="button"
+              onClick={onReadReviews}
+              disabled={reviewsOpen}
+              className="mt-[18px] flex w-full cursor-pointer items-center gap-2 rounded-[4px] border border-cc-rule bg-cc-surface/55 px-3 py-2.5 text-left font-semibold text-[12px] text-cc-ink hover:bg-cc-surface disabled:cursor-default disabled:opacity-60"
+            >
+              <ReviewsIcon className="flex-none" />
+              <span className="flex-1">{readReviewsLabel}</span>
+            </button>
+          )}
         </div>
 
-        <div className="flex flex-col gap-2.5 self-center rounded-[4px] border border-cc-rule bg-cc-surface/55 px-[17px] py-4">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--cc-warn-ink)"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="self-center"
-          >
-            <title>Reviews</title>
-            <path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z" />
-            <path d="M18.6 15.4l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z" />
-          </svg>
-          <button
-            type="button"
-            onClick={onReadReviews}
-            disabled={reviewsOpen}
-            className="cursor-pointer text-left font-semibold text-[11.5px] text-cc-dim hover:underline disabled:cursor-default disabled:no-underline disabled:opacity-60"
-          >
-            Read all {stats.reviewCount} reviews →
-          </button>
-        </div>
+        {digest ? (
+          // KTH's evaluations take the right column. The reviews link moves
+          // under the reviewers' numbers it belongs to, so the two sources
+          // never sit in one column.
+          <div className="self-start">
+            <CourseAnalysisDigestBlock digest={digest} />
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2.5 self-center rounded-[4px] border border-cc-rule bg-cc-surface/55 px-[17px] py-4">
+            <ReviewsIcon className="self-center" />
+            <button
+              type="button"
+              onClick={onReadReviews}
+              disabled={reviewsOpen}
+              className="cursor-pointer text-left font-semibold text-[11.5px] text-cc-dim hover:underline disabled:cursor-default disabled:no-underline disabled:opacity-60"
+            >
+              {readReviewsLabel}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -214,6 +411,7 @@ export function CourseDetailsPanel({
 
   const details = useCourseDetails(courseCode);
   const [summary] = useCourseSummaries([courseCode]);
+  const digest = useCourseAnalysisDigest(courseCode).data ?? null;
   const reviews = useReviewList(reviewsOpen ? courseCode : undefined);
 
   const course = details.data;
@@ -361,11 +559,17 @@ export function CourseDetailsPanel({
         {statsAnswered && stats === null && (
           <div className="rounded-[4px] border border-cc-rule bg-cc-pg p-4 text-[13px] text-cc-dim">
             No reviews yet — be the first to write one.
+            {digest && (
+              <div className="mt-3 @md:max-w-[50%]">
+                <CourseAnalysisDigestBlock digest={digest} />
+              </div>
+            )}
           </div>
         )}
         {statsAnswered && stats !== null && (
           <ReviewsSummary
             stats={stats}
+            digest={digest}
             onReadReviews={revealReviews}
             reviewsOpen={reviewsOpen}
           />

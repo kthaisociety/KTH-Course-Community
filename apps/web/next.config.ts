@@ -15,7 +15,11 @@ const nextConfig: NextConfig = {
     "/api/user/transcript": ["../../node_modules/unpdf/**/*"],
     // The programme data is read from disk by path (server/programme/repository.ts),
     // which tracing can't see.
-    "/api/trpc/[trpc]": ["./server/programme/data/**/*"],
+    // So are the course-analysis digests (server/course-analysis/repository.ts).
+    "/api/trpc/[trpc]": [
+      "./server/programme/data/**/*",
+      "./server/course-analysis/data/**/*",
+    ],
   },
   outputFileTracingRoot: path.join(
     path.dirname(fileURLToPath(import.meta.url)),

@@ -24,6 +24,7 @@ export { useCollectionMutations, useMarkCourseTaken } from "./api/mutations";
 export {
   type Collection,
   useCollections,
+  useCourseAnalysisDigest,
   useCourseDetails,
   useCourseStats,
   useCourseSummaries,

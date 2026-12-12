@@ -1,6 +1,6 @@
 {
   "name": "kth-course-community",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
   "main": "index.js",
   "workspaces": [
@@ -22,6 +22,7 @@
     "docker:web:build": "bun run --filter kth-course-community-web build",
     "ingest": "bun run --filter kth-course-community-web ingest",
     "ingest:programmes": "bun run --filter kth-course-community-web ingest:programmes",
+    "ingest:analyses": "bun run --filter kth-course-community-web ingest:analyses",
     "backfill:tiers": "bun run --filter kth-course-community-web backfill:tiers",
     "backfill:placements": "bun run --filter kth-course-community-web backfill:placements",
     "db:push": "bun run --filter kth-course-community-web db:push",
