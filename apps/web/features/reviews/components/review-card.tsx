@@ -140,7 +140,7 @@ export function ReviewCard({
           {happyTook ? "Happy they took it" : "Not really"}
         </div>
         {excerpt ? (
-          <div className="mt-[9px] text-[13.5px] text-cc-ink leading-[1.5]">
+          <div className="mt-[9px] text-[13.5px] text-cc-ink leading-[1.5] [overflow-wrap:anywhere]">
             {excerpt}
           </div>
         ) : (
@@ -229,7 +229,7 @@ export function ReviewCard({
           </div>
 
           {review.message ? (
-            <div className="prose prose-sm max-w-none rounded-[4px] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5 text-[14px] text-cc-ink2 leading-[1.6]">
+            <div className="prose prose-sm max-w-none rounded-[4px] [overflow-wrap:anywhere] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5 text-[14px] text-cc-ink2 leading-[1.6]">
               {parse(sanitizeHtml(review.message))}
             </div>
           ) : null}

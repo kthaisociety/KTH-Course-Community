@@ -204,10 +204,14 @@ export function CourseCard({
                     onClick={c.onOpen}
                     className="block w-full cursor-pointer text-left after:absolute after:inset-0 after:content-[''] hover:underline"
                   >
-                    <span className="block truncate">{c.title}</span>
+                    <span className="block truncate @max-[440px]:line-clamp-2 @max-[440px]:whitespace-normal @max-[440px]:[overflow-wrap:anywhere]">
+                      {c.title}
+                    </span>
                   </button>
                 ) : (
-                  <span className="block truncate">{c.title}</span>
+                  <span className="block truncate @max-[440px]:line-clamp-2 @max-[440px]:whitespace-normal @max-[440px]:[overflow-wrap:anywhere]">
+                    {c.title}
+                  </span>
                 )}
               </h3>
               <div className="mt-[3px] truncate text-[13px] text-cc-muted">
@@ -515,8 +519,12 @@ export function CourseCard({
                       {c.happyPct}
                     </span>
                   </div>
-                  <div className="mt-[3px] text-[11px] text-cc-muted leading-[1.3]">
-                    of {c.statReviews} reviewers are happy they took the course
+                  <div className="mt-[3px] text-[11px] text-cc-muted leading-[1.3] @max-[440px]:hidden">
+                    of {c.statReviews}{" "}
+                    {c.statReviews === "1"
+                      ? "reviewer is happy they took"
+                      : "reviewers are happy they took"}{" "}
+                    the course
                   </div>
                 </>
               ) : null}

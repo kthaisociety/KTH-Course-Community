@@ -1,3 +1,4 @@
+import { formatHp } from "@/lib/kth";
 /**
  * The one place tRPC output becomes what the course card renders.
  *
@@ -121,10 +122,13 @@ export function formatCount(count: number): string {
   return `${Math.round(count / 1000)}k`;
 }
 
-/** `"6.0 credits · EECS · Advanced"`, minus whatever the course does not have. */
+/**
+ * `"6 hp · EECS · Advanced"`, minus whatever the course does not have. Credits
+ * read as everywhere else in the app (`formatHp`): "hp", and no ".0".
+ */
 export function formatCourseMeta(course: CourseCardCourse): string {
   return [
-    course.credits === null ? null : `${course.credits.toFixed(1)} credits`,
+    course.credits === null ? null : `${formatHp(course.credits)} hp`,
     course.department,
     course.educationalLevel,
   ]

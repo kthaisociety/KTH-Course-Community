@@ -266,7 +266,7 @@ export function MyPage() {
       <div
         role="tablist"
         aria-label="My Page sections"
-        className="scrollbar-subtle mt-5 flex gap-1 overflow-x-auto border-cc-rule border-b px-7 @max-[440px]:px-[14px]"
+        className="scrollbar-subtle mt-5 flex gap-1 overflow-x-auto border-cc-rule border-b px-7 @max-[440px]:px-[14px] @max-[440px]:[mask-image:linear-gradient(to_right,black_calc(100%-28px),transparent)]"
       >
         {VIEWS.map((key) => (
           <button

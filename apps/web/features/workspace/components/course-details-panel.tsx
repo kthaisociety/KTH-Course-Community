@@ -14,7 +14,7 @@ import {
   ReviewList,
   useReviewList,
 } from "@/features/reviews";
-import { formatHp, kthCourseUrl } from "@/lib/kth";
+import { formatHp, formatTerm, kthCourseUrl } from "@/lib/kth";
 import { sanitizeCourseHtml } from "@/lib/sanitize-html";
 import { cn } from "@/lib/utils";
 import type { CourseReviewStats } from "@/types";
@@ -258,7 +258,10 @@ function ReviewsSummary({
   // The same slices the Review Card draws, from the reviews feature's own
   // palette — one examination bar in the app, not two that drift apart.
   const shares = examinationSegments(stats.examinationDistribution);
-  const readReviewsLabel = `Read all ${stats.reviewCount} reviews →`;
+  const readReviewsLabel =
+    stats.reviewCount === 1
+      ? "Read the review →"
+      : `Read all ${stats.reviewCount} reviews →`;
   const theory = stats.approachTheoryPercent;
 
   return (
@@ -503,6 +506,7 @@ export function CourseDetailsPanel({
               course.rounds.map((round) => (
                 <div key={round.id}>
                   <span className="font-semibold text-cc-ink">
+                    {formatTerm(round.startTerm)}{" "}
                     {round.formattedPeriodsAndCredits ?? "—"}
                   </span>{" "}
                   · {round.language ?? "—"} · {round.tutoringForm ?? "—"}

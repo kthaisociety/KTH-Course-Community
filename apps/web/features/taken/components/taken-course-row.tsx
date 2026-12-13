@@ -94,7 +94,9 @@ export function TakenCourseRow({
       </div>
 
       <div className="flex min-w-0 items-center gap-2">
-        <span className="truncate font-medium text-[13.5px]">{row.name}</span>
+        <span className="truncate font-medium text-[13.5px]" title={row.name}>
+          {row.name}
+        </span>
         {row.transcriptImportedAt ? (
           <span className="flex-none rounded-[4px] bg-cc-pill px-[7px] py-0.5 font-medium text-[11px] text-cc-muted">
             Imported
@@ -121,17 +123,20 @@ export function TakenCourseRow({
       {draft ? (
         <input
           value={draft.grade}
-          maxLength={1}
+          maxLength={16}
           placeholder="—"
           aria-label={`Grade for ${row.courseCode}`}
           onChange={(event) =>
             setDraft({ ...draft, grade: event.target.value.toUpperCase() })
           }
-          className="box-border h-7 w-[34px] rounded-[4px] border border-cc-brand text-center font-semibold text-[13px] text-cc-ink uppercase outline-none"
+          className="box-border h-7 w-full min-w-[34px] max-w-[90px] rounded-[4px] border border-cc-brand px-1 text-center font-semibold text-[13px] text-cc-ink uppercase outline-none"
         />
       ) : (
-        <div>
-          <span className="inline-flex items-center rounded-[4px] bg-cc-pill px-[9px] py-[3px] font-medium font-mono text-[12px] text-cc-brand">
+        <div className="min-w-0">
+          <span
+            className="inline-block max-w-full truncate whitespace-nowrap rounded-[4px] bg-cc-pill px-[9px] py-[3px] align-middle font-medium font-mono text-[12px] text-cc-brand"
+            title={row.grade ?? undefined}
+          >
             {row.grade ?? "—"}
           </span>
         </div>
@@ -172,7 +177,7 @@ export function TakenCourseRow({
       </div>
 
       {draft ? (
-        <div className="flex items-center justify-end gap-2">
+        <div className="sticky right-0 flex items-center justify-end gap-2 bg-cc-surface">
           <button
             type="button"
             onClick={() => void save()}
@@ -198,7 +203,7 @@ export function TakenCourseRow({
           </button>
         </div>
       ) : (
-        <div className="flex items-center justify-end gap-2">
+        <div className="sticky right-0 flex items-center justify-end gap-2 bg-cc-surface">
           <button
             type="button"
             onClick={startEditing}

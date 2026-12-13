@@ -865,7 +865,11 @@ export function TakenCourses() {
               {COLUMNS.map((column) => (
                 <div
                   key={column}
-                  className={column === "Actions" ? "text-right" : undefined}
+                  className={
+                    column === "Actions"
+                      ? "sticky right-0 bg-cc-pg text-right"
+                      : undefined
+                  }
                 >
                   {column}
                 </div>

@@ -75,7 +75,10 @@ export function CollectionTile({
               className="pointer-events-auto box-border h-7 w-full rounded-[4px] border border-cc-brand bg-cc-surface px-2 font-semibold text-[13.5px] text-cc-ink outline-none"
             />
           ) : (
-            <div className="truncate font-semibold text-[14px] leading-[1.3]">
+            <div
+              className="truncate font-semibold text-[14px] leading-[1.3]"
+              title={collection.name}
+            >
               {collection.name}
             </div>
           )}
@@ -141,7 +144,10 @@ export function CollectionTile({
             <span className="font-mono text-[11px] text-cc-dim">
               {courseCode}
             </span>
-            <span className="min-w-0 flex-1 truncate">
+            <span
+              className="min-w-0 flex-1 truncate"
+              title={courseFor(courseCode)?.titleEng}
+            >
               {courseFor(courseCode)?.titleEng ?? ""}
             </span>
           </div>
