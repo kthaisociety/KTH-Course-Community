@@ -87,7 +87,7 @@ export function TakenCourseRow({
 
   return (
     <div
-      className={`${TAKEN_GRID} border-cc-rule border-b px-4 py-[11px] hover:bg-cc-pg`}
+      className={`${TAKEN_GRID} group border-cc-rule border-b px-4 py-[11px] hover:bg-cc-pg`}
     >
       <div className="font-medium font-mono text-[11px] text-cc-brand">
         {row.courseCode}
@@ -177,7 +177,7 @@ export function TakenCourseRow({
       </div>
 
       {draft ? (
-        <div className="sticky right-0 flex items-center justify-end gap-2 bg-cc-surface">
+        <div className="sticky right-0 flex items-center justify-end gap-2 bg-cc-surface group-hover:bg-cc-pg">
           <button
             type="button"
             onClick={() => void save()}
@@ -203,7 +203,7 @@ export function TakenCourseRow({
           </button>
         </div>
       ) : (
-        <div className="sticky right-0 flex items-center justify-end gap-2 bg-cc-surface">
+        <div className="sticky right-0 flex items-center justify-end gap-2 bg-cc-surface group-hover:bg-cc-pg">
           <button
             type="button"
             onClick={startEditing}
