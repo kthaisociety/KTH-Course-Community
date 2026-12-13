@@ -72,6 +72,23 @@ describe("CourseCard", () => {
     expect(screen.getByText("87%")).toBeVisible();
   });
 
+  // Below 440px the sentence under the percentage is hidden, and so is the
+  // count at the foot of the column. The short line is what is left to say
+  // what the percentage is of; jsdom runs no container queries, so both are in
+  // the document here.
+  it("keeps a short label for the percentage on a narrow card", () => {
+    render(
+      <CourseCard
+        c={{ ...SAMPLE_COURSE, statReviews: "1" }}
+        geo={SAMPLE_GEO}
+      />,
+    );
+    expect(screen.getByText("happy · 1 review")).toBeInTheDocument();
+    expect(
+      screen.getByText(/of 1 reviewer is happy they took the course/),
+    ).toBeInTheDocument();
+  });
+
   describe("a course nobody has reviewed", () => {
     // `reviews` is empty today, so this is the common case, not an edge one.
     it("says so twice and never renders a zero", () => {

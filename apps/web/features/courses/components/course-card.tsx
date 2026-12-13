@@ -526,6 +526,14 @@ export function CourseCard({
                       : "reviewers are happy they took"}{" "}
                     the course
                   </div>
+                  {/* The sentence above does not fit a narrow card, and the
+                      count at the foot of this column is hidden there too. A
+                      percentage with neither is a number about nothing, so the
+                      narrow card says both in one line. */}
+                  <div className="mt-[3px] hidden whitespace-nowrap text-[11px] text-cc-muted leading-[1.3] @max-[440px]:block">
+                    happy · {c.statReviews}{" "}
+                    {c.statReviews === "1" ? "review" : "reviews"}
+                  </div>
                 </>
               ) : null}
               {c.noReviewStats ? (
