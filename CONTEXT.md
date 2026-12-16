@@ -295,6 +295,14 @@ window and the burst does not reach them. Every node bursts; the tier decides
 only what its signals look like, never whether they go.
 _Avoid_: explosion, broadcast, emit, ripple
 
+**Highlight**:
+What the hero draws while a pointer rests on a node, or after a tap on one: that
+node at full strength, its own **backbone edges** in its colour, the nodes at
+their other ends lit, and the rest of the graph stepped back. Transient, the
+same for every reader, and nothing more than the lines already say (ADR 0013).
+It is not a **burst**, which sends signals, and it never marks a friendship.
+_Avoid_: focus, selection, connections, network (of a person)
+
 **Personalization tier**:
 How far an app user has unlocked node personalisation, held as the highest value
 ever reached. An effective tier may decay with inactivity, but that is derived at

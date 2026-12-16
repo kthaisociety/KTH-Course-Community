@@ -1,6 +1,7 @@
 import { act, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { GraphWindow } from "../api/queries";
+import { HOVER_DWELL, SHADE_FLOOR } from "../lib/hero-emphasis";
 import { NODE_RADIUS } from "../lib/neighbourhood-view";
 import {
   HeroNetwork,
@@ -54,6 +55,8 @@ type TracedPath = {
    */
   cap: string;
   width: number;
+  /** `globalAlpha` when the path was last filled or stroked. */
+  alpha: number;
 };
 
 /**
@@ -83,6 +86,14 @@ type Erase = {
 function recordingContext() {
   const calls = { arc: 0, clearRect: 0 };
   const paths: TracedPath[] = [];
+  /**
+   * The gaps erased around nodes, kept apart from `paths`.
+   *
+   * Each is a filled arc under `destination-out`: it removes the ends of the
+   * edges that meet a node and draws nothing. Leaving them in `paths` would
+   * make every "how many things were drawn" assertion count a hole as a mark.
+   */
+  const gaps: (TracedPath & { pathsBefore: number })[] = [];
   const erases: Erase[] = [];
   const gradients = new WeakMap<object, NonNullable<Erase["gradient"]>>();
   let dash: number[] = [];
@@ -91,6 +102,7 @@ function recordingContext() {
   const ctx = {
     calls,
     paths,
+    gaps,
     erases,
     ctx: {
       createLinearGradient: vi.fn(
@@ -145,6 +157,7 @@ function recordingContext() {
           dash,
           cap: state.cap,
           width: state.width,
+          alpha: 1,
         });
       }),
       moveTo: vi.fn((x: number, y: number) => open()?.moves.push({ x, y })),
@@ -158,11 +171,24 @@ function recordingContext() {
       }),
       stroke: vi.fn(() => {
         const path = open();
-        if (path) path.stroked = true;
+        if (!path) return;
+        path.stroked = true;
+        path.alpha = (
+          ctx.ctx as unknown as { globalAlpha: number }
+        ).globalAlpha;
       }),
       fill: vi.fn(() => {
         const path = open();
-        if (path) path.filled = true;
+        if (!path) return;
+        path.filled = true;
+        path.alpha = (
+          ctx.ctx as unknown as { globalAlpha: number }
+        ).globalAlpha;
+        const live = ctx.ctx as unknown as { globalCompositeOperation: string };
+        if (live.globalCompositeOperation === "destination-out") {
+          paths.pop();
+          gaps.push({ ...path, pathsBefore: paths.length });
+        }
       }),
       arc: vi.fn((x: number, y: number, r: number) => {
         calls.arc++;
@@ -652,6 +678,24 @@ describe("HeroNetwork", () => {
       expect(recorder.ctx.fillText).toHaveBeenCalled();
     });
 
+    it("erases a gap round every node, after the lines and before any node", () => {
+      render(<HeroNetwork window={WINDOW} labelled={false} />);
+
+      // One gap per node a frame: the last of them are the frame on screen.
+      const frame = recorder.gaps.slice(-WINDOW.nodes.length);
+      const opened = frame[0]?.pathsBefore ?? -1;
+      const firstNode = recorder.paths.findIndex(
+        (path, at) => at >= opened && isNode(path),
+      );
+      expect(frame.length).toBe(WINDOW.nodes.length);
+      for (const gap of frame) {
+        expect(gap.arcs).toHaveLength(1);
+        // Wider than the node it surrounds, and drawn before any node is.
+        expect(gap.arcs[0].r).toBeGreaterThan(NODE_RADIUS);
+        expect(gap.pathsBefore).toBeLessThanOrEqual(firstNode);
+      }
+    });
+
     it("lets a travelling signal dissolve with the edge it rides", () => {
       const clock = frameClock();
       try {
@@ -1083,6 +1127,34 @@ describe("HeroNetwork draws a node's appearance", () => {
    * first; on an ordinary machine these same three styles are wakes behind a
    * moving head instead, which is `hero-signals.spec.ts`'s subject.
    */
+  // A standing mark is part of how its node looks, so it is shaded like the
+  // node: a mark at the community's rim is as much fainter as the dot is.
+  it("shades a standing mark like the node it belongs to", () => {
+    preferReducedMotion();
+    const rings = (alone: boolean) =>
+      paintOnce({
+        centre: { x: 0, y: 0 },
+        nodes: [
+          node({ id: "middle", x: -260, y: 0, signalStyle: "fade" }),
+          node({ id: "rim", x: -260, y: 90, signalStyle: "fade" }),
+        ],
+        edges: alone ? [] : [{ fromId: "middle", toId: "rim" }],
+      }).filter(
+        (path) =>
+          path.stroked &&
+          path.arcs.length === 1 &&
+          path.arcs[0].r > NODE_RADIUS,
+      );
+    // With no edge, `rim` is unreached: drawn as the rim is, at the floor.
+    const marks = rings(true);
+    expect(marks.length).toBeGreaterThan(1);
+    const half = marks.length / 2;
+    const [middle, rim] = [marks.slice(0, half), marks.slice(half)];
+    rim.forEach((ring, at) => {
+      expect(ring.alpha).toBeCloseTo(middle[at].alpha * SHADE_FLOOR);
+    });
+  });
+
   it("draws concentric rings, all wider than the node, for the fade signal", () => {
     preferReducedMotion();
     const rings = paintOnce(windowOf({ signalStyle: "fade" })).filter(
@@ -1245,7 +1317,7 @@ describe("HeroNetwork under the pointer", () => {
    * The projection's anchor is a function of the frame and the measured copy,
    * so hard-coding a screen position here would be asserting the anchor search
    * rather than the hit test. An ordinary node is the one path with a single
-   * arc at exactly `NODE_RADIUS`, which is a thing the recorder already knows.
+   * arc at a node's radius, which is a thing the recorder already knows.
    */
   function drawnNodes() {
     return recorder.paths
@@ -1303,6 +1375,349 @@ describe("HeroNetwork under the pointer", () => {
     fireEvent.pointerMove(canvas, { clientX: dots[0].x, clientY: dots[0].y });
 
     expect(canvas.style.cursor).toBe("");
+  });
+
+  /**
+   * Obsidian's hover: rest the pointer on a node and its own edges and
+   * adjacent nodes stay lit while everybody else steps back. Under reduced motion,
+   * where these run, the highlight cuts in rather than fading — lighting a
+   * node's adjacent nodes is not motion.
+   */
+  describe("the hover", () => {
+    /** `a`–`b` share an edge; `c` shares none and should step back. */
+    const TRIO: GraphWindow = {
+      centre: { x: 0, y: 0 },
+      nodes: [
+        node({ id: "a", ...CLEAR_LEFT }),
+        node({ id: "b", x: -260, y: 70 }),
+        node({ id: "c", x: -260, y: -70 }),
+      ],
+      edges: [{ fromId: "a", toId: "b" }],
+    };
+    // Butt-capped: a travelling signal's wake is the round-capped line.
+    const edges = () =>
+      recorder.paths.filter(
+        (path) =>
+          path.stroked &&
+          path.cap === "butt" &&
+          path.arcs.length === 0 &&
+          path.lines.length === 1,
+      );
+    // Every node here is unconfigured, so a filled single arc is a node — the
+    // hovered one included, which is drawn bigger while it is lit.
+    const nodes = () =>
+      recorder.paths.filter((path) => path.filled && path.arcs.length === 1);
+    /** The three nodes of the last frame painted. */
+    const frame = () => nodes().slice(-3);
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    /**
+     * Wait out the dwell. Under reduced motion no frame loop counts it, so a
+     * timer does; these tests own the clock.
+     */
+    const rest = () => {
+      act(() => {
+        vi.advanceTimersByTime(HOVER_DWELL * 1000);
+      });
+    };
+
+    function setUp({ moving = false } = {}) {
+      if (!moving) {
+        preferReducedMotion();
+        vi.useFakeTimers();
+      }
+      giveCanvasABox();
+      const view = render(<HeroNetwork window={TRIO} labelled={false} />);
+      const { getByTestId } = view;
+      const canvas = getByTestId("hero-network");
+      // Mounting paints more than one frame; the last is what is on screen.
+      const before = { edges: edges().slice(-1), nodes: nodes().slice(-3) };
+      expect(before.nodes).toHaveLength(3);
+      expect(before.edges).toHaveLength(1);
+      expect(new Set(before.nodes.map((path) => path.arcs[0].y)).size).toBe(3);
+      recorder.paths.length = 0;
+      // Tell the three apart by the one edge: `a` and `b` are its ends, `c` is
+      // the node it does not touch. Draw order is not window order.
+      const [edge] = before.edges;
+      const ends = [edge.moves[0], edge.lines[0]];
+      const touches = (path: TracedPath) =>
+        ends.some(
+          ({ x, y }) =>
+            Math.hypot(x - path.arcs[0].x, y - path.arcs[0].y) < 0.5,
+        );
+      const [aAt, bAt] = before.nodes
+        .map((path, at) => (touches(path) ? at : -1))
+        .filter((at) => at >= 0);
+      const cAt = [0, 1, 2].find((at) => at !== aAt && at !== bAt) ?? -1;
+      expect(cAt).toBeGreaterThanOrEqual(0);
+      return { canvas, before, aAt, bAt, cAt, view };
+    }
+
+    it("lights a node's own edge and dims a node it shares none with", () => {
+      const { canvas, before, aAt, bAt, cAt } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+
+      fireEvent.pointerMove(canvas, { clientX: a.x, clientY: a.y });
+      rest();
+
+      const [edge] = edges();
+      const after = nodes();
+      expect(edge.alpha).toBeGreaterThan(before.edges[0].alpha);
+      expect(edge.width).toBeGreaterThan(1);
+      expect(after[bAt].alpha).toBe(before.nodes[bAt].alpha);
+      expect(after[cAt].alpha).toBeLessThan(before.nodes[cAt].alpha / 2);
+      // The hovered node itself grows a little.
+      expect(after[aAt].arcs[0].r).toBeGreaterThan(a.r);
+    });
+
+    it("lets go when the pointer leaves the canvas", () => {
+      const { canvas, before, aAt } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+      fireEvent.pointerMove(canvas, { clientX: a.x, clientY: a.y });
+      rest();
+      recorder.paths.length = 0;
+
+      fireEvent.pointerLeave(canvas);
+
+      expect(nodes().map((path) => path.alpha)).toEqual(
+        before.nodes.map((path) => path.alpha),
+      );
+    });
+
+    // Shade is depth from the community's middle: `a` is nearest the origin,
+    // `b` one hop out, and `c` shares no edge, so it is drawn as the rim is.
+    it("draws a node fainter the further it is from the community's middle", () => {
+      const { before, aAt, bAt, cAt } = setUp();
+      const [a, b, c] = [aAt, bAt, cAt].map((at) => before.nodes[at].alpha);
+      expect(b).toBeLessThan(a);
+      expect(c).toBeLessThan(b);
+      expect(c / a).toBeCloseTo(SHADE_FLOOR);
+    });
+
+    // Without a frame loop the dwell is a timer and the change a cut — but it
+    // still waits, so a pointer crossing the hero flashes nothing.
+    it("waits for the pointer to rest under reduced motion too", () => {
+      const { canvas, before, aAt } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+
+      fireEvent.pointerMove(canvas, { clientX: a.x, clientY: a.y });
+      expect(recorder.paths).toHaveLength(0);
+      // Gone before the dwell is up: nothing was ever lit.
+      fireEvent.pointerMove(canvas, { clientX: a.x + 150, clientY: a.y });
+      rest();
+
+      expect(recorder.paths).toHaveLength(0);
+    });
+
+    // A move that changes nothing drawn repaints nothing: a mouse over the
+    // hero costs no frames on a machine that runs none.
+    it("repaints nothing for a move that changes nothing", () => {
+      const { canvas, before, aAt } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+
+      fireEvent.pointerMove(canvas, { clientX: a.x + 150, clientY: a.y });
+      fireEvent.pointerMove(canvas, { clientX: a.x + 160, clientY: a.y });
+      expect(recorder.paths).toHaveLength(0);
+
+      fireEvent.pointerMove(canvas, { clientX: a.x, clientY: a.y });
+      rest();
+      recorder.paths.length = 0;
+      fireEvent.pointerMove(canvas, { clientX: a.x + 1, clientY: a.y });
+      rest();
+      expect(recorder.paths).toHaveLength(0);
+    });
+
+    // The ids are minted per read, so a highlight from the last one points at
+    // nobody now.
+    it("lets go when a new read of the window arrives", () => {
+      const { canvas, before, aAt, cAt, view } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+      fireEvent.pointerMove(canvas, { clientX: a.x, clientY: a.y });
+      rest();
+      expect(frame()[cAt].alpha).toBeLessThan(before.nodes[cAt].alpha / 2);
+
+      view.rerender(
+        <HeroNetwork window={structuredClone(TRIO)} labelled={false} />,
+      );
+
+      expect(frame()[cAt].alpha).toBe(before.nodes[cAt].alpha);
+    });
+
+    // A finger has no hover, so the tap is how a phone gets the highlight.
+    it("lights a tapped node when the finger lifts, and lets go on a tap elsewhere", () => {
+      const { canvas, before, aAt, cAt } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+      const tap = (clientX: number, clientY: number) => {
+        const touch = { clientX, clientY, pointerType: "touch", pointerId: 7 };
+        fireEvent.pointerDown(canvas, { ...touch, button: 0 });
+        fireEvent.pointerUp(canvas, touch);
+        // A lifted finger "leaves" the canvas the moment it comes up; the
+        // highlight has to outlast that.
+        fireEvent.pointerLeave(canvas, touch);
+      };
+
+      tap(a.x, a.y);
+      expect(frame()[cAt].alpha).toBeLessThan(before.nodes[cAt].alpha / 2);
+
+      tap(a.x + 150, a.y);
+      expect(frame()[cAt].alpha).toBe(before.nodes[cAt].alpha);
+    });
+
+    // A press that turns into a swipe is a scroll. Lighting the graph on the
+    // way down would flash it under every one that started on a node.
+    it("lights nothing for a swipe that starts on a node", () => {
+      const { canvas, before, aAt } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+      const touch = { pointerType: "touch", pointerId: 7 };
+
+      fireEvent.pointerDown(canvas, {
+        ...touch,
+        clientX: a.x,
+        clientY: a.y,
+        button: 0,
+      });
+      expect(recorder.paths).toHaveLength(0);
+      fireEvent.pointerMove(canvas, {
+        ...touch,
+        clientX: a.x,
+        clientY: a.y + 40,
+      });
+      fireEvent.pointerUp(canvas, {
+        ...touch,
+        clientX: a.x,
+        clientY: a.y + 40,
+      });
+
+      expect(recorder.paths).toHaveLength(0);
+    });
+
+    // The browser took the touch for a scroll before it moved past the slop.
+    it("lights nothing for a touch the browser cancels", () => {
+      const { canvas, before, aAt } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+      const touch = {
+        clientX: a.x,
+        clientY: a.y,
+        pointerType: "touch",
+        pointerId: 7,
+      };
+
+      fireEvent.pointerDown(canvas, { ...touch, button: 0 });
+      fireEvent.pointerCancel(canvas, touch);
+      fireEvent.pointerUp(canvas, touch);
+
+      expect(recorder.paths).toHaveLength(0);
+    });
+
+    // A moving finger is a scroll. Lighting whatever it slid across would
+    // flash the graph under every swipe.
+    it("lights nothing under a finger", () => {
+      const { canvas, before, aAt } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+
+      fireEvent.pointerMove(canvas, {
+        clientX: a.x,
+        clientY: a.y,
+        pointerType: "touch",
+      });
+
+      expect(recorder.paths).toHaveLength(0);
+    });
+
+    /**
+     * With motion allowed the highlight is a fade, and three things about it
+     * are only visible across frames: it waits for the pointer to rest, it
+     * fades out before it moves to another node, and it never survives the
+     * camera leaving or the page pausing.
+     */
+    describe("with motion", () => {
+      let clock: ReturnType<typeof frameClock>;
+      beforeEach(() => {
+        clock = frameClock();
+      });
+      afterEach(() => clock.restore());
+
+      const run = (frames: number) => {
+        for (let i = 0; i < frames; i++) clock.step(20);
+      };
+
+      it("waits for the pointer to rest before it lights anything", () => {
+        const { canvas, before, aAt, cAt } = setUp({ moving: true });
+        const a = before.nodes[aAt].arcs[0];
+
+        fireEvent.pointerMove(canvas, { clientX: a.x, clientY: a.y });
+        run(3);
+        expect(frame()[cAt].alpha).toBeCloseTo(before.nodes[cAt].alpha);
+
+        run(20);
+        expect(frame()[cAt].alpha).toBeLessThan(before.nodes[cAt].alpha / 2);
+      });
+
+      // Inside the click's 20px, outside the hover's 10: a pointer passing by
+      // on its way somewhere else.
+      it("lights nothing for a pointer only passing near a node", () => {
+        const { canvas, before, aAt, cAt } = setUp({ moving: true });
+        const a = before.nodes[aAt].arcs[0];
+
+        fireEvent.pointerMove(canvas, { clientX: a.x + 15, clientY: a.y });
+        run(20);
+
+        expect(canvas.style.cursor).toBe("pointer");
+        expect(frame()[cAt].alpha).toBeCloseTo(before.nodes[cAt].alpha);
+      });
+
+      it("fades out from one node before it lights the next", () => {
+        const { canvas, before, aAt, cAt } = setUp({ moving: true });
+        const a = before.nodes[aAt].arcs[0];
+        const c = before.nodes[cAt].arcs[0];
+        fireEvent.pointerMove(canvas, { clientX: a.x, clientY: a.y });
+        run(20);
+        const lit = frame()[cAt].alpha;
+
+        fireEvent.pointerMove(canvas, { clientX: c.x, clientY: c.y });
+        // Past the dwell and part of the way out: `c` is coming back up from
+        // dimmed, and is not yet the lit one.
+        run(8);
+        const fading = frame()[cAt].alpha;
+        expect(fading).toBeGreaterThan(lit);
+        expect(fading).toBeLessThan(before.nodes[cAt].alpha);
+
+        run(30);
+        expect(frame()[cAt].alpha).toBeGreaterThan(before.nodes[cAt].alpha);
+        expect(frame()[aAt].alpha).toBeLessThan(before.nodes[aAt].alpha / 2);
+      });
+
+      it("lets go when the community view opens under a still pointer", () => {
+        const { canvas, before, aAt, view } = setUp({ moving: true });
+        const a = before.nodes[aAt].arcs[0];
+        fireEvent.pointerMove(canvas, { clientX: a.x, clientY: a.y });
+        run(20);
+
+        view.rerender(<HeroNetwork window={TRIO} labelled={false} stage />);
+        run(2);
+
+        const alphas = frame().map((path) => path.alpha);
+        expect(Math.min(...alphas)).toBeGreaterThan(
+          Math.min(...before.nodes.map((path) => path.alpha)) * 0.9,
+        );
+      });
+
+      it("lets go when the page pauses, rather than freezing half-dimmed", () => {
+        const { canvas, before, aAt, view } = setUp({ moving: true });
+        const a = before.nodes[aAt].arcs[0];
+        fireEvent.pointerMove(canvas, { clientX: a.x, clientY: a.y });
+        run(8);
+
+        view.rerender(<HeroNetwork window={TRIO} labelled={false} paused />);
+
+        expect(frame().map((path) => path.alpha)).toEqual(
+          before.nodes.map((path) => path.alpha),
+        );
+      });
+    });
   });
 
   /**

@@ -2,6 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import type { GraphWindow } from "../api/queries";
+import {
+  computeEmphasis,
+  type Emphasis,
+  edgeShade,
+  HOVER_DWELL,
+  HOVER_SECONDS,
+  hoverDim,
+  shadeOf,
+} from "../lib/hero-emphasis";
 import { fallbackRects, type Rect, SAFETY } from "../lib/hero-keepout";
 import {
   advanceField,
@@ -37,9 +46,9 @@ import {
  * something a person should have to ask to see, so there is one thing on this
  * canvas now — a bounded window on the stored graph:
  *
- * - a member's **graph window** is their own neighbourhood, centred on their
- *   own node;
- * - a visitor's is centred on the community origin, with no "You".
+ * - a visitor's **graph window** is centred on the community origin;
+ * - a member's is the same window with one node flagged as theirs, so the
+ *   picture is the same and only "You" is added (`CONTEXT.md`).
  *
  * **Find your dot** swaps nothing and rearranges nothing. The graph is already
  * on screen; the flow labels the viewer's own node, and the reveal is the pulse
@@ -81,6 +90,14 @@ import {
  * the **reduced-motion** form of the same three styles, so a member who chose
  * one still sees what they chose on a machine that has asked for stillness.
  *
+ * **Depth and the highlight are ADR 0013.** Nodes and edges are shaded by
+ * hops from the community's middle — the same for every reader, never from the
+ * reader's own node — and every node stays one size, because size by degree
+ * would rank people by when they joined. Resting a pointer on a node (or
+ * tapping it) highlights it and the nodes it shares a backbone edge with, and
+ * steps the rest back. `hero-emphasis.ts` derives both from the window alone;
+ * this file eases and paints them.
+ *
  * The model — drift, spawn, relay, burst, trail geometry — lives in
  * `hero-signals.ts` as a pure function of the view and the elapsed time, seeded
  * from node and edge identity with no `Math.random()` anywhere. This file
@@ -97,6 +114,38 @@ import {
 /** `PAL.dotA` and `PAL.lineA` from the Landing artboard's palette. */
 const NODE_ALPHA = 0.82;
 const EDGE_ALPHA = 0.26;
+
+/**
+ * A hovered node's own edges, at full highlight: behind the hero copy, and in
+ * the **community view**.
+ *
+ * Quieter behind the copy, because there a lit edge is drawn in the same tint
+ * as the headline's accent words (`--cc-brand`, in both themes) and must not
+ * compete with them; with the copy stepped aside, the graph is the subject.
+ */
+const HIGHLIGHT_EDGE_ALPHA_HERO = 0.5;
+const HIGHLIGHT_EDGE_ALPHA_STAGE = 0.72;
+
+/** How much bigger the hovered node is drawn, at full highlight. */
+const HIGHLIGHT_GROW = 0.25;
+
+/**
+ * How near a hovering pointer has to be to a node, in px.
+ *
+ * Tighter than the click's 20px. A click is somebody aiming; a hover is a
+ * pointer that may only be passing on its way to the search bar, and at 20px
+ * the hit discs of a full hero cover about a fifth of it.
+ */
+const HOVER_RADIUS = NODE_RADIUS + 6;
+
+/** The gap erased between a node and the edges that meet it, in px. */
+const NODE_GAP = 2;
+
+/**
+ * How far, in CSS pixels, a finger may wander between down and up and still
+ * count as a tap. Past it the touch is a swipe, and a swipe lights nothing.
+ */
+const TAP_SLOP = 10;
 
 /**
  * A diamond's half-diagonal, as a multiple of `NODE_RADIUS`.
@@ -223,6 +272,27 @@ type Scene = {
   viewerId: string | null;
   /** The cursor last written to the canvas, so it is written only on a change. */
   cursor: string;
+  /** Shade and adjacency per node, derived from the window alone. */
+  emphasis: Emphasis;
+  /** The node the highlight is headed for, or `null` for none. */
+  hoverId: string | null;
+  /** A node the pointer has come to rest on, before `HOVER_DWELL` has passed. */
+  pendingId: string | null;
+  /** Seconds the pointer has rested on `pendingId`. */
+  pendingFor: number;
+  /**
+   * The dwell, where no frame loop is counting it — above all under reduced
+   * motion. `null` when none is armed.
+   */
+  dwellTimer: ReturnType<typeof setTimeout> | null;
+  /**
+   * The node the highlight is about now. It lags `hoverId`: it keeps the old
+   * node while the highlight fades out, so the adjacent nodes dim rather than snap,
+   * and only then takes the new one.
+   */
+  highlightId: string | null;
+  /** The highlight's strength, 0..1. */
+  highlight: number;
   /**
    * Start and stop the frame loop. They close over the frame callback, so the
    * effect that builds it hands them back here for the props effects to use.
@@ -410,6 +480,116 @@ function stepBlend(scene: Scene, dt: number): boolean {
   return true;
 }
 
+/**
+ * Move the hover highlight one frame on.
+ *
+ * Three rules, in order. A pointer resting on a node is only *pending* until
+ * `HOVER_DWELL` has passed, so one crossing the hero lights nothing. A
+ * highlight moving from one node to another fades all the way out before it
+ * comes back in on the new one, rather than swapping the whole lit set in one
+ * frame. And it eases in and out over `HOVER_SECONDS`, settling exactly on 0
+ * or 1.
+ */
+function stepHighlight(scene: Scene, dt: number) {
+  if (scene.pendingId !== null) {
+    scene.pendingFor += dt;
+    if (scene.pendingFor >= HOVER_DWELL) {
+      scene.hoverId = scene.pendingId;
+      scene.pendingId = null;
+    }
+  }
+  const step = dt / HOVER_SECONDS;
+  if (scene.highlightId !== scene.hoverId && scene.highlight > 0) {
+    scene.highlight = Math.max(0, scene.highlight - step);
+    if (scene.highlight > 0) return;
+  }
+  scene.highlightId = scene.hoverId;
+  scene.highlight =
+    scene.hoverId === null ? 0 : Math.min(1, scene.highlight + step);
+}
+
+/**
+ * Put the highlight where it is headed, at once.
+ *
+ * For wherever no frame loop is going to carry it there — the same reason
+ * `settleBlend` exists. A loop stopped part of the way through a fade would
+ * otherwise leave the graph frozen half-dimmed.
+ */
+function settleHighlight(scene: Scene) {
+  if (scene.pendingId !== null) scene.hoverId = scene.pendingId;
+  scene.pendingId = null;
+  scene.highlightId = scene.hoverId;
+  scene.highlight = scene.hoverId === null ? 0 : 1;
+}
+
+/** Drop the highlight outright. The caller repaints. */
+function clearHover(scene: Scene) {
+  cancelDwell(scene);
+  scene.hoverId = null;
+  scene.pendingId = null;
+  scene.highlightId = null;
+  scene.highlight = 0;
+}
+
+function cancelDwell(scene: Scene) {
+  if (scene.dwellTimer === null) return;
+  clearTimeout(scene.dwellTimer);
+  scene.dwellTimer = null;
+}
+
+/** Settle the highlight and repaint, but only if what is drawn changed. */
+function landHighlight(scene: Scene) {
+  const id = scene.highlightId;
+  const strength = scene.highlight;
+  settleHighlight(scene);
+  if (scene.highlightId !== id || scene.highlight !== strength) draw(scene);
+}
+
+/**
+ * Ask for the highlight to be on `id`, or on nothing.
+ *
+ * Letting go starts at once; lighting waits for `HOVER_DWELL`, unless `now` —
+ * a tap, which is somebody choosing a node rather than passing it.
+ *
+ * With a frame loop running, `stepHighlight` counts the dwell and eases the
+ * rest. Without one, which above all means reduced motion, a timer counts the
+ * dwell and the change is a cut — but the dwell is kept, because a pointer
+ * crossing the hero would otherwise snap the whole graph dim and back once
+ * for every node it passed, which is exactly the flashing a reader who asked
+ * for stillness should be spared. Nothing is repainted unless what is drawn
+ * changes, so a mouse moving over the canvas costs nothing.
+ *
+ * Reduced motion keeps the highlight and loses only the fade. Like everything
+ * else on this canvas it is decoration — the lines already show which nodes
+ * share one, this only makes it easier to see — but it is not motion, so a
+ * machine that asked for stillness has no reason to be refused it.
+ */
+function requestHover(scene: Scene, id: string | null, now = false) {
+  if (id === null || id === scene.hoverId || now) {
+    scene.pendingId = null;
+    scene.hoverId = id;
+  } else if (id !== scene.pendingId) {
+    scene.pendingId = id;
+    scene.pendingFor = 0;
+    cancelDwell(scene);
+  }
+  if (scene.raf) {
+    cancelDwell(scene);
+    return;
+  }
+  if (scene.pendingId === null) {
+    cancelDwell(scene);
+    landHighlight(scene);
+    return;
+  }
+  if (scene.dwellTimer !== null) return;
+  scene.dwellTimer = setTimeout(() => {
+    scene.dwellTimer = null;
+    // A loop that started in the meantime has taken the dwell over.
+    if (!scene.raf) landHighlight(scene);
+  }, HOVER_DWELL * 1000);
+}
+
 function resize(scene: Scene) {
   const box = scene.canvas.parentElement?.getBoundingClientRect();
   if (!box) return;
@@ -444,18 +624,53 @@ function draw(scene: Scene) {
 
   const palette = readPalette(scene.canvas);
 
+  const { emphasis, highlightId, highlight } = scene;
+  const dim = (id: string) => hoverDim(emphasis, highlightId, highlight, id);
+  const highlighted =
+    highlightId === null ? null : field.nodeById.get(highlightId);
+  const highlightColour = highlighted
+    ? nodeColour(palette, highlighted.node.colorVar)
+    : palette.line;
+  const highlightEdgeAlpha =
+    HIGHLIGHT_EDGE_ALPHA_HERO +
+    (HIGHLIGHT_EDGE_ALPHA_STAGE - HIGHLIGHT_EDGE_ALPHA_HERO) *
+      easeInOut(scene.blend);
+
   // The artboard's own weights: `PAL.lineA` for a backbone edge, `PAL.dotA` for
-  // a node, each multiplied by how clear of the copy it landed.
-  ctx.strokeStyle = palette.line;
-  ctx.lineWidth = 1;
+  // a node, each multiplied by how clear of the copy it landed — and by its
+  // shade (`hero-emphasis.ts`), so the rim of the community recedes.
+  //
+  // The hovered node's own edges are drawn in its colour instead of the grey,
+  // stronger as the highlight comes in. Every other edge dims with the fainter
+  // of its two ends, so an edge between two lit adjacent nodes stays lit too.
   for (const edge of field.edges) {
     if (edge.clearance <= VISIBLE) continue;
-    ctx.globalAlpha = EDGE_ALPHA * edge.clearance;
+    const fromId = edge.from.node.id;
+    const toId = edge.to.node.id;
+    const own =
+      highlighted != null && (fromId === highlightId || toId === highlightId);
+    const quiet =
+      EDGE_ALPHA *
+      edgeShade(emphasis, fromId, toId) *
+      Math.min(dim(fromId), dim(toId));
+    if (own) {
+      ctx.strokeStyle = highlightColour;
+      ctx.lineWidth = 1 + 0.25 * highlight;
+      ctx.globalAlpha =
+        edge.clearance * (quiet + (highlightEdgeAlpha - quiet) * highlight);
+    } else {
+      ctx.strokeStyle = palette.line;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = edge.clearance * quiet;
+    }
     ctx.beginPath();
     ctx.moveTo(edge.from.x, edge.from.y);
     ctx.lineTo(edge.to.x, edge.to.y);
     ctx.stroke();
   }
+  ctx.lineWidth = 1;
+
+  clearAroundNodes(scene);
 
   // Signals go under the nodes, so a trail never sits on top of the dot it
   // belongs to. Two passes rather than one interleaved loop, because a node
@@ -466,7 +681,16 @@ function draw(scene: Scene) {
   // looks, so it is drawn after and keeps its full strength, like the node.
   if (!scene.reduced) {
     for (const signal of field.signals) {
-      drawSignal(scene, palette, signal);
+      // A signal rides an edge, so it is shaded with the edge, and steps back
+      // with it under a hover rather than running bright along a line that
+      // has dimmed to nothing.
+      drawSignal(
+        scene,
+        palette,
+        signal,
+        edgeShade(emphasis, signal.fromId, signal.toId) *
+          Math.min(dim(signal.fromId), dim(signal.toId)),
+      );
     }
   }
 
@@ -482,10 +706,22 @@ function draw(scene: Scene) {
 
   for (const node of field.nodes) {
     if (node.clearance <= VISIBLE) continue;
-    ctx.globalAlpha = NODE_ALPHA * node.clearance;
+    const id = node.node.id;
+    // The hovered node comes up to full strength and grows a little, so it
+    // reads as the one the highlight is about. No ring: that is the reveal's
+    // mark, and a second ring meaning something else would blur it.
+    const lift = id === highlightId ? highlight : 0;
+    const rest = NODE_ALPHA * shadeOf(emphasis, id) * dim(id);
+    ctx.globalAlpha = node.clearance * (rest + (1 - rest) * lift);
     ctx.fillStyle = nodeColour(palette, node.node.colorVar);
     ctx.strokeStyle = ctx.fillStyle;
-    drawNodeShape(ctx, node.x, node.y, NODE_RADIUS, node.node.style);
+    drawNodeShape(
+      ctx,
+      node.x,
+      node.y,
+      NODE_RADIUS * (1 + HIGHLIGHT_GROW * lift),
+      node.node.style,
+    );
   }
 
   if (scene.labelled) {
@@ -497,6 +733,37 @@ function draw(scene: Scene) {
     if (you && you.clearance > VISIBLE) drawYou(scene, palette, you);
   }
   ctx.globalAlpha = 1;
+}
+
+/**
+ * Erase a thin gap around every node, so its edges stop just short of it.
+ *
+ * Without it every edge ran into the middle of its dots, and at a 4px radius
+ * the line was visibly under the fill at the alpha the node is drawn with —
+ * the knotted look of a generic plexus background. A gap of `NODE_GAP` makes
+ * each node a crisp mark sitting *on* the network rather than threaded by it.
+ *
+ * Erased with `destination-out` for the reason the seam taper is: the canvas is
+ * transparent on `--cc-pg`, so the page shows through in both themes without
+ * a colour having to be re-read. It runs after the edges and before anything
+ * else, so it removes only line: never a node, a standing mark, the reveal, or
+ * a signal, which rides on top of it into the node it is arriving at.
+ */
+function clearAroundNodes(scene: Scene) {
+  const { ctx, field } = scene;
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.fillStyle = "#000";
+  for (const node of field.nodes) {
+    if (node.clearance <= VISIBLE) continue;
+    // As strong as the node is visible: a node fading out at the copy's edge
+    // takes its gap with it rather than leaving a hole in other lines.
+    ctx.globalAlpha = node.clearance;
+    ctx.beginPath();
+    ctx.arc(node.x, node.y, NODE_RADIUS + NODE_GAP, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "source-over";
 }
 
 /**
@@ -610,7 +877,13 @@ function drawNodeShape(
  * already faded to nothing, and one under a copy the push could not clear
  * arrives at zero and is not returned at all.
  */
-function drawSignal(scene: Scene, palette: Palette, signal: Signal) {
+function drawSignal(
+  scene: Scene,
+  palette: Palette,
+  signal: Signal,
+  /** The shade and hover dim of the edge this signal rides, multiplied. */
+  weight = 1,
+) {
   const { ctx } = scene;
   const paint = signalPaint(scene.field, signal, { dim: scene.labelled });
   if (!paint) return;
@@ -624,14 +897,14 @@ function drawSignal(scene: Scene, palette: Palette, signal: Signal) {
   // is not in the design. The head is the bright end of the trail and nothing
   // else.
   if (paint.trail) {
-    drawTrail(ctx, colour, paint.trail, paint.dash);
+    drawTrail(ctx, colour, paint.trail, paint.dash, weight);
     ctx.strokeStyle = colour;
   }
 
   if (paint.dash) ctx.setLineDash?.(paint.dash);
   ctx.lineCap = "round";
   for (const stroke of paint.strokes) {
-    ctx.globalAlpha = stroke.alpha;
+    ctx.globalAlpha = stroke.alpha * weight;
     ctx.lineWidth = stroke.width;
     ctx.beginPath();
     ctx.moveTo(stroke.fromX, stroke.fromY);
@@ -646,7 +919,7 @@ function drawSignal(scene: Scene, palette: Palette, signal: Signal) {
 
   ctx.lineWidth = 1;
   for (const ring of paint.rings) {
-    ctx.globalAlpha = ring.alpha;
+    ctx.globalAlpha = ring.alpha * weight;
     ctx.beginPath();
     ctx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
     ctx.stroke();
@@ -700,9 +973,11 @@ function drawTrail(
   colour: string,
   trail: NonNullable<SignalPaint["trail"]>,
   dash: number[] | null,
+  /** The signal's weight: every alpha on the wake is multiplied by it. */
+  weight = 1,
 ) {
   const channels = rgbChannels(colour);
-  const head = trail.stops.at(-1)?.alpha ?? 1;
+  const head = (trail.stops.at(-1)?.alpha ?? 1) * weight;
 
   if (channels === null) {
     ctx.globalAlpha = head;
@@ -719,7 +994,10 @@ function drawTrail(
       ctx.globalAlpha = head;
     } else {
       for (const stop of trail.stops) {
-        gradient.addColorStop(stop.at, `rgba(${channels}, ${stop.alpha})`);
+        gradient.addColorStop(
+          stop.at,
+          `rgba(${channels}, ${stop.alpha * weight})`,
+        );
       }
       ctx.strokeStyle = gradient;
     }
@@ -771,7 +1049,15 @@ function drawTrail(
 function drawSignalMark(scene: Scene, palette: Palette, node: FieldNode) {
   const { ctx } = scene;
   const colour = nodeColour(palette, node.node.colorVar);
-  const base = NODE_ALPHA * node.clearance * SIGNAL_ALPHA;
+  const id = node.node.id;
+  // Shaded and dimmed like the dot it belongs to, so a mark is never brighter
+  // than its own node.
+  const base =
+    NODE_ALPHA *
+    node.clearance *
+    SIGNAL_ALPHA *
+    shadeOf(scene.emphasis, id) *
+    hoverDim(scene.emphasis, scene.highlightId, scene.highlight, id);
   ctx.strokeStyle = colour;
 
   if (node.node.signalStyle === "fade") {
@@ -897,8 +1183,9 @@ function pointerPoint(
 
 type Props = {
   /**
-   * The **graph window** to draw: the member's own neighbourhood, or the
-   * public one. `null` only while the first read is still in flight.
+   * The **graph window** to draw: the community's, with the member's own node
+   * flagged if there is one. `null` only while the first read is still in
+   * flight.
    */
   window: GraphWindow | null;
   /**
@@ -934,6 +1221,17 @@ export function HeroNetwork({
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sceneRef = useRef<Scene | null>(null);
+  /**
+   * A finger that came down and has not yet lifted, moved or been taken for a
+   * scroll: where it landed and what it landed on. Only its lifting, still
+   * near where it began, makes it a tap.
+   */
+  const tapRef = useRef<{
+    pointerId: number;
+    x: number;
+    y: number;
+    nodeId: string | null;
+  } | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -967,6 +1265,13 @@ export function HeroNetwork({
       field: createField(),
       viewerId: null,
       cursor: "",
+      emphasis: computeEmphasis(null),
+      hoverId: null,
+      pendingId: null,
+      pendingFor: 0,
+      dwellTimer: null,
+      highlightId: null,
+      highlight: 0,
     };
     sceneRef.current = scene;
     resize(scene);
@@ -993,6 +1298,7 @@ export function HeroNetwork({
       scene.last = ts;
       if (scene.labelled) scene.pulse += dt;
       if (stepBlend(scene, dt)) showBlend(scene);
+      stepHighlight(scene, dt);
       advanceField(scene.field, dt, {
         holdId: scene.labelled ? scene.viewerId : null,
       });
@@ -1125,8 +1431,10 @@ export function HeroNetwork({
       scene.reduced = prefersReducedMotion();
       if (scene.reduced) {
         stop();
-        // Asked for stillness in the middle of a camera move: the loop that was
-        // carrying it has just been stopped for good, so it finishes here.
+        // Asked for stillness in the middle of a camera move or a hover fade:
+        // the loop that was carrying them has just been stopped for good, so
+        // they finish here.
+        settleHighlight(scene);
         settleBlend(scene);
       } else {
         start();
@@ -1144,6 +1452,7 @@ export function HeroNetwork({
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onWindowResize);
       media?.removeEventListener?.("change", onMedia);
+      cancelDwell(scene);
       sceneRef.current = null;
     };
   }, []);
@@ -1152,6 +1461,10 @@ export function HeroNetwork({
     const scene = sceneRef.current;
     if (!scene) return;
     scene.window = graphWindow;
+    scene.emphasis = computeEmphasis(graphWindow);
+    // The ids are minted per response, so a hover from the last read points at
+    // nobody now.
+    clearHover(scene);
     refreshView(scene);
     draw(scene);
   }, [graphWindow]);
@@ -1162,14 +1475,23 @@ export function HeroNetwork({
     scene.paused = paused;
     // `start` re-checks every reason not to run, so this is a resume request
     // rather than an assertion that the loop should be on.
-    if (paused) scene.stopLoop?.();
-    else scene.startLoop?.();
+    if (paused) {
+      scene.stopLoop?.();
+      // The loop is not coming back to finish a fade, and nobody is pointing
+      // at a page that is leaving.
+      clearHover(scene);
+      draw(scene);
+    } else scene.startLoop?.();
   }, [paused]);
 
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene) return;
     scene.stage = stage;
+    // The camera is about to carry the hovered node out from under a pointer
+    // that has not moved, so the highlight goes rather than arriving in the
+    // community view lit around somebody nobody is pointing at.
+    clearHover(scene);
     scene.startLoop?.();
     if (!scene.raf) settleBlend(scene);
   }, [stage]);
@@ -1180,6 +1502,8 @@ export function HeroNetwork({
     scene.labelled = labelled;
     // The phase is measured from the label appearing, not from mount.
     if (labelled) scene.pulse = 0;
+    // The reveal is what the eye should go to.
+    clearHover(scene);
     scene.startLoop?.();
     draw(scene);
   }, [labelled]);
@@ -1196,7 +1520,9 @@ export function HeroNetwork({
     event: { clientX: number; clientY: number },
   ) => {
     const at = pointerPoint(scene, event);
-    return at ? hitTest(scene.field, at.x, at.y) : null;
+    if (!at) return null;
+    const hit = hitTest(scene.field, at.x, at.y);
+    return hit && { hit, near: Math.hypot(hit.x - at.x, hit.y - at.y) };
   };
 
   return (
@@ -1207,34 +1533,84 @@ export function HeroNetwork({
        *
        * A burst conveys no information, changes no state, writes no row and
        * leads nowhere; there is no equivalent to offer because there is nothing
-       * to be equivalent to. Exposing it would mean up to 150 focusable dots in
-       * front of the search bar — the one control on this page that everybody
-       * needs — which makes the page materially worse for exactly the people
-       * the exposure would be for. The export reaches the same place by
-       * default: its `onVizKey` (:1452) is an empty stub. Everything this
-       * canvas draws is decoration for a graph whose meaning is elsewhere, so
-       * please do not "fix" this.
+       * to be equivalent to. The highlight is the same: it shows which nodes
+       * the lines already join, and nothing a reader needs depends on it.
+       * Exposing it would mean up to 150 focusable dots in front of the search
+       * bar — the one control on this page that everybody needs — which makes
+       * the page materially worse for exactly the people the exposure would be
+       * for. The export reaches the same place by default: its `onVizKey`
+       * (:1452) is an empty stub. Everything this canvas draws is decoration
+       * for a graph whose meaning is elsewhere, so please do not "fix" this.
        */
       aria-hidden
       className="block size-full"
       data-testid="hero-network"
       onPointerMove={(event) => {
+        const tap = tapRef.current;
+        if (
+          tap?.pointerId === event.pointerId &&
+          Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > TAP_SLOP
+        )
+          tapRef.current = null;
         const scene = sceneRef.current;
-        if (!scene || scene.reduced || scene.paused) return;
-        setCursor(scene, nodeUnder(scene, event) ? "pointer" : "");
+        if (!scene || scene.paused) return;
+        // One hit test serves both: the click's radius for the cursor, and the
+        // tighter hover radius checked against the same nearest node.
+        const under = nodeUnder(scene, event);
+        // A finger has no hover: a touch that moves is a scroll, and lighting
+        // whatever it slid across would flash the graph under every swipe.
+        if (event.pointerType !== "touch")
+          requestHover(
+            scene,
+            under && under.near <= HOVER_RADIUS ? under.hit.node.id : null,
+          );
+        // A click bursts, and a burst is motion, so under reduced motion the
+        // nodes advertise nothing to click.
+        if (!scene.reduced) setCursor(scene, under ? "pointer" : "");
       }}
-      onPointerLeave={() => {
+      onPointerLeave={(event) => {
         const scene = sceneRef.current;
-        if (scene) setCursor(scene, "");
+        if (!scene) return;
+        setCursor(scene, "");
+        // A lifted finger "leaves" the canvas the moment it comes up, so a
+        // tap's highlight would last only as long as the press. A tap
+        // elsewhere is what lets it go.
+        if (event.pointerType !== "touch") requestHover(scene, null);
+      }}
+      onPointerCancel={() => {
+        // The browser took the touch for a scroll: it was never a tap.
+        tapRef.current = null;
+      }}
+      onPointerUp={(event) => {
+        const tap = tapRef.current;
+        tapRef.current = null;
+        const scene = sceneRef.current;
+        if (!scene || scene.paused || tap?.pointerId !== event.pointerId)
+          return;
+        // A finger has no hover, so a tap is how a phone gets the highlight: a
+        // tap on a node lights it, a tap anywhere else lets go. It waits for
+        // the lift, because a press that turns into a swipe is a scroll, and
+        // lighting the graph on the way down would flash it under every one.
+        requestHover(scene, tap.nodeId, true);
       }}
       onPointerDown={(event) => {
         const scene = sceneRef.current;
-        if (!scene || scene.reduced || scene.paused) return;
+        if (!scene || scene.paused) return;
         // The primary button only. A right-click is on its way to a context
         // menu and a middle-click to a paste; neither is somebody asking the
         // graph for anything. Touch and pen both report 0 here.
         if (event.button !== 0) return;
-        const hit = nodeUnder(scene, event);
+        const hit = nodeUnder(scene, event)?.hit ?? null;
+        tapRef.current =
+          event.pointerType === "touch"
+            ? {
+                pointerId: event.pointerId,
+                x: event.clientX,
+                y: event.clientY,
+                nodeId: hit?.node.id ?? null,
+              }
+            : null;
+        if (scene.reduced) return;
         // Its own node bursts like any other, and that is the best discovery
         // moment this feature has: the page has just pointed at your dot.
         if (hit) burstAt(scene.field, hit);
