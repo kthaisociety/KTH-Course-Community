@@ -92,8 +92,14 @@ A test ingest is enough for most work, and you can run one again to add more
 courses. Ingest needs `AI_GATEWAY_API_KEY`, to embed the courses for search.
 
 To rebuild embeddings and full-text search data from the courses and examination
-modules already stored in Neon, without fetching KTH pages or changing course,
+modules already stored in the database, without fetching KTH pages or changing course,
 round, or examination rows, run `bun run reindex:search`.
+
+A search for courses without a final exam only returns courses whose
+examination data a full ingest has read completely. Reindexing does not fetch
+KTH pages, so it cannot mark a course complete: after the migration that adds
+`examination_data_complete`, run a full ingest before expecting results from
+that filter.
 
 To evaluate ranking against a repeatable, department-stratified sample of 50
 stored courses, run `bun run evaluate:search`. When the requested sample is at
@@ -112,7 +118,7 @@ different Gateway model. The fixed seed keeps the course sample repeatable;
 generated wording can still vary. The seed defaults to `20261126`; use
 `-- --seed <number>` to choose another sample.
 
-This reads KTH's public course pages on www.kth.se (KOPPS is closed, see `docs/adr/0012-ingest-from-kth-course-pages.md`) and writes into Neon (including embeddings). A full run fetches about 4,800 courses in two languages and takes a while.
+This reads KTH's public course pages on www.kth.se (KOPPS is closed, see `docs/adr/0012-ingest-from-kth-course-pages.md`) and writes into the database in `DATABASE_URL` (including embeddings). A full run fetches about 4,800 courses in two languages and takes a while.
 
 ### 7. Build Docker Image
 
@@ -131,11 +137,15 @@ server does not start.
 
 A deployed database can only be reached from inside its environment, so ingest,
 search reindexing, and the backfills run in the app's own container, from its
-terminal in Dokploy. The image holds each job as one file, built for Node:
+terminal in Dokploy. Choose `/bin/sh`: the image is Alpine and has no Bash. The
+terminal opens in `/`, so start with `cd /app`, where the commands below expect
+to be.
+
+The image holds each job as one file, built for Node:
 
 | Job | Command |
 | --- | --- |
-| Ingest | `node apps/web/scripts/ingest.mjs` (add `--test` for 10 random courses) |
+| Ingest | `node apps/web/scripts/ingest.mjs` (add `--test` for 50 random courses, `--test <n>` for n) |
 | Rebuild search embeddings and full-text vectors | `node apps/web/scripts/reindex-search.mjs` |
 | Backfill earned personalization tiers | `node apps/web/scripts/backfill-personalization-tiers.mjs` |
 | Backfill missing graph nodes | `node apps/web/scripts/backfill-graph-placements.mjs` |
@@ -339,7 +349,7 @@ What each environment runs with (hosts, settings, secret names) is declared in
 | `bun run db:push` | Pushes the Drizzle schema to the local database, without a migration |
 | `bun run db:generate` | Generates Drizzle migrations |
 | `bun run db:migrate` | Applies the committed migrations |
-| `bun run ingest` | Ingests KTH courses from www.kth.se into Neon |
+| `bun run ingest` | Ingests KTH courses from www.kth.se into the database |
 | `bun run reindex:search` | Rebuilds search vectors from stored course and examination data |
 | `bun run add:web` | Adds a dependency to the web workspace |
 | `bun run rm:web` | Removes a dependency from the web workspace |
