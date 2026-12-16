@@ -45,33 +45,44 @@ export function useCommunityGesture(args: {
   /** When the last wheel event arrived, for the scroll lock below. */
   const lastWheelAt = useRef(Number.NEGATIVE_INFINITY);
 
+  /** What the lock below holds, and the inline value it gives back. */
+  const locked = useRef<{ el: HTMLElement; was: string } | null>(null);
+
   // The page under the view holds still while it is up, and through the end
   // of the wheel gesture that closes it.
   //
-  // Since "Your data" (#279) the wide-frame root scrolls. Without this, the
-  // push that leaves the view would carry straight on into the page: one flick
-  // both brought the copy back and scrolled it away. The listener stays
-  // passive (a blocking wheel listener on the window would cost every scroll
-  // on the page its smoothness), so the lock is on the scroller instead, and
-  // it is lifted once the wheel has been quiet for one gesture gap. Leaving by
-  // the button or Esc finds the wheel long quiet and unlocks at once.
+  // Since "Your data" (#279) there is page below the hero at every width.
+  // Without this, the push that leaves the view would carry straight on into
+  // it: one flick both brought the copy back and scrolled it away. The
+  // listener stays passive (a blocking wheel listener on the window would cost
+  // every scroll on the page its smoothness), so the lock is on whatever
+  // scrolls instead — the landing's own root on a wide frame, the document
+  // below `lg` — and it is lifted once the wheel has been quiet for one
+  // gesture gap. Leaving by the button or Esc finds the wheel long quiet and
+  // unlocks at once.
   useEffect(() => {
-    const el = scroller.current;
-    if (!el) return;
+    const unlock = () => {
+      if (!locked.current) return;
+      locked.current.el.style.overflowY = locked.current.was;
+      locked.current = null;
+    };
     // A wheel is the only way to carry a push past the view, and the wheel
     // gesture is mouse-and-trackpad only (below): a touch reader keeps a page
     // that scrolls.
     if (!finePointer()) return;
     if (active) {
+      if (locked.current) return;
+      const el = scrollingElement(scroller.current);
+      locked.current = { el, was: el.style.overflowY };
       el.style.overflowY = "hidden";
       return;
     }
-    if (el.style.overflowY !== "hidden") return;
+    if (!locked.current) return;
     let timer = 0;
     const release = () => {
       const quiet = performance.now() - lastWheelAt.current;
       if (quiet >= GESTURE_GAP_MS) {
-        el.style.overflowY = "";
+        unlock();
         return;
       }
       timer = window.setTimeout(release, GESTURE_GAP_MS - quiet);
@@ -79,7 +90,7 @@ export function useCommunityGesture(args: {
     release();
     return () => {
       window.clearTimeout(timer);
-      el.style.overflowY = "";
+      unlock();
     };
   }, [scroller, active]);
 
@@ -136,4 +147,16 @@ function finePointer(): boolean {
     typeof window.matchMedia === "function" &&
     window.matchMedia("(hover: hover) and (pointer: fine)").matches
   );
+}
+
+/**
+ * The element that actually scrolls the landing: its own root where that is
+ * a scroll container (a wide frame), the document otherwise.
+ */
+function scrollingElement(root: HTMLElement | null): HTMLElement {
+  if (root) {
+    const overflow = window.getComputedStyle(root).overflowY;
+    if (overflow === "auto" || overflow === "scroll") return root;
+  }
+  return document.documentElement;
 }

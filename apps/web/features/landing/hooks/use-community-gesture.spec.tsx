@@ -124,13 +124,19 @@ describe("useCommunityGesture", () => {
   });
 });
 
-// Since "Your data" (#279) the wide-frame page scrolls, and the push that
+// Since "Your data" (#279) the page goes on below the hero, and the push that
 // closes the view must not carry on into it.
 describe("the page under the community view", () => {
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    document.documentElement.style.overflowY = "";
+  });
 
-  function mount(active: boolean) {
-    const scroller = { current: document.createElement("div") };
+  /** `wide`: the landing's root is the scroller, as it is from `lg` up. */
+  function mount(active: boolean, wide = true) {
+    const root = document.createElement("div");
+    if (wide) root.style.overflowY = "auto";
+    const scroller = { current: root };
     const hook = renderHook(
       ({ active }) =>
         useCommunityGesture({
@@ -142,12 +148,20 @@ describe("the page under the community view", () => {
         }),
       { initialProps: { active } },
     );
-    return { el: scroller.current, rerender: hook.rerender };
+    return { el: root, rerender: hook.rerender };
   }
 
   it("holds still while the view is up", () => {
     const { el } = mount(true);
     expect(el.style.overflowY).toBe("hidden");
+  });
+
+  it("holds the window still where the window is what scrolls", () => {
+    const { el, rerender } = mount(true, false);
+    expect(document.documentElement.style.overflowY).toBe("hidden");
+    expect(el.style.overflowY).toBe("");
+    rerender({ active: false });
+    expect(document.documentElement.style.overflowY).toBe("");
   });
 
   it("stays still through the rest of the gesture that closed the view", () => {
@@ -163,19 +177,21 @@ describe("the page under the community view", () => {
     vi.advanceTimersByTime(200);
     expect(el.style.overflowY).toBe("hidden");
 
+    // And it gives back the scroller it took, not an empty style.
     vi.advanceTimersByTime(100);
-    expect(el.style.overflowY).toBe("");
+    expect(el.style.overflowY).toBe("auto");
   });
 
   it("leaves a touch screen's page alone", () => {
     pointer(false);
     const { el } = mount(true);
-    expect(el.style.overflowY).toBe("");
+    expect(el.style.overflowY).toBe("auto");
+    expect(document.documentElement.style.overflowY).toBe("");
   });
 
   it("lets go at once when the view was left without the wheel", () => {
     const { el, rerender } = mount(true);
     rerender({ active: false });
-    expect(el.style.overflowY).toBe("");
+    expect(el.style.overflowY).toBe("auto");
   });
 });
