@@ -976,7 +976,8 @@ describe("Saved", { timeout: 20_000 }, () => {
    * jsdom lays nothing out, so this reads the declaration rather than the
    * pixels, as `workspace-pane-host.spec.tsx` does for its own `@3xl` gate. The
    * pixels were measured in a browser: on a 1920px viewport both pages put
-   * their workspace pane at y=229, with the band running 155→229.
+   * their workspace pane at the same y, with the band 74px tall (229 and
+   * 155→229 before the rebrand's 40px title, about 12px lower now).
    */
   describe("the band above the row", () => {
     function row() {

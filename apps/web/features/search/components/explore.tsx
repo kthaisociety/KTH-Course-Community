@@ -15,7 +15,7 @@ import { CourseSearchField } from "./course-search-field";
  * Explore: the search-and-browse workspace, and the app's front door to the
  * catalogue.
  *
- * From `docs/design_ref/2026-09-06/Course Community - Explore.dc.html`. Three things
+ * From `docs/design_ref/2026-12-08/Course Community - Explore.dc.html`. Three things
  * about it are worth knowing before changing anything here:
  *
  * - **It hands the course card its collapse ramp.** `useWorkspaceHost` measures
@@ -364,12 +364,12 @@ function resultsLabel(explore: ReturnType<typeof useExplore>): string {
 }
 
 const PAGER_BUTTON_CLASS =
-  "flex h-[34px] items-center rounded-[8px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[12.5px] enabled:cursor-pointer enabled:text-cc-ink enabled:hover:border-cc-hov disabled:cursor-not-allowed disabled:text-cc-dim2";
+  "flex h-[34px] items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[12.5px] enabled:cursor-pointer enabled:text-cc-ink enabled:hover:border-cc-hov disabled:cursor-not-allowed disabled:text-cc-dim2";
 
 /**
  * The artboard's pager: Previous, the page it is on, Next.
  *
- * `docs/design_ref/2026-09-06/Course Community - Explore.dc.html`
+ * `docs/design_ref/2026-12-08/Course Community - Explore.dc.html`
  * draws exactly this — a 34px
  * pill either side of a `--muted` label, centred with a 14px gap, each pill
  * `--ink` when it can be used and `--dim2` when it cannot. Two things here are
@@ -442,7 +442,7 @@ function Panel({
 }) {
   return (
     <div
-      className={`rounded-[12px] border bg-cc-surface px-[22px] py-[26px] text-center ${
+      className={`rounded-[4px] border bg-cc-surface px-[22px] py-[26px] text-center ${
         dashed ? "border-cc-rule3 border-dashed" : "border-cc-rule2"
       }`}
     >
@@ -478,7 +478,7 @@ function StartHere({ onSuggest }: { onSuggest: (query: string) => void }) {
             key={suggestion}
             type="button"
             onClick={() => onSuggest(suggestion)}
-            className="flex h-[30px] cursor-pointer items-center rounded-[8px] border border-cc-rule3 bg-cc-surface px-3 font-medium text-[12.5px] text-cc-chip-ink hover:border-cc-hov"
+            className="flex h-[30px] cursor-pointer items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-3 font-medium text-[12.5px] text-cc-chip-ink hover:border-cc-hov"
           >
             {suggestion}
           </button>
@@ -523,7 +523,7 @@ function ResultsError({ onRetry }: { onRetry: () => void }) {
       <button
         type="button"
         onClick={onRetry}
-        className="mt-[15px] inline-flex h-[38px] cursor-pointer items-center gap-2 rounded-[9px] bg-cc-btn px-4 font-semibold text-[13px] text-cc-btn-fg"
+        className="mt-[15px] inline-flex h-[38px] cursor-pointer items-center gap-2 rounded-[4px] bg-cc-btn px-4 font-semibold text-[13px] text-cc-btn-fg"
       >
         <RotateCcw size={15} strokeWidth={1.9} aria-hidden />
         Try again
@@ -542,10 +542,10 @@ function ResultsSkeleton() {
         <div
           key={key}
           data-testid="explore-skeleton"
-          className="flex h-[236px] shrink-0 rounded-[12px] border border-cc-rule2 bg-cc-surface"
+          className="flex h-[236px] shrink-0 rounded-[4px] border border-cc-rule2 bg-cc-surface"
         >
           <div className="flex min-w-0 flex-1 flex-col gap-3.5 p-3.5">
-            <div className="h-[15px] w-[46%] animate-pulse rounded-[5px] bg-cc-rule" />
+            <div className="h-[15px] w-[46%] animate-pulse rounded-[4px] bg-cc-rule" />
             <div className="h-[11px] w-[30%] animate-pulse rounded-[4px] bg-cc-pill" />
             <div
               className="h-[11px] animate-pulse rounded-[4px] bg-cc-pill"
@@ -553,13 +553,13 @@ function ResultsSkeleton() {
             />
             <div className="h-[11px] w-[64%] animate-pulse rounded-[4px] bg-cc-pill" />
             <div className="mt-auto flex gap-2">
-              <div className="h-[34px] w-[96px] animate-pulse rounded-[8px] bg-cc-pill" />
-              <div className="h-[34px] w-[128px] animate-pulse rounded-[8px] bg-cc-pill" />
+              <div className="h-[34px] w-[96px] animate-pulse rounded-[4px] bg-cc-pill" />
+              <div className="h-[34px] w-[128px] animate-pulse rounded-[4px] bg-cc-pill" />
             </div>
           </div>
-          <div className="flex w-[152px] shrink-0 flex-col gap-3 rounded-r-[11px] border-cc-rule border-l bg-cc-pg p-3.5">
+          <div className="flex w-[152px] shrink-0 flex-col gap-3 rounded-r-[4px] border-cc-rule border-l bg-cc-pg p-3.5">
             <div className="h-[11px] w-[80%] animate-pulse self-end rounded-[4px] bg-cc-pill" />
-            <div className="h-[26px] w-[56%] animate-pulse rounded-[5px] bg-cc-rule" />
+            <div className="h-[26px] w-[56%] animate-pulse rounded-[4px] bg-cc-rule" />
             <div className="h-[5px] w-full animate-pulse rounded-[3px] bg-cc-pill" />
             <div className="h-[5px] w-full animate-pulse rounded-[3px] bg-cc-pill" />
           </div>
@@ -594,7 +594,7 @@ function ResultsSkeleton() {
  *
  * The narrow layout keeps the compact chip it was drawn as rather than becoming
  * a full-width field: `Course Community - Mobile Preview.dc.html` in
- * `docs/design_ref/2026-09-06/` draws Explore's search block as the bar alone,
+ * `docs/design_ref/2026-12-08/` draws Explore's search block as the bar alone,
  * so a filter that reads as a chip beside "Clear filters" is the smallest thing
  * that can sit under it without competing with it.
  *
@@ -627,7 +627,7 @@ function ResultsSkeleton() {
  *
  */
 const SELECT_CLASS =
-  "h-[34px] min-w-0 max-w-full cursor-pointer rounded-[8px] border border-cc-rule3 bg-cc-surface px-2.5 font-medium text-[12.5px] text-cc-chip-ink @3xl:w-[11rem] hover:border-cc-hov";
+  "h-[34px] min-w-0 max-w-full cursor-pointer rounded-[4px] border border-cc-rule3 bg-cc-surface px-2.5 font-medium text-[12.5px] text-cc-chip-ink @3xl:w-[11rem] hover:border-cc-hov";
 
 /**
  * The school filter, and the only filter.
@@ -691,7 +691,7 @@ function Filters({ explore }: { explore: ReturnType<typeof useExplore> }) {
         <button
           type="button"
           onClick={explore.onClearFilters}
-          className="h-[34px] cursor-pointer rounded-[8px] px-2.5 font-medium text-[12.5px] text-cc-brand @3xl:shrink-0 hover:underline"
+          className="h-[34px] cursor-pointer rounded-[4px] px-2.5 font-medium text-[12.5px] text-cc-brand @3xl:shrink-0 hover:underline"
         >
           Clear filters
         </button>

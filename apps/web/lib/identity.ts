@@ -22,14 +22,20 @@ export function displayNameOf(name: string, email: string): string {
 
 /** Up to two initials, from a display name and falling back to the email. */
 export function initialsOf(name: string, email: string): string {
+  // `part[0]` is one UTF-16 unit, so "🌸 Linnea" drew half an emoji ("\uFFFDL").
+  // Take each word's first grapheme, and only from words that open with a letter.
+  const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
   const fromName = name
     .trim()
     .split(/\s+/)
-    .filter(Boolean)
-    .map((part) => part[0])
+    .map(
+      (part) =>
+        graphemes.segment(part)[Symbol.iterator]().next().value?.segment ?? "",
+    )
+    .filter((first) => /^\p{L}/u.test(first))
+    .slice(0, 2)
     .join("")
-    .toUpperCase()
-    .slice(0, 2);
+    .toUpperCase();
 
   return fromName || email.trim().charAt(0).toUpperCase() || "?";
 }

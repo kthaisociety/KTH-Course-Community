@@ -14,7 +14,7 @@ import {
   ReviewList,
   useReviewList,
 } from "@/features/reviews";
-import { formatHp, kthCourseUrl } from "@/lib/kth";
+import { formatHp, formatTerm, kthCourseUrl } from "@/lib/kth";
 import { sanitizeCourseHtml } from "@/lib/sanitize-html";
 import { cn } from "@/lib/utils";
 import type { CourseReviewStats } from "@/types";
@@ -140,7 +140,7 @@ export function CourseAnalysisDigestBlock({
 }) {
   const { basedOn, changedSince } = digest;
   return (
-    <div className="rounded-[11px] border border-cc-rule bg-cc-surface/55 px-[15px] py-3.5">
+    <div className="rounded-[4px] border border-cc-rule bg-cc-surface/55 px-[15px] py-3.5">
       <div className="flex items-baseline justify-between gap-2">
         <Kicker>From KTH</Kicker>
         {basedOn && (
@@ -258,11 +258,14 @@ function ReviewsSummary({
   // The same slices the Review Card draws, from the reviews feature's own
   // palette — one examination bar in the app, not two that drift apart.
   const shares = examinationSegments(stats.examinationDistribution);
-  const readReviewsLabel = `Read all ${stats.reviewCount} reviews →`;
+  const readReviewsLabel =
+    stats.reviewCount === 1
+      ? "Read the review →"
+      : `Read all ${stats.reviewCount} reviews →`;
   const theory = stats.approachTheoryPercent;
 
   return (
-    <div className="rounded-[12px] border border-cc-rule bg-cc-pg p-4">
+    <div className="rounded-[4px] border border-cc-rule bg-cc-pg p-4">
       <div className="grid items-stretch gap-[30px] @md:grid-cols-[1fr_0.82fr]">
         <div>
           <Kicker>Reviews summary</Kicker>
@@ -303,7 +306,7 @@ function ReviewsSummary({
               <div
                 style={{
                   width: `${theory ?? 0}%`,
-                  background: "var(--cc-btn)",
+                  background: "var(--cc-bar)",
                 }}
               />
               <div
@@ -330,7 +333,7 @@ function ReviewsSummary({
             <ScoreBar
               label="Learning experience"
               mean={stats.learningMean}
-              fill="var(--cc-btn)"
+              fill="var(--cc-bar)"
             />
           </div>
 
@@ -339,7 +342,7 @@ function ReviewsSummary({
               type="button"
               onClick={onReadReviews}
               disabled={reviewsOpen}
-              className="mt-[18px] flex w-full cursor-pointer items-center gap-2 rounded-[9px] border border-cc-rule bg-cc-surface/55 px-3 py-2.5 text-left font-semibold text-[12px] text-cc-ink hover:bg-cc-surface disabled:cursor-default disabled:opacity-60"
+              className="mt-[18px] flex w-full cursor-pointer items-center gap-2 rounded-[4px] border border-cc-rule bg-cc-surface/55 px-3 py-2.5 text-left font-semibold text-[12px] text-cc-ink hover:bg-cc-surface disabled:cursor-default disabled:opacity-60"
             >
               <ReviewsIcon className="flex-none" />
               <span className="flex-1">{readReviewsLabel}</span>
@@ -355,7 +358,7 @@ function ReviewsSummary({
             <CourseAnalysisDigestBlock digest={digest} />
           </div>
         ) : (
-          <div className="flex flex-col gap-2.5 self-center rounded-[11px] border border-cc-rule bg-cc-surface/55 px-[17px] py-4">
+          <div className="flex flex-col gap-2.5 self-center rounded-[4px] border border-cc-rule bg-cc-surface/55 px-[17px] py-4">
             <ReviewsIcon className="self-center" />
             <button
               type="button"
@@ -451,10 +454,10 @@ export function CourseDetailsPanel({
           low-alpha wash cannot be told apart. Details blue, review draft
           amber — the distinction that survives when the tab strip is hidden. */}
       <div className="border-cc-rule border-b bg-cc-info-solid px-5 pt-[18px] pb-[15px]">
-        <div className="font-semibold text-[11px] text-cc-brand uppercase tracking-[0.06em]">
+        <div className="font-medium font-mono text-[11px] text-cc-brand uppercase tracking-[0.06em]">
           Course details
         </div>
-        <h2 className="mt-1.5 font-semibold text-[19px] leading-[1.2]">
+        <h2 className="mt-1.5 font-normal font-serif text-[22px] text-cc-brand leading-[1.15] tracking-[-0.01em]">
           {course.titleEng}
         </h2>
         <p className="mt-[3px] text-[13px] text-cc-muted">
@@ -466,7 +469,7 @@ export function CourseDetailsPanel({
             href={kthCourseUrl(course.courseCode)}
             target="_blank"
             rel="noreferrer"
-            className="flex h-[34px] items-center gap-[7px] whitespace-nowrap rounded-[8px] border border-cc-rule3 bg-cc-surface px-3 text-[13px] text-cc-chip-ink hover:border-cc-hov"
+            className="flex h-[34px] items-center gap-[7px] whitespace-nowrap rounded-[4px] border border-cc-rule3 bg-cc-surface px-3 text-[13px] text-cc-chip-ink hover:border-cc-hov"
           >
             Open on KTH.se ↗
           </a>
@@ -503,6 +506,7 @@ export function CourseDetailsPanel({
               course.rounds.map((round) => (
                 <div key={round.id}>
                   <span className="font-semibold text-cc-ink">
+                    {formatTerm(round.startTerm)}{" "}
                     {round.formattedPeriodsAndCredits ?? "—"}
                   </span>{" "}
                   · {round.language ?? "—"} · {round.tutoringForm ?? "—"}
@@ -514,7 +518,7 @@ export function CourseDetailsPanel({
       </div>
 
       <div className="flex flex-col gap-3.5 bg-cc-surface px-5 pt-4 pb-5">
-        <div className="rounded-[12px] border border-cc-rule bg-cc-pg p-4">
+        <div className="rounded-[4px] border border-cc-rule bg-cc-pg p-4">
           <Kicker>Content</Kicker>
           {course.content ? (
             <>
@@ -546,7 +550,7 @@ export function CourseDetailsPanel({
         </div>
 
         {!statsAnswered && (
-          <div className="rounded-[12px] border border-cc-rule bg-cc-pg p-4">
+          <div className="rounded-[4px] border border-cc-rule bg-cc-pg p-4">
             {statsFailed ? (
               <p className="text-[13px] text-cc-dim">
                 Could not load what reviewers said about this course.
@@ -557,7 +561,7 @@ export function CourseDetailsPanel({
           </div>
         )}
         {statsAnswered && stats === null && (
-          <div className="rounded-[12px] border border-cc-rule bg-cc-pg p-4 text-[13px] text-cc-dim">
+          <div className="rounded-[4px] border border-cc-rule bg-cc-pg p-4 text-[13px] text-cc-dim">
             No reviews yet — be the first to write one.
             {digest && (
               <div className="mt-3 @md:max-w-[50%]">
@@ -575,14 +579,14 @@ export function CourseDetailsPanel({
           />
         )}
 
-        <div className="flex items-center justify-between gap-3 rounded-[10px] border border-cc-rule bg-cc-info px-[13px] py-[11px]">
+        <div className="flex items-center justify-between gap-3 rounded-[4px] border border-cc-rule bg-cc-info px-[13px] py-[11px]">
           <p className="font-medium text-[12.5px] text-cc-brand leading-[1.45]">
             Taken this course? Your review helps the next student decide.
           </p>
           <button
             type="button"
             onClick={onWriteReview}
-            className="cursor-pointer flex h-[34px] flex-none items-center gap-[7px] whitespace-nowrap rounded-[8px] bg-cc-btn px-[13px] font-medium text-[13px] text-cc-btn-fg hover:opacity-[0.88]"
+            className="cursor-pointer flex h-[34px] flex-none items-center gap-[7px] whitespace-nowrap rounded-[4px] bg-cc-btn px-[13px] font-medium text-[13px] text-cc-btn-fg hover:opacity-[0.88]"
           >
             Write a review
           </button>

@@ -87,7 +87,7 @@ export function SlotPicker({
       </PopoverTrigger>
       <PopoverContent
         align={align}
-        className="scrollbar-subtle max-h-[min(420px,var(--radix-popover-content-available-height))] w-[288px] gap-1 overflow-y-auto rounded-[14px] border border-cc-rule bg-cc-surface p-2 text-cc-ink shadow-[0_18px_48px_-12px_rgba(20,30,45,0.45)] ring-0"
+        className="scrollbar-subtle max-h-[min(420px,var(--radix-popover-content-available-height))] w-[288px] gap-1 overflow-y-auto rounded-[4px] border border-cc-rule bg-cc-surface p-2 text-cc-ink shadow-[0_18px_48px_-12px_rgba(20,30,45,0.45)] ring-0"
       >
         {years.map(({ ay, slots }, i) => (
           <div key={ay} className="px-1 py-1.5">
@@ -117,7 +117,7 @@ export function SlotPicker({
                       setOpen(false);
                     }}
                     className={cn(
-                      "relative flex h-9 cursor-pointer items-center justify-center rounded-[10px] font-medium text-[12.5px] outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-cc-focus/30",
+                      "relative flex h-9 cursor-pointer items-center justify-center rounded-[4px] font-medium text-[12.5px] outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-cc-focus/30",
                       here
                         ? "bg-cc-btn text-cc-btn-fg"
                         : given

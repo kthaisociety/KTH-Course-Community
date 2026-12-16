@@ -139,7 +139,7 @@ export function FindYourDot({ open, status, onClose, onRetry }: Props) {
       <DialogContent
         showCloseButton={false}
         overlayClassName="bg-[rgba(14,26,44,0.34)] supports-backdrop-filter:backdrop-blur-none"
-        className="cc-theme w-[396px] max-w-[calc(100vw-2rem)] gap-0 rounded-[14px] border border-cc-rule2 bg-cc-surface p-6 text-cc-ink shadow-[0_20px_56px_rgba(14,26,44,0.26)]"
+        className="cc-theme w-[396px] max-w-[calc(100vw-2rem)] gap-0 rounded-[4px] border border-cc-rule2 bg-cc-surface p-6 text-cc-ink shadow-[0_20px_56px_rgba(14,26,44,0.26)]"
       >
         {status === "sign-in" && sentTo === null ? (
           <SignIn
@@ -185,7 +185,7 @@ export function FindYourDot({ open, status, onClose, onRetry }: Props) {
 
         {status === "locating" ? (
           <div>
-            <DialogTitle className="font-semibold text-[19px] leading-[1.2] tracking-[-0.012em]">
+            <DialogTitle className="font-normal font-serif text-[22px] leading-[1.15] tracking-[-0.02em]">
               Find your place in the community
             </DialogTitle>
             <DialogDescription
@@ -195,7 +195,7 @@ export function FindYourDot({ open, status, onClose, onRetry }: Props) {
               Locating your dot in the network…
             </DialogDescription>
             <div className="mt-4 h-[3px] overflow-hidden rounded-[2px] bg-cc-pill">
-              <div className="h-full w-3/5 rounded-[2px] bg-cc-brand opacity-80" />
+              <div className="h-full w-3/5 rounded-[2px] bg-cc-bar opacity-80" />
             </div>
           </div>
         ) : null}
@@ -255,7 +255,7 @@ function SignIn(props: {
           props.invalid || props.failed ? "find-your-dot-error" : undefined
         }
         className={cn(
-          "mt-4 h-10 w-full rounded-[9px] border bg-cc-inset px-3 text-[13.5px] text-cc-ink outline-none",
+          "mt-4 h-10 w-full rounded-[4px] border bg-cc-inset px-3 text-[13.5px] text-cc-ink outline-none",
           props.invalid ? "border-cc-danger" : "border-cc-rule3",
         )}
       />
@@ -273,7 +273,7 @@ function SignIn(props: {
       <button
         type="submit"
         disabled={props.sending}
-        className="cursor-pointer mt-3.5 flex h-10 w-full items-center justify-center gap-2 rounded-[9px] bg-cc-btn font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88] disabled:opacity-70"
+        className="cursor-pointer mt-3.5 flex h-10 w-full items-center justify-center gap-2 rounded-[4px] bg-cc-btn font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88] disabled:opacity-70"
       >
         {props.sending ? <Spinner /> : null}
         {props.sending ? "Sending…" : "Send private link"}
@@ -304,7 +304,7 @@ function Unplaced({ onClose }: { onClose: () => void }) {
       <Header title="You don’t have a dot yet" onClose={onClose} />
       <div
         aria-hidden
-        className="mt-4 flex h-[92px] items-center justify-center rounded-[10px] border border-cc-rule2 border-dashed bg-cc-inset"
+        className="mt-4 flex h-[92px] items-center justify-center rounded-[4px] border border-cc-rule2 border-dashed bg-cc-inset"
       >
         <span className="size-[15px] rounded-full border border-cc-rule3 border-dashed" />
       </div>
@@ -328,14 +328,14 @@ function Unplaced({ onClose }: { onClose: () => void }) {
 function Header({ title, onClose }: { title: string; onClose: () => void }) {
   return (
     <div className="flex items-start justify-between gap-3">
-      <DialogTitle className="font-semibold text-[19px] leading-[1.2] tracking-[-0.012em]">
+      <DialogTitle className="font-normal font-serif text-[22px] leading-[1.15] tracking-[-0.02em]">
         {title}
       </DialogTitle>
       <button
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="cursor-pointer flex size-[26px] shrink-0 items-center justify-center rounded-[7px] text-[17px] text-cc-dim leading-none hover:bg-cc-pill"
+        className="cursor-pointer flex size-[26px] shrink-0 items-center justify-center rounded-[4px] text-[17px] text-cc-dim leading-none hover:bg-cc-pill"
       >
         ×
       </button>
@@ -373,7 +373,7 @@ function FilledButton(props: {
     <button
       type="button"
       onClick={props.onClick}
-      className="cursor-pointer mt-4 flex h-[38px] w-full items-center justify-center rounded-[9px] bg-cc-btn font-semibold text-[13px] text-cc-btn-fg hover:opacity-[0.88]"
+      className="cursor-pointer mt-4 flex h-[38px] w-full items-center justify-center rounded-[4px] bg-cc-btn font-semibold text-[13px] text-cc-btn-fg hover:opacity-[0.88]"
     >
       {props.children}
     </button>
@@ -388,7 +388,7 @@ function OutlineButton(props: {
     <button
       type="button"
       onClick={props.onClick}
-      className="cursor-pointer mt-4 flex h-[38px] w-full items-center justify-center rounded-[9px] border border-cc-rule3 bg-cc-surface font-medium text-[13px] text-cc-ink hover:border-cc-hov"
+      className="cursor-pointer mt-4 flex h-[38px] w-full items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-surface font-medium text-[13px] text-cc-ink hover:border-cc-hov"
     >
       {props.children}
     </button>

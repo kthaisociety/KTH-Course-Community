@@ -240,7 +240,7 @@ export function ProgressPanel({
           <section
             key={s.id}
             aria-labelledby={`sp-${s.id}`}
-            className="rounded-[16px] border border-cc-rule bg-cc-surface px-5 py-4"
+            className="rounded-[4px] border border-cc-rule bg-cc-surface px-5 py-4"
           >
             <div className="flex items-start justify-between gap-3">
               <h3
@@ -287,7 +287,7 @@ export function ProgressPanel({
                         return next;
                       })
                     }
-                    className="-mx-1.5 flex w-[calc(100%+12px)] cursor-pointer items-center gap-2.5 rounded-[10px] px-1.5 py-1 text-left text-[13px] text-cc-muted hover:bg-cc-pill hover:text-cc-ink"
+                    className="-mx-1.5 flex w-[calc(100%+12px)] cursor-pointer items-center gap-2.5 rounded-[4px] px-1.5 py-1 text-left text-[13px] text-cc-muted hover:bg-cc-pill hover:text-cc-ink"
                   >
                     <Check
                       aria-hidden

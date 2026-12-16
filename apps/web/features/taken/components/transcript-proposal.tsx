@@ -63,7 +63,7 @@ function unmatchedTitle(count: number): string {
  *
  * **Signed out, the button asks for the account instead of writing.**
  * `confirmCta: s.signedIn ? "Looks right" : "Sign in to keep this list"` is the
- * artboard's own line (`docs/design_ref/2026-09-06/Course Community - Taken
+ * artboard's own line (`docs/design_ref/2026-12-08/Course Community - Taken
  * Courses.dc.html`), and it is the whole shape of the guest flow: the
  * transcript is read, the rows are shown, and the account is asked for at the
  * step that would keep them. Nothing on this screen has been stored either way.
@@ -83,10 +83,10 @@ export function TranscriptProposalReview({
   return (
     <div className="flex justify-center px-5 pt-[30px] pb-10">
       <div className="w-full max-w-[560px]">
-        <p className="m-0 font-semibold text-[11px] text-cc-brand uppercase tracking-[0.09em]">
+        <p className="m-0 font-medium font-mono text-[11px] text-cc-brand uppercase">
           Transcript read
         </p>
-        <h2 className="m-0 mt-2.5 font-semibold text-[24px] leading-[1.2] tracking-[-0.015em]">
+        <h2 className="m-0 mt-2.5 font-normal font-serif text-[28px] leading-[1.15] tracking-[-0.02em]">
           {headline(candidates.length)}
         </h2>
         <p className="m-0 mt-2 text-[14px] text-cc-muted leading-[1.55]">
@@ -94,7 +94,7 @@ export function TranscriptProposalReview({
         </p>
 
         {unmatched.length > 0 ? (
-          <div className="mt-4 flex items-start gap-[11px] rounded-[11px] border border-cc-rule2 bg-cc-pill px-[15px] py-[13px]">
+          <div className="mt-4 flex items-start gap-[11px] rounded-[4px] border border-cc-rule2 bg-cc-pill px-[15px] py-[13px]">
             <Info
               size={16}
               strokeWidth={2}
@@ -126,19 +126,19 @@ export function TranscriptProposalReview({
         ) : null}
 
         {candidates.length > 0 ? (
-          <ul className="scrollbar-subtle m-0 mt-4 flex max-h-[320px] list-none flex-col overflow-y-auto rounded-[12px] border border-cc-rule bg-cc-surface p-0">
+          <ul className="scrollbar-subtle m-0 mt-4 flex max-h-[320px] list-none flex-col overflow-y-auto rounded-[4px] border border-cc-rule bg-cc-surface p-0">
             {candidates.map((row) => (
               <li
                 key={row.courseCode}
                 className="flex items-center gap-3 border-cc-rule border-b px-4 py-2.5 last:border-b-0"
               >
-                <span className="w-[74px] flex-none font-medium font-mono text-[12.5px] text-cc-brand">
+                <span className="w-[74px] flex-none font-medium font-mono text-[11.5px] text-cc-brand">
                   {row.courseCode}
                 </span>
                 <span className="min-w-0 flex-1 truncate text-[13.5px]">
                   {row.catalogueName}
                 </span>
-                <span className="flex-none text-[12.5px] text-cc-dim tabular-nums">
+                <span className="flex-none font-mono text-[11.5px] text-cc-dim tabular-nums">
                   {creditsLabel(row.earnedCredits)}
                 </span>
                 <span className="w-[52px] flex-none text-right text-[12.5px] text-cc-ink2">
@@ -148,7 +148,7 @@ export function TranscriptProposalReview({
             ))}
           </ul>
         ) : (
-          <p className="m-0 mt-4 rounded-[12px] border border-cc-rule bg-cc-surface px-4 py-3.5 text-[13px] text-cc-muted leading-[1.55]">
+          <p className="m-0 mt-4 rounded-[4px] border border-cc-rule bg-cc-surface px-4 py-3.5 text-[13px] text-cc-muted leading-[1.55]">
             No row in that file matched a course in the KTH catalogue, so there
             is nothing to add. Nothing was saved.
           </p>
@@ -158,7 +158,7 @@ export function TranscriptProposalReview({
           // The artboard resumes the confirm itself once the account appears.
           // This says where the rows came from instead, because the click is
           // still the reader's — `taken-courses.tsx` says why it stays theirs.
-          <output className="mt-4 block rounded-[10px] border border-cc-rule2 bg-cc-pill px-[13px] py-[11px] text-[12.5px] text-cc-ink2 leading-[1.5]">
+          <output className="mt-4 block rounded-[4px] border border-cc-rule2 bg-cc-pill px-[13px] py-[11px] text-[12.5px] text-cc-ink2 leading-[1.5]">
             You are signed in, and the transcript you read is still here.
             Confirm it to keep these courses.
           </output>
@@ -167,7 +167,7 @@ export function TranscriptProposalReview({
         {error ? (
           <p
             role="alert"
-            className="m-0 mt-4 rounded-[10px] border border-cc-danger/40 bg-cc-surface px-[13px] py-[11px] text-[12.5px] text-cc-danger"
+            className="m-0 mt-4 rounded-[4px] border border-cc-danger/40 bg-cc-surface px-[13px] py-[11px] text-[12.5px] text-cc-danger"
           >
             {error} Confirming again writes only what is still missing.
           </p>
@@ -178,14 +178,14 @@ export function TranscriptProposalReview({
             type="button"
             onClick={onConfirm}
             disabled={isConfirming || candidates.length === 0}
-            className="flex h-11 cursor-pointer items-center rounded-[9px] bg-cc-btn px-5 font-semibold text-[14px] text-cc-btn-fg hover:opacity-[0.88] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex h-11 cursor-pointer items-center rounded-[4px] bg-cc-btn px-5 font-semibold text-[14px] text-cc-btn-fg hover:opacity-[0.88] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {confirmLabel(isSignedIn, isConfirming)}
           </button>
           <button
             type="button"
             onClick={onCancel}
-            className="flex h-11 cursor-pointer items-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-chip-ink hover:border-cc-hov"
+            className="flex h-11 cursor-pointer items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-4 font-medium text-[13.5px] text-cc-chip-ink hover:border-cc-hov"
           >
             Discard
           </button>

@@ -6,7 +6,7 @@
  * Browsing never needs an account, and neither does saving: the Saved artboard
  * models `localSaves` and `acctSaves` as two lists behind one page, and says
  * why — *"Guest saves have nowhere else to live, so they are kept under our own
- * key"* (`docs/design_ref/2026-09-06/Course Community - Saved.dc.html`).
+ * key"* (`docs/design_ref/2026-12-08/Course Community - Saved.dc.html`).
  *
  * It holds course *codes* and nothing else. A code is the one thing about a
  * course this app can re-fetch everything else from, so a stored list cannot go

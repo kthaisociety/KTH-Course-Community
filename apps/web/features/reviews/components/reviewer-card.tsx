@@ -47,7 +47,7 @@ const PERCENT_WIDTH_THRESHOLD = 13;
 
 function Section({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-[12px] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5">
+    <div className="rounded-[4px] border border-cc-rule bg-cc-pg px-4 pt-[15px] pb-3.5">
       {children}
     </div>
   );
@@ -82,7 +82,7 @@ export interface ReviewerCardProps {
 
 /**
  * One course's card in the fast-track reviewer —
- * `docs/design_ref/2026-09-06/Course Community - Taken Courses.dc.html`, its
+ * `docs/design_ref/2026-12-08/Course Community - Taken Courses.dc.html`, its
  * `revActive` branch.
  *
  * The card is presentation and nothing else. It edits a `ReviewAnswers` and hands
@@ -150,13 +150,13 @@ export function ReviewerCard({
   }
 
   return (
-    <div className="@container relative z-[3] rounded-[16px] border border-cc-rule2 bg-cc-surface shadow-[0_14px_34px_rgba(20,30,45,0.09)]">
-      <div className="flex items-start gap-3.5 rounded-t-[16px] border-cc-warn-border border-b bg-cc-warn px-[22px] pt-5 pb-[17px] @max-[420px]:px-4">
+    <div className="@container relative z-[3] rounded-[4px] border border-cc-rule2 bg-cc-surface">
+      <div className="flex items-start gap-3.5 rounded-t-[4px] border-cc-warn-border border-b bg-cc-warn px-[22px] pt-5 pb-[17px] @max-[420px]:px-4">
         <div className="min-w-0 flex-1">
-          <p className="m-0 font-medium font-mono text-[12.5px] text-cc-brand">
+          <p className="m-0 font-medium font-mono text-[11.5px] text-cc-brand">
             {course.courseCode}
           </p>
-          <h3 className="m-0 mt-1.5 font-semibold text-[20px] leading-[1.25]">
+          <h3 className="m-0 mt-1.5 font-normal font-serif text-[23px] text-cc-brand leading-[1.15] tracking-[-0.01em]">
             {course.name || course.courseCode}
           </h3>
           {course.meta ? (
@@ -216,7 +216,7 @@ export function ReviewerCard({
 
           <div
             ref={examTrackRef}
-            className="relative mt-[11px] flex h-[38px] select-none overflow-hidden rounded-[8px] bg-cc-pill"
+            className="relative mt-[11px] flex h-[38px] select-none overflow-hidden rounded-[4px] bg-cc-pill"
           >
             {draft.methods.length === 0 ? (
               <p className="m-0 flex flex-1 items-center justify-center text-[12px] text-cc-dim">
@@ -287,7 +287,7 @@ export function ReviewerCard({
                 : `${draft.approachTheoryPercent} / ${100 - draft.approachTheoryPercent}`}
             </ValuePill>
           </div>
-          <div className="relative mt-[11px] flex h-[38px] select-none overflow-hidden rounded-[8px] bg-cc-pill">
+          <div className="relative mt-[11px] flex h-[38px] select-none overflow-hidden rounded-[4px] bg-cc-pill">
             <div
               className="flex h-full items-center overflow-hidden whitespace-nowrap pl-[11px] font-semibold text-[12px]"
               style={{
@@ -295,11 +295,11 @@ export function ReviewerCard({
                 background:
                   draft.approachTheoryPercent === null
                     ? UNSET_FILL
-                    : "var(--cc-btn)",
+                    : "var(--cc-bar)",
                 color:
                   draft.approachTheoryPercent === null
                     ? "var(--cc-dim)"
-                    : "var(--cc-btn-fg)",
+                    : "var(--cc-pg)",
               }}
             >
               Theoretical
@@ -398,7 +398,7 @@ export function ReviewerCard({
                   aria-pressed={picked}
                   onClick={() => patch({ happyTook: option.value })}
                   className={cn(
-                    "flex h-10 flex-1 cursor-pointer items-center justify-center gap-[7px] rounded-[9px] border text-[13.5px] hover:border-cc-brand",
+                    "flex h-10 flex-1 cursor-pointer items-center justify-center gap-[7px] rounded-[4px] border text-[13.5px] hover:border-cc-brand",
                     picked
                       ? "border-cc-brand bg-cc-pill font-semibold text-cc-brand"
                       : "border-cc-rule3 bg-cc-surface font-medium text-cc-muted",
@@ -441,7 +441,7 @@ export function ReviewerCard({
             value={draft.message}
             onChange={(event) => patch({ message: event.target.value })}
             placeholder="What should they know before signing up?"
-            className="mt-2.5 block min-h-[74px] w-full resize-y rounded-[10px] border border-cc-rule3 bg-cc-surface p-3 text-[13.5px] text-cc-ink2 leading-[1.55] outline-none"
+            className="mt-2.5 block min-h-[74px] w-full resize-y rounded-[4px] border border-cc-rule3 bg-cc-surface p-3 text-[13.5px] text-cc-ink2 leading-[1.55] outline-none"
           />
         </Section>
       </div>
@@ -449,7 +449,7 @@ export function ReviewerCard({
       {saveError ? (
         <p
           role="alert"
-          className="mx-[22px] mt-0 mb-1 flex items-center gap-2.5 rounded-[10px] border border-cc-danger-tint-border bg-cc-danger-tint px-[13px] py-[11px] text-[12.5px] text-cc-danger-ink2 leading-[1.45] @max-[420px]:mx-4"
+          className="mx-[22px] mt-0 mb-1 flex items-center gap-2.5 rounded-[4px] border border-cc-danger-tint-border bg-cc-danger-tint px-[13px] py-[11px] text-[12.5px] text-cc-danger-ink2 leading-[1.45] @max-[420px]:mx-4"
         >
           <CircleAlert
             size={15}
@@ -501,7 +501,7 @@ export function ReviewerCard({
                 : "Answer happy, workload and learning to save — the write-up is the only optional part"
             }
             className={cn(
-              "flex h-10 items-center gap-2 rounded-[9px] px-[18px] font-semibold text-[13.5px]",
+              "flex h-10 items-center gap-2 rounded-[4px] px-[18px] font-semibold text-[13.5px]",
               answered && !isSaving
                 ? "cursor-pointer bg-cc-btn text-cc-btn-fg hover:opacity-[0.88]"
                 : "cursor-not-allowed bg-cc-pill text-cc-dim",

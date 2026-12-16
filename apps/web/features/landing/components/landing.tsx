@@ -18,6 +18,7 @@ import {
   useSessionData,
 } from "@/features/auth";
 import {
+  BrandLogo,
   clearSearchBarHandoff,
   NAV,
   RailDrawer,
@@ -443,7 +444,7 @@ export function Landing() {
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
-            className="flex size-[36px] shrink-0 cursor-pointer items-center justify-center rounded-[9px] text-cc-brand hover:bg-cc-pill @5xl:hidden"
+            className="flex size-[36px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-cc-brand hover:bg-cc-pill @5xl:hidden"
           >
             <Menu size={19} strokeWidth={2} aria-hidden />
           </button>
@@ -451,26 +452,7 @@ export function Landing() {
             href="/"
             className="flex items-center gap-2.5 text-cc-ink no-underline"
           >
-            {/* biome-ignore lint/performance/noImgElement: a fixed 26px mark; next/image adds a loader for nothing. */}
-            <img
-              src="/ais-symbol-blue.png"
-              alt=""
-              data-testid="landing-mark-light"
-              className="size-[26px] shrink-0 object-contain dark:hidden"
-            />
-            {/* biome-ignore lint/performance/noImgElement: a fixed 26px mark; next/image adds a loader for nothing. */}
-            <img
-              src="/ais-symbol-white.png"
-              alt=""
-              data-testid="landing-mark-dark"
-              className="hidden size-[26px] shrink-0 object-contain dark:block"
-            />
-            <span aria-hidden className="h-[28px] w-px bg-cc-rule3" />
-            <span className="font-semibold text-[15px] leading-[1.15]">
-              Course
-              <br />
-              Community
-            </span>
+            <BrandLogo ground="page" />
           </Link>
 
           <nav
@@ -481,7 +463,7 @@ export function Landing() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex h-[34px] items-center whitespace-nowrap rounded-[8px] px-[11px] font-medium text-[13px] text-cc-chip-ink no-underline hover:bg-cc-pill"
+                className="flex h-[34px] items-center whitespace-nowrap rounded-[4px] px-[11px] font-medium text-[13px] text-cc-chip-ink no-underline hover:bg-cc-pill"
               >
                 {item.label}
               </Link>
@@ -498,7 +480,7 @@ export function Landing() {
                   button now shares the bar. */}
               <Link
                 href="/profile"
-                className="flex h-[34px] min-w-0 items-center gap-2 rounded-[8px] bg-cc-pill py-0 pr-[11px] pl-[5px] text-cc-ink no-underline hover:bg-cc-rule2"
+                className="flex h-[34px] min-w-0 items-center gap-2 rounded-[4px] bg-cc-pill py-0 pr-[11px] pl-[5px] text-cc-ink no-underline hover:bg-cc-rule2"
               >
                 <UserAvatar
                   user={user}
@@ -513,7 +495,7 @@ export function Landing() {
                 type="button"
                 onClick={() => void logout()}
                 aria-label="Log out"
-                className="cursor-pointer flex h-[34px] items-center gap-1.5 rounded-[8px] px-[11px] font-medium text-[13px] text-cc-chip-ink hover:bg-cc-pill"
+                className="cursor-pointer flex h-[34px] items-center gap-1.5 rounded-[4px] px-[11px] font-medium text-[13px] text-cc-chip-ink hover:bg-cc-pill"
               >
                 <LogOut size={15} strokeWidth={1.9} aria-hidden />
                 <span className="hidden @lg:inline">Log out</span>
@@ -526,14 +508,14 @@ export function Landing() {
               <button
                 type="button"
                 onClick={() => setAuthReason("log-in")}
-                className="cursor-pointer flex h-[34px] items-center rounded-[8px] border border-transparent bg-transparent px-[13px] font-medium text-[13px] text-cc-brand hover:bg-cc-pill"
+                className="cursor-pointer flex h-[34px] items-center rounded-[4px] border border-transparent bg-transparent px-[13px] font-medium text-[13px] text-cc-brand hover:bg-cc-pill"
               >
                 Log in
               </button>
               <button
                 type="button"
                 onClick={() => setAuthReason("sign-up")}
-                className="cursor-pointer flex h-[34px] items-center rounded-[8px] bg-cc-btn px-[15px] font-semibold text-[13px] text-cc-btn-fg hover:opacity-[0.88]"
+                className="cursor-pointer flex h-[34px] items-center rounded-[4px] bg-cc-btn px-[15px] font-semibold text-[13px] text-cc-btn-fg hover:opacity-[0.88]"
               >
                 Sign up
               </button>
@@ -616,7 +598,7 @@ export function Landing() {
             <motion.p
               variants={copy}
               data-hero-clear
-              className="pointer-events-auto mt-[70px] @lg:mt-[58px] mb-0 font-semibold text-[11px] text-cc-dim uppercase tracking-[0.09em]"
+              className="pointer-events-auto mt-[70px] @lg:mt-[58px] mb-0 font-medium font-mono text-[11px] text-cc-dim uppercase"
             >
               Run by students at KTH
             </motion.p>
@@ -624,9 +606,10 @@ export function Landing() {
               variants={copy}
               onAnimationComplete={onExitComplete}
               data-hero-clear
-              className="pointer-events-auto mt-3.5 text-balance font-semibold text-[30px] @lg:text-[44px] leading-[1.08] tracking-[-0.025em]"
+              className="pointer-events-auto mt-3.5 text-balance font-normal font-serif text-[clamp(38px,5.2vw,62px)] leading-[1.02] tracking-[-0.02em]"
             >
-              Find the Course You Will Be Happy You Took
+              Find the Course{" "}
+              <span className="text-cc-brand">You Will Be Happy You Took</span>
             </motion.h1>
 
             {/* The one element that stays. It carries `data-hero-clear` for the
@@ -674,7 +657,7 @@ export function Landing() {
                 dismissKeyboard(event.currentTarget);
                 submitSearch(query);
               }}
-              className="pointer-events-auto mt-4 @lg:mt-[31px] flex h-[42px] w-full @lg:max-w-[var(--cc-search-bar-w)] items-center gap-2.5 rounded-[10px] border border-cc-rule3 bg-cc-surface px-3.5 has-[input:focus-visible]:border-cc-focus"
+              className="pointer-events-auto mt-4 @lg:mt-[31px] flex h-[42px] w-full @lg:max-w-[var(--cc-search-bar-w)] items-center gap-2.5 rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 has-[input:focus-visible]:border-cc-focus"
             >
               <Search
                 size={16}
@@ -794,18 +777,18 @@ export function Landing() {
 
       <motion.section
         variants={HERO_EXIT}
-        className="border-cc-rule border-t bg-cc-surface px-4 py-[34px] @lg:px-7 lg:shrink-0"
+        className="border-cc-rule border-t bg-cc-band px-4 py-[34px] text-cc-band-fg @lg:px-7 lg:shrink-0"
       >
         <div className="mx-auto flex max-w-[960px] flex-col gap-[22px] @lg:grid @lg:grid-cols-3">
           {SECTIONS.map((section) => (
             <div key={section.kicker}>
-              <p className="m-0 font-semibold text-[10.5px] text-cc-dim uppercase tracking-[0.09em]">
+              <p className="m-0 font-medium font-mono text-[11px] text-cc-band-kicker uppercase">
                 {section.kicker}
               </p>
-              <p className="mt-[7px] mb-0 font-semibold text-[15px]">
+              <p className="mt-[7px] mb-0 font-normal font-serif text-[24px] leading-[1.15] tracking-[-0.02em]">
                 {section.title}
               </p>
-              <p className="mt-[5px] mb-0 text-[13.5px] text-cc-muted leading-[1.5]">
+              <p className="mt-[5px] mb-0 text-[13.5px] text-cc-band-muted leading-[1.5]">
                 {section.body}
               </p>
             </div>
@@ -818,11 +801,11 @@ export function Landing() {
           variants={HERO_EXIT}
           className="px-5 pt-5 pb-9 @lg:hidden"
         >
-          <div className="rounded-[11px] border border-cc-rule2 bg-cc-surface p-5">
-            <p className="m-0 font-semibold text-[11px] text-cc-brand uppercase tracking-[0.06em]">
+          <div className="rounded-[4px] border border-cc-rule2 bg-cc-surface p-5">
+            <p className="m-0 font-medium font-mono text-[11px] text-cc-brand uppercase">
               Join
             </p>
-            <p className="mt-2 mb-0 font-semibold text-[17px] leading-[1.25]">
+            <p className="mt-2 mb-0 font-normal font-serif text-[22px] leading-[1.15] tracking-[-0.02em]">
               Create your account
             </p>
             <p className="mt-1.5 mb-0 text-[13px] text-cc-muted leading-[1.5]">
@@ -831,14 +814,14 @@ export function Landing() {
             <button
               type="button"
               onClick={() => setAuthReason("sign-up")}
-              className="cursor-pointer mt-4 flex h-[42px] w-full items-center justify-center rounded-[9px] bg-cc-btn font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88]"
+              className="cursor-pointer mt-4 flex h-[42px] w-full items-center justify-center rounded-[4px] bg-cc-btn font-semibold text-[13.5px] text-cc-btn-fg hover:opacity-[0.88]"
             >
               Sign up
             </button>
             <button
               type="button"
               onClick={() => setAuthReason("log-in")}
-              className="cursor-pointer mt-2 flex h-[42px] w-full items-center justify-center rounded-[9px] border border-cc-rule3 bg-cc-surface font-medium text-[13.5px] text-cc-ink hover:border-cc-hov"
+              className="cursor-pointer mt-2 flex h-[42px] w-full items-center justify-center rounded-[4px] border border-cc-rule3 bg-cc-surface font-medium text-[13.5px] text-cc-ink hover:border-cc-hov"
             >
               Log in
             </button>

@@ -258,18 +258,16 @@ describe("Landing", () => {
     it("keeps the header mark legible in each theme", () => {
       render(<Landing />);
 
-      expect(screen.getByTestId("landing-mark-light")).toHaveAttribute(
+      expect(screen.getByTestId("brand-mark-light")).toHaveAttribute(
         "src",
         "/ais-symbol-blue.png",
       );
-      expect(screen.getByTestId("landing-mark-light")).toHaveClass(
-        "dark:hidden",
-      );
-      expect(screen.getByTestId("landing-mark-dark")).toHaveAttribute(
+      expect(screen.getByTestId("brand-mark-light")).toHaveClass("dark:hidden");
+      expect(screen.getByTestId("brand-mark-dark")).toHaveAttribute(
         "src",
         "/ais-symbol-white.png",
       );
-      expect(screen.getByTestId("landing-mark-dark")).toHaveClass("dark:block");
+      expect(screen.getByTestId("brand-mark-dark")).toHaveClass("dark:block");
     });
 
     it("uses the artboard's full-height desktop composition", () => {

@@ -1,19 +1,20 @@
 // Other imports
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Martian_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 // For authentication
 import { Toaster } from "@/components/ui/sonner";
 import { TRPCReactProvider } from "@/trpc/client";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+/**
+ * The one webfont. The brand's other two faces are Arial and Times New Roman,
+ * which `globals.css` names as system fonts, so nothing is fetched for them.
+ * Martian Mono sets course codes and figures; it is a variable font, so one
+ * file covers the 400 and 500 the design uses.
+ */
+const martianMono = Martian_Mono({
+  variable: "--font-martian-mono",
   subsets: ["latin"],
 });
 
@@ -55,7 +56,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background`}
+        className={`${martianMono.variable} bg-background font-sans antialiased`}
       >
         <TRPCReactProvider>
           {/*

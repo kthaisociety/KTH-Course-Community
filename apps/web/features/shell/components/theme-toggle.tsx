@@ -53,7 +53,7 @@ export function ThemeToggle() {
       title={label}
       aria-label={label}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex size-[34px] shrink-0 cursor-pointer items-center justify-center rounded-[8px] text-cc-chip-ink hover:bg-cc-pill"
+      className="flex size-[34px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-cc-chip-ink hover:bg-cc-pill"
     >
       <Moon size={15} strokeWidth={1.8} aria-hidden className="dark:hidden" />
       <Sun

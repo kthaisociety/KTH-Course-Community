@@ -49,7 +49,7 @@ type Props = {
  * ## Why this exists rather than `components/ui/alert-dialog`
  *
  * `Course Community - My Page.dc.html` draws this dialog properly —
- * 440px, a 14px radius, 22px of padding, a brand eyebrow over a 19px/600 title,
+ * 440px, a 14px radius (4px since `docs/design_ref/2026-12-08/README.md`), 22px of padding, a brand eyebrow over a 19px/600 title,
  * an `rgba(20,30,45,.34)` scrim and 38px buttons. The stock `AlertDialogContent`
  * hands its buttons to `Button`'s variants and clamps its own width:
  * `data-[size=default]:sm:max-w-sm` sits in a different tailwind-merge group
@@ -104,12 +104,12 @@ export function ConfirmDialog({ request, onCancel, onConfirm }: Props) {
             here will not defeat it — tailwind-merge keeps the two in different
             groups.
           */
-          className="cc-theme w-[440px] max-w-[calc(100vw-2rem)] gap-0 rounded-[14px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.24)] ring-0"
+          className="cc-theme w-[440px] max-w-[calc(100vw-2rem)] gap-0 rounded-[4px] bg-cc-surface p-[22px] text-cc-ink shadow-[0_18px_48px_rgba(20,30,45,0.24)] ring-0"
         >
-          <div className="font-semibold text-[11px] text-cc-brand uppercase tracking-[0.06em]">
+          <div className="font-medium font-mono text-[11px] text-cc-brand uppercase tracking-[0.06em]">
             {request.eyebrow}
           </div>
-          <DialogTitle className="mt-2 font-semibold text-[19px] leading-[1.3]">
+          <DialogTitle className="mt-2 font-normal font-serif tracking-[-0.02em] text-[19px] leading-[1.3]">
             {request.title}
           </DialogTitle>
           <DialogDescription className="mt-[9px] text-[13.5px] text-cc-muted leading-[1.55]">
@@ -120,14 +120,14 @@ export function ConfirmDialog({ request, onCancel, onConfirm }: Props) {
             <button
               type="button"
               onClick={onCancel}
-              className="flex h-[38px] cursor-pointer items-center rounded-[9px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink hover:border-cc-hov"
+              className="flex h-[38px] cursor-pointer items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink hover:border-cc-hov"
             >
               {request.cancelLabel}
             </button>
             <button
               type="button"
               onClick={onConfirm}
-              className="flex h-[38px] cursor-pointer items-center rounded-[9px] bg-cc-danger px-4 font-semibold text-[13px] text-cc-danger-fg hover:opacity-[0.88]"
+              className="flex h-[38px] cursor-pointer items-center rounded-[4px] bg-cc-danger px-4 font-semibold text-[13px] text-cc-danger-fg hover:opacity-[0.88]"
             >
               {request.actionLabel}
             </button>

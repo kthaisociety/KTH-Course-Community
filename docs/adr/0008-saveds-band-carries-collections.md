@@ -210,7 +210,7 @@ now renders a strip and a body from one hook call. The specs that used the prop
 use a `SavedEmbedding` harness that wires the two the way the real page does.
 
 **Two artboard headings are now absent from the built page.** A reader comparing
-the app to `docs/design_ref/2026-09-06/` will see the difference immediately; §8
+the app to `docs/design_ref/2026-12-08/` will see the difference immediately; §8
 is the record of why, and `saved.tsx`'s own header repeats it.
 
 **`/collections` is unaffected in what it draws.** It keeps its `h1`, its

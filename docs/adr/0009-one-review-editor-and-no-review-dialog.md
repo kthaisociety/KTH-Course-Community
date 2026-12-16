@@ -62,7 +62,7 @@ rewriting a review is the same code as writing one.
 `@lexical/*` dependencies. Nothing else imported any of it.
 
 **My Page opens a review into the space the artboard already reserves.**
-`docs/design_ref/2026-09-06/Course Community - My Page.dc.html:211` has an
+`docs/design_ref/2026-12-08/Course Community - My Page.dc.html:211` has an
 `isDetail` branch: the two review columns give way to one 760px panel with a
 back link, the course above it and the review's own blocks inside it. That panel
 had never been built. It is built here, and its "Edit review" button — which the

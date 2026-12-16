@@ -1361,7 +1361,7 @@ describe("arriving with ?review=…", () => {
 /**
  * The signed-out flow the artboard draws, and the two halves that make it safe.
  *
- * `docs/design_ref/2026-09-06/Course Community - Taken Courses.dc.html`
+ * `docs/design_ref/2026-12-08/Course Community - Taken Courses.dc.html`
  * poses a guest on the **empty** screen rather than on a locked page, and puts
  * the account at the *keep* step: the confirm reads "Sign in to keep this
  * list", and the confirm is resumed once they are in. Everything

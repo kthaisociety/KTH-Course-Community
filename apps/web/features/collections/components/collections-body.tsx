@@ -127,7 +127,7 @@ export function CollectionsBody({
         {state.note ? (
           <div
             aria-hidden
-            className="flex items-center gap-2 rounded-[9px] border border-cc-rule2 bg-cc-pill px-[13px] py-[9px] text-[12.5px] text-cc-brand"
+            className="flex items-center gap-2 rounded-[4px] border border-cc-rule2 bg-cc-pill px-[13px] py-[9px] text-[12.5px] text-cc-brand"
           >
             <Check size={14} />
             {state.note.text}
@@ -150,7 +150,7 @@ export function CollectionsBody({
             {(embedded ? SKELETON_KEYS.slice(0, 1) : SKELETON_KEYS).map(
               (key) => (
                 <li key={key}>
-                  <div className="h-[150px] animate-pulse rounded-[11px] border border-cc-rule bg-cc-surface" />
+                  <div className="h-[150px] animate-pulse rounded-[4px] border border-cc-rule bg-cc-surface" />
                 </li>
               ),
             )}
@@ -255,7 +255,7 @@ export function CollectionsBody({
               <button
                 type="button"
                 onClick={state.openDialog}
-                className="box-border flex min-h-[150px] cursor-pointer flex-col items-center justify-center gap-[7px] rounded-[11px] border border-cc-hov border-dashed bg-cc-info p-[15px_16px] hover:border-cc-brand"
+                className="box-border flex min-h-[150px] cursor-pointer flex-col items-center justify-center gap-[7px] rounded-[4px] border border-cc-hov border-dashed bg-cc-info p-[15px_16px] hover:border-cc-brand"
               >
                 <span className="flex items-center gap-2 font-semibold text-[16px] text-cc-brand">
                   <Plus size={18} aria-hidden />

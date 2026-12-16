@@ -602,7 +602,10 @@ describe("the details tab", () => {
       renderPane([openCourse("details")]);
 
       const readAll = screen.getByRole("button", {
-        name: `Read all ${reviewCount} reviews →`,
+        name:
+          reviewCount === 1
+            ? "Read the review →"
+            : `Read all ${reviewCount} reviews →`,
       });
       await user.dblClick(readAll);
 

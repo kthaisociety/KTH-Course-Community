@@ -44,7 +44,7 @@ export function CatchUpCard({
   return (
     <section
       aria-labelledby="sp-catch-up"
-      className="rounded-[16px] border border-cc-rule bg-cc-surface px-5 py-4"
+      className="rounded-[4px] border border-cc-rule bg-cc-surface px-5 py-4"
     >
       <div className="flex items-start justify-between gap-3">
         <h3
@@ -69,7 +69,7 @@ export function CatchUpCard({
               className="min-w-0 flex-1 cursor-pointer text-left"
             >
               <span className="flex items-baseline gap-2">
-                <span className="shrink-0 font-mono text-[11.5px] text-cc-brand">
+                <span className="shrink-0 font-mono text-[11px] text-cc-brand">
                   {c.code}
                 </span>
                 <span className="truncate text-[13px] text-cc-ink">
@@ -88,7 +88,7 @@ export function CatchUpCard({
               <button
                 type="button"
                 onClick={() => c.slot && onPlace(c.code, c.slot)}
-                className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-cc-btn px-3 font-medium text-[12px] text-cc-btn-fg hover:opacity-90"
+                className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[4px] bg-cc-btn px-3 font-medium text-[12px] text-cc-btn-fg hover:opacity-90"
               >
                 <Plus aria-hidden size={13} strokeWidth={2.4} />
                 {slotLabel(c.slot)}

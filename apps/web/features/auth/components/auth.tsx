@@ -6,17 +6,18 @@ import { MagicLinkForm } from "./magic-link-form";
  *
  * No artboard draws it, and that is not an oversight: the design's sign-in
  * surface is a panel over the page it interrupted —
- * `docs/design_ref/2026-09-06/Course Community - Landing.dc.html` draws it as a
- * 400px card on `--surface` at a 14px radius, which `AuthReasonDialog` renders.
+ * `docs/design_ref/2026-12-08/Course Community - Landing.dc.html` draws it as a
+ * 400px card on `--surface`, which `AuthReasonDialog` renders at the rebrand's
+ * 4px radius (`docs/design_ref/2026-12-08/README.md`).
  * This route exists because one branch of that panel cannot stay a panel: the
  * link we mail is opened in a new tab, so the email path has to survive leaving
  * this document entirely, and a modal does not.
  *
  * So the page is that panel with the scrim taken away. Same width, same radius,
  * same `--cc-surface` inside `--cc-rule2`, same kicker → title → body block; it
- * rests on `--cc-pg` under the artboards' own resting-card shadow rather than
- * floating over a darkened page. Control metrics come from the "Controls" row
- * of `docs/design_ref/2026-09-06/Course Community - Design System.dc.html`,
+ * rests on `--cc-pg` with no shadow, as an in-flow card does in the rebrand,
+ * rather than floating over a darkened page. Control metrics come from the "Controls" row
+ * of `docs/design_ref/2026-12-08/Course Community - Design System.dc.html`,
  * which is the authority for the numbers no other artboard states.
  *
  * What it deliberately does *not* copy is the artboard's labels. The Landing
@@ -27,10 +28,9 @@ import { MagicLinkForm } from "./magic-link-form";
  * Before this, `/auth` was shadcn's `login-02` block close to verbatim and the
  * only file under `features/` with no `--cc-*` class at all. The visible
  * cost was not only that it looked borrowed: `bg-muted` resolves through
- * `globals.css` to `--cc-pill`, which in dark theme is a 16% cream over
- * `--cc-pg` — a `#2d3a4d` grey ground standing behind the `#0b254c` card. The
- * ground was lighter than the thing on it, which is the surface hierarchy
- * upside down, and it was the first screen a signed-out visitor saw.
+ * `globals.css` to `--cc-pill`, which in dark is lighter than `--cc-surface`,
+ * so the ground stood lighter than the card on it — the surface hierarchy
+ * upside down, on the first screen a signed-out visitor saw.
  */
 export function Auth({ error }: { error?: string }) {
   return (
@@ -45,7 +45,7 @@ export function Auth({ error }: { error?: string }) {
           The container is the card, not the viewport, because what reflows here
           is the pair of provider buttons inside it and the card's own width is
           what decides whether they fit side by side. */}
-      <div className="@container m-auto w-full max-w-[400px] rounded-[14px] border border-cc-rule2 bg-cc-surface p-6 shadow-[0_4px_20px_rgba(20,30,45,0.08)]">
+      <div className="@container m-auto w-full max-w-[400px] rounded-[4px] border border-cc-rule2 bg-cc-surface p-6">
         {/* `REASONS["log-in"]` from the Landing artboard — the same three lines
             `AuthReasonDialog` renders when it asks this question. Written out
             rather than shared with the dialog, because that map is keyed by
@@ -53,10 +53,10 @@ export function Auth({ error }: { error?: string }) {
             reached with no such reason: a visitor typed the URL, or took the
             dialog's own email hand-off. Sharing the map would make this page
             claim a reason it has no way to know. */}
-        <p className="font-semibold text-[11px] text-cc-brand uppercase tracking-[0.06em]">
+        <p className="font-medium font-mono text-[11px] text-cc-brand uppercase">
           Welcome back
         </p>
-        <h1 className="mt-2 font-semibold text-[19px] leading-[1.25] tracking-[-0.012em]">
+        <h1 className="mt-2 font-normal font-serif text-[24px] leading-[1.15] tracking-[-0.02em]">
           Log in to Course Community
         </h1>
         <p className="mt-1.5 text-[13.5px] text-cc-muted leading-[1.5]">
@@ -77,7 +77,7 @@ export function Auth({ error }: { error?: string }) {
         {error ? (
           <div
             role="alert"
-            className="mt-4 rounded-[11px] border border-cc-danger-tint-border bg-cc-danger-tint px-[14px] py-[13px]"
+            className="mt-4 rounded-[4px] border border-cc-danger-tint-border bg-cc-danger-tint px-[14px] py-[13px]"
           >
             <p className="font-semibold text-[13.5px] text-cc-danger-ink">
               This link no longer works
@@ -97,11 +97,11 @@ export function Auth({ error }: { error?: string }) {
             a label that had to repaint the card's own background over it. Two
             real hairlines and the label between them need no such trick, and
             they survive a label that wraps. `--cc-rule` is "hairline between
-            rows"; the label is the Design System's eyebrow — 11px, 600, .09em,
-            uppercase, `--cc-dim`. */}
+            rows"; the label is the rebrand's kicker — Martian Mono, 11px,
+            uppercase, `--cc-dim` (`.kicker` in `rebrand/c.css`). */}
         <div className="mt-[18px] flex items-center gap-3">
           <span className="h-px flex-1 bg-cc-rule" />
-          <span className="font-semibold text-[11px] text-cc-dim uppercase tracking-[0.09em]">
+          <span className="font-medium font-mono text-[11px] text-cc-dim uppercase">
             Or continue with email
           </span>
           <span className="h-px flex-1 bg-cc-rule" />

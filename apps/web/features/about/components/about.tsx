@@ -3,7 +3,7 @@ import { FeedbackForm } from "@/features/feedback";
 import { PageColumn, PageHeader } from "@/features/shell";
 
 /**
- * `/about` — `docs/design_ref/2026-09-06/Course Community - About.dc.html`.
+ * `/about` — `docs/design_ref/2026-12-08/Course Community - About.dc.html`.
  *
  * The artboard is one page called "About & contact": a page header, the
  * open-source card, and the Contact Form artboard imported underneath it. So the
@@ -29,13 +29,13 @@ export function About() {
       />
 
       <div className="px-7">
-        <section className="mt-[30px] rounded-[12px] border border-cc-rule bg-cc-surface px-[22px] py-5">
+        <section className="mt-[30px] rounded-[4px] border border-cc-rule bg-cc-surface px-[22px] py-5">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[9px] bg-cc-pill">
+            <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[4px] bg-cc-pill">
               <Github size={18} aria-hidden className="text-cc-brand" />
             </span>
             <div>
-              <h2 className="m-0 font-semibold text-[15px]">
+              <h2 className="m-0 font-normal font-serif text-[20px] leading-[1.15] tracking-[-0.02em]">
                 Open source, on GitHub
               </h2>
               <p className="m-0 mt-0.5 text-[12.5px] text-cc-muted">
@@ -53,7 +53,7 @@ export function About() {
             href={REPOSITORY_URL}
             target="_blank"
             rel="noreferrer"
-            className="mt-3.5 inline-flex h-[38px] items-center gap-2 rounded-[9px] border border-cc-rule3 bg-cc-pg px-[15px] font-medium text-[13px] text-cc-ink no-underline hover:border-cc-hov"
+            className="mt-3.5 inline-flex h-[38px] items-center gap-2 rounded-[4px] border border-cc-rule3 bg-cc-pg px-[15px] font-medium text-[13px] text-cc-ink no-underline hover:border-cc-hov"
           >
             <Github size={15} aria-hidden />
             View the repository
@@ -61,7 +61,9 @@ export function About() {
         </section>
 
         <section className="mt-[26px]">
-          <h2 className="m-0 font-semibold text-[18px]">Get in touch</h2>
+          <h2 className="m-0 font-normal font-serif text-[26px] leading-[1.15] tracking-[-0.02em]">
+            Get in touch
+          </h2>
           <p className="m-0 mt-1.5 text-[13px] text-cc-muted leading-[1.55]">
             Bug, idea, or just want to say hi — we read everything.
           </p>

@@ -13,7 +13,7 @@ import type {
  * PDF in, reads what came out, and the confirm button says "Sign in to keep
  * this list" — then `{ screen: "auth", returnTo: "list", pending: "confirm" }`,
  * and after the sign-in "the action that asked for the account finishes itself"
- * (`docs/design_ref/2026-09-06/Course Community - Taken Courses.dc.html`).
+ * (`docs/design_ref/2026-12-08/Course Community - Taken Courses.dc.html`).
  *
  * In the artboard that resume is free, because its sign-in is a `setState`. Ours
  * is a round trip through somebody else's site: Google and GitHub redirect the

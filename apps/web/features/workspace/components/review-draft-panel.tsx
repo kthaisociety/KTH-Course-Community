@@ -277,7 +277,7 @@ export function ReviewDraftPanel({
       {/* Solid, for the same reason the details header is — see there. */}
       <div className="bg-cc-warn-solid px-5 pt-[18px] pb-3.5">
         <div className="flex items-center justify-between gap-3">
-          <div className="font-semibold text-[11px] text-cc-warn-ink uppercase tracking-[0.06em]">
+          <div className="font-medium font-mono text-[11px] text-cc-warn-ink uppercase tracking-[0.06em]">
             {editing ? "Your review" : "Review draft"}
           </div>
           <div className="text-[11.5px] text-cc-dim">
@@ -290,7 +290,7 @@ export function ReviewDraftPanel({
                 : "Saved just now"}
           </div>
         </div>
-        <h2 className="mt-1.5 font-semibold text-[19px] leading-[1.2]">
+        <h2 className="mt-1.5 font-normal font-serif text-[22px] text-cc-brand leading-[1.15] tracking-[-0.01em]">
           {course?.titleEng ?? courseCode}
         </h2>
         <p className="mt-[3px] text-[13px] text-cc-muted">{meta}</p>
@@ -393,7 +393,7 @@ export function ReviewDraftPanel({
                 type="button"
                 disabled={saving}
                 onClick={() => setEdit(null)}
-                className="flex h-9 cursor-pointer items-center rounded-[8px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink disabled:cursor-not-allowed"
+                className="flex h-9 cursor-pointer items-center rounded-[4px] border border-cc-rule3 bg-cc-surface px-3.5 font-medium text-[13px] text-cc-chip-ink disabled:cursor-not-allowed"
               >
                 Discard changes
               </button>
@@ -410,7 +410,7 @@ export function ReviewDraftPanel({
               }
               onClick={save}
               className={cn(
-                "flex h-9 cursor-pointer items-center rounded-[8px] px-4 font-semibold text-[13px] disabled:cursor-not-allowed",
+                "flex h-9 cursor-pointer items-center rounded-[4px] px-4 font-semibold text-[13px] disabled:cursor-not-allowed",
                 savable
                   ? "bg-cc-warn-btn text-cc-warn-btn-fg"
                   : "bg-cc-pill text-cc-dim",
@@ -443,7 +443,7 @@ export function ReviewDraftPanel({
                 // review and a still-loading session all disable this button
                 // while the draft itself is publishable, and those states want the
                 // same cursor the incomplete draft gets.
-                "flex h-9 cursor-pointer items-center rounded-[8px] px-4 font-semibold text-[13px] disabled:cursor-not-allowed",
+                "flex h-9 cursor-pointer items-center rounded-[4px] px-4 font-semibold text-[13px] disabled:cursor-not-allowed",
                 publishable
                   ? "bg-cc-warn-btn text-cc-warn-btn-fg"
                   : "bg-cc-pill text-cc-dim",

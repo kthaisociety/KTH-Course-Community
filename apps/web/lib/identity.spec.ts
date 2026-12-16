@@ -42,6 +42,14 @@ describe("initialsOf", () => {
     expect(initialsOf("  Elsa   Lindqvist  ", "elsa@kth.se")).toBe("EL");
   });
 
+  it("skips a word that opens with an emoji instead of halving it", () => {
+    expect(initialsOf("🌸 Linnea", "linnea@kth.se")).toBe("L");
+  });
+
+  it("takes a whole grapheme, accents and all", () => {
+    expect(initialsOf("Émile Ångström", "emile@kth.se")).toBe("ÉÅ");
+  });
+
   it("falls back to the email when there is no name", () => {
     expect(initialsOf("", "harriet@kth.se")).toBe("H");
   });

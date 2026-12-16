@@ -22,7 +22,7 @@ const TYPE_LABEL: Record<ProgrammeType, string> = {
 };
 
 export const fieldClass =
-  "h-10 w-full rounded-[10px] border border-cc-rule2 bg-cc-surface px-3 text-[13.5px] text-cc-ink outline-none focus-visible:ring-[3px] focus-visible:ring-cc-focus/30";
+  "h-10 w-full rounded-[4px] border border-cc-rule2 bg-cc-surface px-3 text-[13.5px] text-cc-ink outline-none focus-visible:ring-[3px] focus-visible:ring-cc-focus/30";
 
 function tracksOf(rows: { track: string | null }[] | undefined) {
   return [
@@ -359,7 +359,7 @@ export function PlanSetup({ programmes, initial, onSave, onCancel }: Props) {
         <button
           type="submit"
           disabled={!programme || !intake}
-          className="h-10 cursor-pointer rounded-full bg-cc-btn px-5 font-medium text-[13.5px] text-cc-btn-fg disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-10 cursor-pointer rounded-[4px] bg-cc-btn px-5 font-medium text-[13.5px] text-cc-btn-fg disabled:cursor-not-allowed disabled:opacity-50"
         >
           {initial ? "Save" : "Build my plan"}
         </button>

@@ -40,7 +40,7 @@ function bodyFor(row: TakenRow): string {
  * {@link ConfirmRequest} models.
  *
  * Two deliberate departures from
- * `docs/design_ref/2026-09-06/Course Community - My Page.dc.html`.
+ * `docs/design_ref/2026-12-08/Course Community - My Page.dc.html`.
  *
  * **It confirms before the write, not after.** The artboard removes on the click
  * and offers a note; #155 settled that destructive actions confirm first, and of

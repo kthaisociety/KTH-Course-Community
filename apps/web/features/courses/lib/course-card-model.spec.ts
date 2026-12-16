@@ -46,7 +46,7 @@ describe("toCourseCardModel", () => {
   it("names the course the way the artboard does", () => {
     const c = toCourseCardModel(view());
     expect(c.title).toBe("DD2380 Artificial Intelligence");
-    expect(c.meta).toBe("6.0 credits · EECS · Advanced");
+    expect(c.meta).toBe("6 hp · EECS · Advanced");
   });
 
   // Scores are stored 1-10 and shown raw: 7.6 is 7.6, never 3.8. The bar is
@@ -132,7 +132,7 @@ describe("toCourseCardModel", () => {
       );
       expect(c.prereq).toBe("DD1337, SF1918");
       expect(c.prereqCourses[0]?.radius).toBe("999px");
-      expect(c.prereqCourses[1]?.radius).toBe("6px");
+      expect(c.prereqCourses[1]?.radius).toBe("4px");
       // The tick is display-only; nothing here marks the prerequisite taken.
       expect(c.prereqCourses[1]?.taken).toBeUndefined();
     });

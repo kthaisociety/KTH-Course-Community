@@ -41,8 +41,8 @@ describe("ScoreSlider", () => {
   });
 
   /**
-   * `Workspace Pane.dc.html` and `Taken Courses.dc.html` both draw the filled
-   * part of the track as `background:var(--btn)`.
+   * The filled part of the track is a meter fill, so it is `--cc-bar`
+   * (`.fill` in `docs/design_ref/2026-12-08/rebrand/c.css`), not `--cc-btn`.
    *
    * The panel's copy used `--cc-warn-btn`. In light both tokens hold `#1751a6`,
    * so nothing showed; in dark `--cc-warn-btn` is `#dfa53c` and the slider drew
@@ -50,11 +50,11 @@ describe("ScoreSlider", () => {
    * only is exactly what a rendered test in a single theme misses, so this
    * asserts the class rather than a computed colour.
    */
-  it("fills the track with --cc-btn, which is what the artboards draw", () => {
+  it("fills the track with --cc-bar, the meter-fill token", () => {
     const input = slider(7);
     const track = input.parentElement?.querySelector(".bg-cc-pill > div");
     expect(track).not.toBeNull();
-    expect(track).toHaveClass("bg-cc-btn");
+    expect(track).toHaveClass("bg-cc-bar");
     expect((track as HTMLElement).className).not.toContain("warn");
     expect((track as HTMLElement).style.width).toBe("70%");
   });

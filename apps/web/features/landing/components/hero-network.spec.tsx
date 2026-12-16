@@ -471,7 +471,8 @@ describe("HeroNetwork repaints when", () => {
 
   // The keep-out is measured off `getClientRects()` of the real lines, so it is
   // only true for the face that was rendering when it was measured. A fallback
-  // swapping to Geist reflows the copy without necessarily resizing the section.
+  // swapping to Martian Mono reflows the copy without necessarily resizing the
+  // section.
   it("the web font finishes loading", async () => {
     render(<HeroNetwork window={WINDOW} labelled={false} />);
     const cleared = recorder.calls.clearRect;
