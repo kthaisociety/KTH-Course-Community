@@ -47,6 +47,19 @@ export function useCommunityGesture(args: {
 
   /** What the lock below holds, and the inline value it gives back. */
   const locked = useRef<{ el: HTMLElement; was: string } | null>(null);
+  const unlock = useRef(() => {
+    if (!locked.current) return;
+    locked.current.el.style.overflowY = locked.current.was;
+    locked.current = null;
+  }).current;
+
+  // Leaving the landing with the view still up must not take the lock along.
+  // Below `lg` it is on the document, which outlives this page: a reader who
+  // followed a header link and came back would find a landing that cannot
+  // scroll. The effect below deliberately has no cleanup while the view is
+  // up, so the lock survives into the closing gesture; this one is for
+  // unmount alone.
+  useEffect(() => unlock, [unlock]);
 
   // The page under the view holds still while it is up, and through the end
   // of the wheel gesture that closes it.
@@ -61,11 +74,6 @@ export function useCommunityGesture(args: {
   // gesture gap. Leaving by the button or Esc finds the wheel long quiet and
   // unlocks at once.
   useEffect(() => {
-    const unlock = () => {
-      if (!locked.current) return;
-      locked.current.el.style.overflowY = locked.current.was;
-      locked.current = null;
-    };
     // A wheel is the only way to carry a push past the view, and the wheel
     // gesture is mouse-and-trackpad only (below): a touch reader keeps a page
     // that scrolls.
@@ -92,7 +100,7 @@ export function useCommunityGesture(args: {
       window.clearTimeout(timer);
       unlock();
     };
-  }, [scroller, active]);
+  }, [scroller, active, unlock]);
 
   useEffect(() => {
     if (disabled) return;

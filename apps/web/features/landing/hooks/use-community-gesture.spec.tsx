@@ -148,7 +148,7 @@ describe("the page under the community view", () => {
         }),
       { initialProps: { active } },
     );
-    return { el: root, rerender: hook.rerender };
+    return { el: root, rerender: hook.rerender, unmount: hook.unmount };
   }
 
   it("holds still while the view is up", () => {
@@ -180,6 +180,13 @@ describe("the page under the community view", () => {
     // And it gives back the scroller it took, not an empty style.
     vi.advanceTimersByTime(100);
     expect(el.style.overflowY).toBe("auto");
+  });
+
+  it("gives the window back when the reader leaves with the view still up", () => {
+    const { unmount } = mount(true, false);
+    expect(document.documentElement.style.overflowY).toBe("hidden");
+    unmount();
+    expect(document.documentElement.style.overflowY).toBe("");
   });
 
   it("leaves a touch screen's page alone", () => {
