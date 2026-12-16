@@ -123,3 +123,53 @@ describe("useCommunityGesture", () => {
     expect(onEnter).not.toHaveBeenCalled();
   });
 });
+
+// Since "Your data" (#279) the wide-frame page scrolls, and the push that
+// closes the view must not carry on into it.
+describe("the page under the community view", () => {
+  afterEach(() => vi.useRealTimers());
+
+  function mount(active: boolean) {
+    const scroller = { current: document.createElement("div") };
+    const hook = renderHook(
+      ({ active }) =>
+        useCommunityGesture({
+          scroller,
+          active,
+          disabled: false,
+          onEnter: vi.fn(),
+          onLeave: vi.fn(),
+        }),
+      { initialProps: { active } },
+    );
+    return { el: scroller.current, rerender: hook.rerender };
+  }
+
+  it("holds still while the view is up", () => {
+    const { el } = mount(true);
+    expect(el.style.overflowY).toBe("hidden");
+  });
+
+  it("stays still through the rest of the gesture that closed the view", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
+    const { el, rerender } = mount(true);
+    wheel(80);
+    rerender({ active: false });
+    expect(el.style.overflowY).toBe("hidden");
+
+    // Momentum still arriving keeps it held.
+    vi.advanceTimersByTime(200);
+    wheel(40);
+    vi.advanceTimersByTime(200);
+    expect(el.style.overflowY).toBe("hidden");
+
+    vi.advanceTimersByTime(100);
+    expect(el.style.overflowY).toBe("");
+  });
+
+  it("lets go at once when the view was left without the wheel", () => {
+    const { el, rerender } = mount(true);
+    rerender({ active: false });
+    expect(el.style.overflowY).toBe("");
+  });
+});

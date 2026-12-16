@@ -42,6 +42,42 @@ export function useCommunityGesture(args: {
   // The latest callbacks, so the listener is not torn down on every render.
   const handlers = useRef(args);
   handlers.current = args;
+  /** When the last wheel event arrived, for the scroll lock below. */
+  const lastWheelAt = useRef(Number.NEGATIVE_INFINITY);
+
+  // The page under the view holds still while it is up, and through the end
+  // of the wheel gesture that closes it.
+  //
+  // Since "Your data" (#279) the wide-frame root scrolls. Without this, the
+  // push that leaves the view would carry straight on into the page: one flick
+  // both brought the copy back and scrolled it away. The listener stays
+  // passive (a blocking wheel listener on the window would cost every scroll
+  // on the page its smoothness), so the lock is on the scroller instead, and
+  // it is lifted once the wheel has been quiet for one gesture gap. Leaving by
+  // the button or Esc finds the wheel long quiet and unlocks at once.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    if (active) {
+      el.style.overflowY = "hidden";
+      return;
+    }
+    if (el.style.overflowY !== "hidden") return;
+    let timer = 0;
+    const release = () => {
+      const quiet = performance.now() - lastWheelAt.current;
+      if (quiet >= GESTURE_GAP_MS) {
+        el.style.overflowY = "";
+        return;
+      }
+      timer = window.setTimeout(release, GESTURE_GAP_MS - quiet);
+    };
+    release();
+    return () => {
+      window.clearTimeout(timer);
+      el.style.overflowY = "";
+    };
+  }, [scroller, active]);
 
   useEffect(() => {
     if (disabled) return;
@@ -54,6 +90,7 @@ export function useCommunityGesture(args: {
     let startedAtTop = false;
 
     const onWheel = (event: WheelEvent) => {
+      lastWheelAt.current = performance.now();
       const atTop =
         (scroller.current?.scrollTop ?? 0) <= 0 && window.scrollY <= 0;
       if (event.timeStamp - lastAt > GESTURE_GAP_MS) {

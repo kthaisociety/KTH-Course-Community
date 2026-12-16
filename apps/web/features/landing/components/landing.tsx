@@ -31,6 +31,7 @@ import { isUnplaced, useNeighbourhood, usePublicWindow } from "../api/queries";
 import { useCommunityGesture } from "../hooks/use-community-gesture";
 import { FindYourDot, type FindYourDotStatus } from "./find-your-dot";
 import { HeroNetwork } from "./hero-network";
+import { YourData } from "./your-data";
 
 /**
  * The landing page.
@@ -524,9 +525,16 @@ export function Landing() {
         </div>
       </motion.header>
 
+      {/* `lg:min-h-[540px]` is what lets "Your data" share the first screen
+          (#279). The hero is still the one `flex-1`, so on a tall frame
+          (≥ ~1070px) header, hero, band and that section all fit, as the
+          sketch draws them at 1160. On a 900px laptop the hero stops at 540,
+          the band stays whole, and the section's label and heading show
+          above the fold: the cue that the page goes on. Lower, and the hero
+          copy and "Find your dot" lose the room they need. */}
       <section
         data-hero
-        className="relative min-h-[480px] lg:min-h-[400px] lg:flex-1 overflow-hidden"
+        className="relative min-h-[480px] lg:min-h-[540px] lg:flex-1 overflow-hidden"
       >
         {/* The graph clears with everything else. It is the backdrop the bar is
             leaving, and a canvas sitting behind a page that has faded out would
@@ -795,6 +803,8 @@ export function Landing() {
           ))}
         </div>
       </motion.section>
+
+      <YourData variants={HERO_EXIT} />
 
       {!sessionPending && !signedIn ? (
         <motion.section
