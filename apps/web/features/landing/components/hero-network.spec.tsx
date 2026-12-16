@@ -1547,42 +1547,69 @@ describe("HeroNetwork under the pointer", () => {
     });
 
     // A finger has no hover, so the tap is how a phone gets the highlight.
-    it("lights a tapped node at once, and lets go on a tap elsewhere", () => {
+    it("lights a tapped node when the finger lifts, and lets go on a tap elsewhere", () => {
       const { canvas, before, aAt, cAt } = setUp();
       const a = before.nodes[aAt].arcs[0];
+      const tap = (clientX: number, clientY: number) => {
+        const touch = { clientX, clientY, pointerType: "touch", pointerId: 7 };
+        fireEvent.pointerDown(canvas, { ...touch, button: 0 });
+        fireEvent.pointerUp(canvas, touch);
+        // A lifted finger "leaves" the canvas the moment it comes up; the
+        // highlight has to outlast that.
+        fireEvent.pointerLeave(canvas, touch);
+      };
 
-      fireEvent.pointerDown(canvas, {
-        clientX: a.x,
-        clientY: a.y,
-        pointerType: "touch",
-        button: 0,
-      });
+      tap(a.x, a.y);
       expect(frame()[cAt].alpha).toBeLessThan(before.nodes[cAt].alpha / 2);
 
-      fireEvent.pointerDown(canvas, {
-        clientX: a.x + 150,
-        clientY: a.y,
-        pointerType: "touch",
-        button: 0,
-      });
+      tap(a.x + 150, a.y);
       expect(frame()[cAt].alpha).toBe(before.nodes[cAt].alpha);
     });
 
-    // A lifted finger "leaves" the canvas the moment it comes up. The tap's
-    // highlight has to outlast that; a touch the browser takes for a scroll
-    // was never a tap.
-    it("keeps a tap's highlight after the finger lifts, and drops it for a scroll", () => {
-      const { canvas, before, aAt, cAt } = setUp();
+    // A press that turns into a swipe is a scroll. Lighting the graph on the
+    // way down would flash it under every one that started on a node.
+    it("lights nothing for a swipe that starts on a node", () => {
+      const { canvas, before, aAt } = setUp();
       const a = before.nodes[aAt].arcs[0];
-      const touch = { clientX: a.x, clientY: a.y, pointerType: "touch" };
+      const touch = { pointerType: "touch", pointerId: 7 };
+
+      fireEvent.pointerDown(canvas, {
+        ...touch,
+        clientX: a.x,
+        clientY: a.y,
+        button: 0,
+      });
+      expect(recorder.paths).toHaveLength(0);
+      fireEvent.pointerMove(canvas, {
+        ...touch,
+        clientX: a.x,
+        clientY: a.y + 40,
+      });
+      fireEvent.pointerUp(canvas, {
+        ...touch,
+        clientX: a.x,
+        clientY: a.y + 40,
+      });
+
+      expect(recorder.paths).toHaveLength(0);
+    });
+
+    // The browser took the touch for a scroll before it moved past the slop.
+    it("lights nothing for a touch the browser cancels", () => {
+      const { canvas, before, aAt } = setUp();
+      const a = before.nodes[aAt].arcs[0];
+      const touch = {
+        clientX: a.x,
+        clientY: a.y,
+        pointerType: "touch",
+        pointerId: 7,
+      };
 
       fireEvent.pointerDown(canvas, { ...touch, button: 0 });
-      fireEvent.pointerUp(canvas, touch);
-      fireEvent.pointerLeave(canvas, touch);
-      expect(frame()[cAt].alpha).toBeLessThan(before.nodes[cAt].alpha / 2);
-
       fireEvent.pointerCancel(canvas, touch);
-      expect(frame()[cAt].alpha).toBe(before.nodes[cAt].alpha);
+      fireEvent.pointerUp(canvas, touch);
+
+      expect(recorder.paths).toHaveLength(0);
     });
 
     // A moving finger is a scroll. Lighting whatever it slid across would

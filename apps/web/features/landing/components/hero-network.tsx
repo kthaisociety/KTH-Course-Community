@@ -142,6 +142,12 @@ const HOVER_RADIUS = NODE_RADIUS + 6;
 const NODE_GAP = 2;
 
 /**
+ * How far, in CSS pixels, a finger may wander between down and up and still
+ * count as a tap. Past it the touch is a swipe, and a swipe lights nothing.
+ */
+const TAP_SLOP = 10;
+
+/**
  * A diamond's half-diagonal, as a multiple of `NODE_RADIUS`.
  *
  * Chosen so the square covers the same area as the circle it replaces: a square
@@ -1215,6 +1221,17 @@ export function HeroNetwork({
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sceneRef = useRef<Scene | null>(null);
+  /**
+   * A finger that came down and has not yet lifted, moved or been taken for a
+   * scroll: where it landed and what it landed on. Only its lifting, still
+   * near where it began, makes it a tap.
+   */
+  const tapRef = useRef<{
+    pointerId: number;
+    x: number;
+    y: number;
+    nodeId: string | null;
+  } | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -1529,6 +1546,12 @@ export function HeroNetwork({
       className="block size-full"
       data-testid="hero-network"
       onPointerMove={(event) => {
+        const tap = tapRef.current;
+        if (
+          tap?.pointerId === event.pointerId &&
+          Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > TAP_SLOP
+        )
+          tapRef.current = null;
         const scene = sceneRef.current;
         if (!scene || scene.paused) return;
         // One hit test serves both: the click's radius for the cursor, and the
@@ -1554,10 +1577,21 @@ export function HeroNetwork({
         // elsewhere is what lets it go.
         if (event.pointerType !== "touch") requestHover(scene, null);
       }}
-      onPointerCancel={(event) => {
-        const scene = sceneRef.current;
+      onPointerCancel={() => {
         // The browser took the touch for a scroll: it was never a tap.
-        if (scene && event.pointerType === "touch") requestHover(scene, null);
+        tapRef.current = null;
+      }}
+      onPointerUp={(event) => {
+        const tap = tapRef.current;
+        tapRef.current = null;
+        const scene = sceneRef.current;
+        if (!scene || scene.paused || tap?.pointerId !== event.pointerId)
+          return;
+        // A finger has no hover, so a tap is how a phone gets the highlight: a
+        // tap on a node lights it, a tap anywhere else lets go. It waits for
+        // the lift, because a press that turns into a swipe is a scroll, and
+        // lighting the graph on the way down would flash it under every one.
+        requestHover(scene, tap.nodeId, true);
       }}
       onPointerDown={(event) => {
         const scene = sceneRef.current;
@@ -1567,10 +1601,15 @@ export function HeroNetwork({
         // graph for anything. Touch and pen both report 0 here.
         if (event.button !== 0) return;
         const hit = nodeUnder(scene, event)?.hit ?? null;
-        // A finger has no hover, so a tap is how a phone gets the highlight: a
-        // tap on a node lights it, a tap anywhere else lets go.
-        if (event.pointerType === "touch")
-          requestHover(scene, hit?.node.id ?? null, true);
+        tapRef.current =
+          event.pointerType === "touch"
+            ? {
+                pointerId: event.pointerId,
+                x: event.clientX,
+                y: event.clientY,
+                nodeId: hit?.node.id ?? null,
+              }
+            : null;
         if (scene.reduced) return;
         // Its own node bursts like any other, and that is the best discovery
         // moment this feature has: the page has just pointed at your dot.
