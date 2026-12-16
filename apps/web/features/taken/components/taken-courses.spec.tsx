@@ -906,6 +906,13 @@ describe("reading a transcript", () => {
     );
   });
 
+  it("points at the landing's account of what happens to grades", () => {
+    render(<TakenCourses />);
+    expect(
+      screen.getByRole("link", { name: "How we handle your grades" }),
+    ).toHaveAttribute("href", "/#your-data");
+  });
+
   it("discards a proposal without writing it", async () => {
     render(<TakenCourses />);
     await uploadPdf();

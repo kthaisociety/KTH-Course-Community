@@ -1,5 +1,10 @@
 export { Landing } from "./components/landing";
 /**
+ * Where the landing says what happens to a student's grades. Taken courses
+ * links it beside the switch that decides whether grades are kept.
+ */
+export { YOUR_DATA_HREF } from "./components/your-data";
+/**
  * The client half of the node-appearance contract: the stored **names** on each
  * of the three axes, and what the canvas draws for each of them.
  * `server/graph/appearance.ts` owns the names and the server never stores a hex.

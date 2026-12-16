@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import {
   act,
   fireEvent,
@@ -11,6 +13,7 @@ import { TRPCClientError } from "@trpc/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SEARCH_MORPH_KEY } from "@/features/shell/lib/search-morph";
 import { Landing } from "./landing";
+import { TRANSCRIPT_ROUTE_PATH } from "./your-data";
 
 const push = vi.fn();
 const prefetch = vi.fn();
@@ -293,6 +296,56 @@ describe("Landing", () => {
       ).toBeInTheDocument();
       expect(screen.getByText("Numbers, not vibes")).toBeInTheDocument();
       expect(screen.getByText("Write first, sign in last")).toBeInTheDocument();
+    });
+
+    // #279: what happens to a transcript, readable before signing up.
+    it("says what happens to a student's grades, with the code to check it", () => {
+      render(<Landing />);
+      const section = screen.getByRole("region", {
+        name: "Your grades stay yours",
+      });
+      expect(section).toHaveAttribute("id", "your-data");
+      const lines = within(section)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent);
+      expect(lines).toEqual([
+        "We read your PDF once and never save the file.",
+        "Saving grades is optional. Other students can't see them.",
+        "Delete your grades or your account at any time.",
+      ]);
+      expect(
+        within(section).getByRole("link", {
+          name: /see how it works in the code/i,
+        }),
+      ).toHaveAttribute(
+        "href",
+        "https://github.com/kthaisociety/KTH-Course-Community/blob/main/apps/web/app/api/user/transcript/route.ts",
+      );
+    });
+
+    // On a wide frame the page scrolls inside the landing's own root, which a
+    // fragment does not reach, so arriving on `/#your-data` is done by hand.
+    it("brings a reader who followed Taken courses' link to the section", () => {
+      const scrollIntoView = vi.fn();
+      const original = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = scrollIntoView;
+      window.history.replaceState(null, "", "/#your-data");
+      try {
+        render(<Landing />);
+        const section = screen.getByRole("region", {
+          name: "Your grades stay yours",
+        });
+        expect(scrollIntoView).toHaveBeenCalled();
+        expect(section).toHaveFocus();
+      } finally {
+        Element.prototype.scrollIntoView = original;
+        window.history.replaceState(null, "", "/");
+      }
+    });
+
+    it("links a file that exists, so the promise does not end on a 404", () => {
+      const repoRoot = resolve(__dirname, "../../../../..");
+      expect(existsSync(resolve(repoRoot, TRANSCRIPT_ROUTE_PATH))).toBe(true);
     });
 
     // #68 settled that no AI comparison feature exists, so the landing must not

@@ -1,8 +1,10 @@
 "use client";
 
 import { FileText, Info, Upload } from "lucide-react";
+import Link from "next/link";
 import { type DragEvent, useId, useRef, useState } from "react";
 import { Switch } from "@/components/ui/switch";
+import { YOUR_DATA_HREF } from "@/features/landing";
 import { MAX_TRANSCRIPT_LABEL } from "../api/transcript";
 
 type Props = {
@@ -108,6 +110,15 @@ export function TranscriptDropZone({
               ? "Grades from the file are kept with your courses when you confirm. Only you can see them."
               : "Grades are dropped when you confirm, so no grade of yours is stored. Credits, names and years are still read."}
           </p>
+          {/* The longer answer lives on the landing (#279), where a visitor can
+              read it before signing up. Same tab: the reader is mid-import and
+              Back brings them to it. */}
+          <Link
+            href={YOUR_DATA_HREF}
+            className="mt-[5px] inline-block text-[12.5px] text-cc-brand underline underline-offset-2 hover:no-underline"
+          >
+            How we handle your grades
+          </Link>
         </div>
         {/* The app's one switch. This used to be a hand-rolled `role="switch"`
             button with the same metrics and colours written out again, which
