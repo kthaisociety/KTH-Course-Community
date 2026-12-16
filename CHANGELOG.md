@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/kthaisociety/KTH-Course-Community/compare/v1.2.0...v1.3.0) (2026-12-16)
+
+
+### Features
+
+* **ui:** rebrand Course Community in the KTH AI Society identity ([#275](https://github.com/kthaisociety/KTH-Course-Community/issues/275)) ([e8625d2](https://github.com/kthaisociety/KTH-Course-Community/commit/e8625d27a6a5a935cad68d4190b5e06d7c9b6c94))
+
+
+### Bug Fixes
+
+* **search:** improve course ranking and add exam filtering ([#273](https://github.com/kthaisociety/KTH-Course-Community/issues/273)) ([d7b0056](https://github.com/kthaisociety/KTH-Course-Community/commit/d7b0056feee5b8cfac985bf009343869fa76843d))
+
 ## [1.2.0](https://github.com/kthaisociety/KTH-Course-Community/compare/v1.1.0...v1.2.0) (2026-12-12)
 
 
