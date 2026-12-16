@@ -102,7 +102,7 @@ export function YourData({ variants }: { variants: Variants }) {
             {LINES.map((line) => (
               <li
                 key={line}
-                className="border-cc-rule border-b py-[14px] text-[14.5px] text-cc-ink leading-[1.45]"
+                className="text-pretty border-cc-rule border-b py-[14px] text-[14.5px] text-cc-ink leading-[1.45]"
               >
                 {line}
               </li>
