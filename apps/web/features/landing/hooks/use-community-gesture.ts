@@ -58,6 +58,10 @@ export function useCommunityGesture(args: {
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
+    // A wheel is the only way to carry a push past the view, and the wheel
+    // gesture is mouse-and-trackpad only (below): a touch reader keeps a page
+    // that scrolls.
+    if (!finePointer()) return;
     if (active) {
       el.style.overflowY = "hidden";
       return;
@@ -81,9 +85,7 @@ export function useCommunityGesture(args: {
 
   useEffect(() => {
     if (disabled) return;
-    if (typeof window.matchMedia !== "function") return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
-      return;
+    if (!finePointer()) return;
 
     let travelled = 0;
     let lastAt = Number.NEGATIVE_INFINITY;
@@ -126,4 +128,12 @@ export function useCommunityGesture(args: {
     window.addEventListener("wheel", onWheel, { passive: true });
     return () => window.removeEventListener("wheel", onWheel);
   }, [scroller, active, disabled]);
+}
+
+/** A mouse or trackpad, which is what the wheel gesture is for. */
+function finePointer(): boolean {
+  return (
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  );
 }

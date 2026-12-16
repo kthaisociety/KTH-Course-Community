@@ -56,6 +56,9 @@ export function YourData({ variants }: { variants: Variants }) {
     const reveal = () => {
       if (window.location.hash === `#${YOUR_DATA_ID}`) {
         ref.current?.scrollIntoView({ block: "start" });
+        // And the focus with it, so the next Tab reaches the code link rather
+        // than starting again from the header.
+        ref.current?.focus({ preventScroll: true });
       }
     };
     reveal();
@@ -67,11 +70,13 @@ export function YourData({ variants }: { variants: Variants }) {
     <motion.section
       ref={ref}
       id={YOUR_DATA_ID}
+      // Focusable from script only, for the arrival above.
+      tabIndex={-1}
       variants={variants}
       aria-labelledby={`${YOUR_DATA_ID}-title`}
       // `scroll-mt` so a reader arriving from Taken courses' link lands with
       // the label in view rather than flush against the top edge.
-      className="scroll-mt-6 border-cc-rule border-t px-4 py-10 @lg:px-7 @lg:py-[46px] lg:shrink-0"
+      className="scroll-mt-6 border-cc-rule outline-none border-t px-4 py-10 @lg:px-7 @lg:py-[46px] lg:shrink-0"
     >
       <div className="mx-auto flex max-w-[960px] flex-col gap-6 @3xl:grid @3xl:grid-cols-2 @3xl:gap-x-[60px]">
         <div>

@@ -167,6 +167,12 @@ describe("the page under the community view", () => {
     expect(el.style.overflowY).toBe("");
   });
 
+  it("leaves a touch screen's page alone", () => {
+    pointer(false);
+    const { el } = mount(true);
+    expect(el.style.overflowY).toBe("");
+  });
+
   it("lets go at once when the view was left without the wheel", () => {
     const { el, rerender } = mount(true);
     rerender({ active: false });

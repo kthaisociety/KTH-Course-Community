@@ -323,6 +323,26 @@ describe("Landing", () => {
       );
     });
 
+    // On a wide frame the page scrolls inside the landing's own root, which a
+    // fragment does not reach, so arriving on `/#your-data` is done by hand.
+    it("brings a reader who followed Taken courses' link to the section", () => {
+      const scrollIntoView = vi.fn();
+      const original = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = scrollIntoView;
+      window.history.replaceState(null, "", "/#your-data");
+      try {
+        render(<Landing />);
+        const section = screen.getByRole("region", {
+          name: "Your grades stay yours",
+        });
+        expect(scrollIntoView).toHaveBeenCalled();
+        expect(section).toHaveFocus();
+      } finally {
+        Element.prototype.scrollIntoView = original;
+        window.history.replaceState(null, "", "/");
+      }
+    });
+
     it("links a file that exists, so the promise does not end on a 404", () => {
       const repoRoot = resolve(__dirname, "../../../../..");
       expect(existsSync(resolve(repoRoot, TRANSCRIPT_ROUTE_PATH))).toBe(true);
