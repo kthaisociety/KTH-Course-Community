@@ -1,0 +1,1 @@
+ALTER TABLE "courses" ADD COLUMN "examination_data_complete" boolean DEFAULT false NOT NULL;

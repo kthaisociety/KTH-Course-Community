@@ -28,6 +28,54 @@ describe("searchByKeyword", () => {
     expect(queryText).toContain('left join "course_explore"');
   });
 
+  it("prioritizes title matches over full-text matches in course content", async () => {
+    await searchByKeyword("machine learning", 10, null);
+
+    const query = vi.mocked(db.execute).mock.calls[0]?.[0] as SQL | undefined;
+    expect(query).toBeDefined();
+
+    const { sql: queryText } = new PgDialect().sqlToQuery(query as SQL);
+    const orderBy = queryText.slice(
+      queryText.toLowerCase().lastIndexOf("order by"),
+    );
+    const orderedMatchTiers = [
+      '"courses"."code" ilike',
+      'lower(btrim("courses"."name_english")) = lower(',
+      '"courses"."name_english" ilike',
+      "to_tsvector(",
+      '"courses"."code" ilike',
+      '"course_explore"."search_vector" @@ plainto_tsquery',
+    ];
+    let previousPosition = -1;
+
+    for (const fragment of orderedMatchTiers) {
+      const position = orderBy
+        .toLowerCase()
+        .indexOf(fragment, previousPosition + 1);
+      expect(position).toBeGreaterThan(previousPosition);
+      previousPosition = position;
+    }
+
+    expect(orderBy.toLowerCase()).toContain('"courses"."code" asc');
+  });
+
+  it("keeps topic matching and the final-exam filter for plural exam queries", async () => {
+    await searchByKeyword(
+      "machine learning courses without final exams",
+      10,
+      null,
+    );
+
+    const query = vi.mocked(db.execute).mock.calls[0]?.[0] as SQL | undefined;
+    const { sql: queryText, params } = new PgDialect().sqlToQuery(query as SQL);
+
+    expect(queryText.toLowerCase()).toContain("not exists");
+    expect(params).toContain("%machine learning%");
+    expect(params).not.toContain(
+      "%machine learning courses without final exams%",
+    );
+  });
+
   /**
    * The LIMIT is the size it was handed, full stop.
    *
@@ -79,5 +127,18 @@ describe("searchByEmbedding", () => {
     expect(orderBy.indexOf("<=>")).toBeLessThan(
       orderBy.indexOf('"courses"."code" asc'),
     );
+  });
+
+  it("applies the final-exam filter to plural exam queries", async () => {
+    await searchByEmbedding(
+      [0.1, 0.2],
+      10,
+      null,
+      "courses without final exams",
+    );
+
+    const query = vi.mocked(db.execute).mock.calls[0]?.[0] as SQL | undefined;
+    const text = new PgDialect().sqlToQuery(query as SQL).sql.toLowerCase();
+    expect(text).toContain("not exists");
   });
 });
