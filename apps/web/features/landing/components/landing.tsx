@@ -542,7 +542,9 @@ export function Landing() {
 
             It takes the pointer now: clicking a node bursts a signal out along
             every backbone edge that node has inside the drawn graph window
-            (ADR 0006), so the canvas cannot be `pointer-events-none`. What
+            (ADR 0006), and resting on one or tapping it highlights it and the
+            nodes it shares an edge with (ADR 0013), so the canvas cannot be
+            `pointer-events-none`. What
             keeps the copy winning is the layer below rather than a listener
             with a denylist — see the note there.
 
