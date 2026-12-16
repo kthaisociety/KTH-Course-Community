@@ -309,8 +309,8 @@ describe("Landing", () => {
         .getAllByRole("listitem")
         .map((item) => item.textContent);
       expect(lines).toEqual([
-        "Your transcript is read once and never saved.",
-        "Grades are optional, and only you can see them.",
+        "We read your PDF once and never save the file.",
+        "Saving grades is optional. Other students can't see them.",
         "Delete your grades or your account at any time.",
       ]);
       expect(

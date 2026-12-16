@@ -13,15 +13,21 @@ import { useEffect, useRef } from "react";
  * are not yet exported to `docs/design_ref/`. Keep it this small: a longer draft
  * with upload steps and a visibility table was rejected as too much.
  *
- * Each line is a claim about the code, checked against it when written:
+ * Each line is a claim about the code, checked against it when written. The
+ * issue's first wording overpromised in two places, and these lines are the
+ * narrower claims the code actually backs:
  *
- * 1. The PDF is parsed in memory and dropped — `app/api/user/transcript/route.ts`
- *    never writes it anywhere, and the parser discards the name and personal
- *    identity number lines.
- * 2. Grades are dropped at confirm unless the switch is on, every read of them
- *    is scoped to the session user, and other users only ever see a count.
+ * 1. "Never save the file", not "never saved": the PDF is parsed in memory and
+ *    dropped, but what is read from it is not. A guest's proposal (grades too,
+ *    with the switch on) waits in this browser's `localStorage` for sign-in
+ *    (`features/taken/lib/guest-proposal.ts`), and an unexpected parse failure
+ *    is rethrown and logged by Next with whatever its message carries.
+ * 2. "Other students can't see them", not "only you": every read of grades is
+ *    scoped to the session user (`server/taken/router.ts`), and other users
+ *    only ever see a count (`countByCourseCodes`). The guest copy above sits on
+ *    this browser, behind a one-time handoff token.
  * 3. "Delete grades" on My Page clears the column; deleting the account
- *    cascades to the rows.
+ *    cascades to the rows (`server/db/schema.ts`).
  *
  * Change one of those and this copy is wrong.
  */
@@ -31,8 +37,8 @@ const YOUR_DATA_ID = "your-data";
 export const YOUR_DATA_HREF = `/#${YOUR_DATA_ID}`;
 
 const LINES = [
-  "Your transcript is read once and never saved.",
-  "Grades are optional, and only you can see them.",
+  "We read your PDF once and never save the file.",
+  "Saving grades is optional. Other students can't see them.",
   "Delete your grades or your account at any time.",
 ] as const;
 
