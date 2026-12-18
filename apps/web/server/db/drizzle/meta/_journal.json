@@ -92,6 +92,13 @@
       "when": 1797082466465,
       "tag": "0016_eminent_tag",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797613873579,
+      "tag": "0017_study_plans",
+      "breakpoints": true
     }
   ]
 }

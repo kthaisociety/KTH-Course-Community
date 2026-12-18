@@ -9,6 +9,7 @@ import { programmeRouter } from "../programme/router";
 import { reviewsRouter } from "../reviews/router";
 import { savedRouter } from "../saved/router";
 import { searchRouter } from "../search/router";
+import { studyPlanRouter } from "../study-plan/router";
 import { takenRouter } from "../taken/router";
 import { userRouter } from "../user/router";
 import { createTRPCRouter } from "./trpc";
@@ -27,6 +28,7 @@ export const appRouter = createTRPCRouter({
   health: healthRouter,
   transcript: transcriptRouter,
   programme: programmeRouter,
+  studyPlan: studyPlanRouter,
 });
 
 export type AppRouter = typeof appRouter;
