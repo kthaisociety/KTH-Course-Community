@@ -87,6 +87,53 @@ describe("protected procedures", () => {
           courses: [{ courseCode: "DD2421", grade: "A" }],
         }),
     ],
+    ["studyPlan.get", () => caller(null).studyPlan.get()],
+    [
+      "studyPlan.saveSetup",
+      () =>
+        caller(null).studyPlan.saveSetup({
+          setup: {
+            programme: "CDATE",
+            intake: "20242",
+            master: null,
+            track: null,
+            masterTrack: null,
+            summer: false,
+            continuation: null,
+          },
+        }),
+    ],
+    [
+      "studyPlan.place",
+      () =>
+        caller(null).studyPlan.place({
+          courseCode: "DD2421",
+          slot: { ay: 2026, p: 1 },
+        }),
+    ],
+    [
+      "studyPlan.leaveOut",
+      () =>
+        caller(null).studyPlan.leaveOut({ courseCode: "DD2421", out: true }),
+    ],
+    [
+      "studyPlan.dismiss",
+      () =>
+        caller(null).studyPlan.dismiss({
+          key: "DD2421:not-passed",
+          slot: { ay: 2026, p: 1 },
+        }),
+    ],
+    [
+      "studyPlan.replace",
+      () =>
+        caller(null).studyPlan.replace({
+          expectedRevision: null,
+          plan: { setup: null, placements: {}, leftOut: [], dismissed: {} },
+        }),
+    ],
+    ["studyPlan.reset", () => caller(null).studyPlan.reset({ keep: [] })],
+    ["studyPlan.clear", () => caller(null).studyPlan.clear()],
   ])("rejects visitors on %s", async (_name, call) => {
     await expect(call()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
   });

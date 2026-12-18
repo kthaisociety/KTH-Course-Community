@@ -436,6 +436,178 @@ export const usersNodeProfiles = pgTable("users_node_profiles", {
 export type InsertUsersNodeProfile = typeof usersNodeProfiles.$inferInsert;
 export type SelectUsersNodeProfile = typeof usersNodeProfiles.$inferSelect;
 
+// --- STUDY PLAN TABLES ----------------
+// One app user's study plan (CONTEXT.md, "Study plan"). The browser keeps the
+// same facts as one localStorage key each (ADR 0011); here each is one row, so
+// two tabs editing different courses still never overwrite each other.
+//
+// A plan's course codes are its own text, not foreign keys: a syllabus names
+// courses the catalogue may not hold. `catalogue_course_code` links a row to
+// `courses` when the code was there at the write, and is set to null if the
+// course is removed, so the student's decision survives either way.
+
+export const studyPlans = pgTable(
+  "study_plans",
+  {
+    userId: text("user_id")
+      .primaryKey()
+      .references(() => users.id, {
+        onDelete: "cascade",
+        onUpdate: "no action",
+      }),
+    programme: text("programme"),
+    intake: text("intake"), // admission term, e.g. "20242" = HT 2024
+    master: text("master"),
+    track: text("track"), // the syllabus heading, as the plan shows it
+    masterTrack: text("master_track"),
+    summer: boolean("summer").notNull().default(false), // plans P5
+    continuation: text("continuation"), // an open entrance's years 2–5
+    // Every write bumps it. A whole-plan replacement names the revision it
+    // read, and is refused if another write came first.
+    revision: integer("revision").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [check("revision_nonnegative", sql`${table.revision} >= 0`)],
+);
+
+export type InsertStudyPlan = typeof studyPlans.$inferInsert;
+export type SelectStudyPlan = typeof studyPlans.$inferSelect;
+
+// A placement: the course, and the slot (academic year by its autumn, period
+// 1–5) the student put it in or moved it to.
+export const studyPlanCourses = pgTable(
+  "study_plan_courses",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => studyPlans.userId, {
+        onDelete: "cascade",
+        onUpdate: "no action",
+      }),
+    courseCode: text("course_code").notNull(),
+    catalogueCourseCode: text("catalogue_course_code").references(
+      () => courses.code,
+      { onDelete: "set null", onUpdate: "no action" },
+    ),
+    academicYear: integer("academic_year").notNull(),
+    period: integer("period").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.courseCode] }),
+    check(
+      "catalogue_course_code_matches",
+      sql`${table.catalogueCourseCode} is null or ${table.catalogueCourseCode} = ${table.courseCode}`,
+    ),
+    check(
+      "academic_year_range",
+      sql`${table.academicYear} between 1991 and 2099`,
+    ),
+    check("period_range", sql`${table.period} between 1 and 5`),
+    index("study_plan_courses_catalogue_course_code_idx").on(
+      table.catalogueCourseCode,
+    ),
+  ],
+);
+
+export type InsertStudyPlanCourse = typeof studyPlanCourses.$inferInsert;
+export type SelectStudyPlanCourse = typeof studyPlanCourses.$inferSelect;
+
+// A course left out: the plan does not count it toward its credits. Including
+// it again deletes the row.
+export const studyPlanLeftOut = pgTable(
+  "study_plan_left_out",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => studyPlans.userId, {
+        onDelete: "cascade",
+        onUpdate: "no action",
+      }),
+    courseCode: text("course_code").notNull(),
+    catalogueCourseCode: text("catalogue_course_code").references(
+      () => courses.code,
+      { onDelete: "set null", onUpdate: "no action" },
+    ),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.courseCode] }),
+    check(
+      "catalogue_course_code_matches",
+      sql`${table.catalogueCourseCode} is null or ${table.catalogueCourseCode} = ${table.courseCode}`,
+    ),
+    index("study_plan_left_out_catalogue_course_code_idx").on(
+      table.catalogueCourseCode,
+    ),
+  ],
+);
+
+export type InsertStudyPlanLeftOut = typeof studyPlanLeftOut.$inferInsert;
+export type SelectStudyPlanLeftOut = typeof studyPlanLeftOut.$inferSelect;
+
+// A check the student dismissed for one course, at the slot the course was in.
+// It applies only while the course stays there. `rule_key` is the check's
+// name ("not-passed"), with the `:<n>` suffix an imported file may carry.
+export const studyPlanDismissedChecks = pgTable(
+  "study_plan_dismissed_checks",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => studyPlans.userId, {
+        onDelete: "cascade",
+        onUpdate: "no action",
+      }),
+    courseCode: text("course_code").notNull(),
+    ruleKey: text("rule_key").notNull(),
+    catalogueCourseCode: text("catalogue_course_code").references(
+      () => courses.code,
+      { onDelete: "set null", onUpdate: "no action" },
+    ),
+    academicYear: integer("academic_year").notNull(),
+    period: integer("period").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.courseCode, table.ruleKey] }),
+    check("rule_key_format", sql`${table.ruleKey} ~ '^[a-z-]+(:[0-9]+)?$'`),
+    check(
+      "catalogue_course_code_matches",
+      sql`${table.catalogueCourseCode} is null or ${table.catalogueCourseCode} = ${table.courseCode}`,
+    ),
+    check(
+      "academic_year_range",
+      sql`${table.academicYear} between 1991 and 2099`,
+    ),
+    check("period_range", sql`${table.period} between 1 and 5`),
+    index("study_plan_dismissed_checks_catalogue_course_code_idx").on(
+      table.catalogueCourseCode,
+    ),
+  ],
+);
+
+export type InsertStudyPlanDismissedCheck =
+  typeof studyPlanDismissedChecks.$inferInsert;
+export type SelectStudyPlanDismissedCheck =
+  typeof studyPlanDismissedChecks.$inferSelect;
+
 // --- REVIEW / FORUM TABLES ----------------
 // table for reviews that references users (posters) and courses (reviewed)
 export const reviews = pgTable(
