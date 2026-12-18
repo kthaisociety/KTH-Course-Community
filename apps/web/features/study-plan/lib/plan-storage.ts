@@ -3,8 +3,10 @@
 import type { Period, Slot } from "./slots";
 
 /**
- * The study plan, kept in this browser until the schema allows a table
- * (ADR 0011).
+ * A visitor's study plan, kept in this browser (ADR 0013). A signed-in
+ * student's plan lives in the account (`api/mutations.ts`); what this browser
+ * still holds under their id is from before that, and `use-browser-plan-import`
+ * moves it over.
  *
  * One key per fact, never one JSON blob: two tabs editing different courses
  * must not overwrite each other, which is the lesson `saved/lib/guest-saves.ts`
@@ -120,6 +122,26 @@ function rawFor(owner: string): string {
   return parts.sort().join("\u0001");
 }
 
+/** A plan from its keys (`setup`, `at:<code>`, …) and their parsed values. */
+function decode(entries: Iterable<readonly [string, unknown]>): PlanState {
+  let setup: PlanSetup | null = null;
+  const placements: Record<string, Slot> = {};
+  const leftOut: string[] = [];
+  const dismissed: Record<string, Slot> = {};
+  for (const [key, value] of entries) {
+    if (key === "setup") setup = setupFrom(value);
+    else if (key.startsWith("at:")) {
+      const slot = slotFrom(value);
+      if (slot) placements[key.slice(3)] = slot;
+    } else if (key.startsWith("out:")) leftOut.push(key.slice(4));
+    else if (key.startsWith("ok:")) {
+      const slot = slotFrom(value);
+      if (slot) dismissed[key.slice(3)] = slot;
+    }
+  }
+  return { setup, placements, leftOut: leftOut.sort(), dismissed };
+}
+
 export function readPlan(owner: string): PlanState {
   const raw = rawFor(owner);
   const hit = cache.get(owner);
@@ -128,26 +150,139 @@ export function readPlan(owner: string): PlanState {
     cache.set(owner, { raw, state: EMPTY });
     return EMPTY;
   }
-  let setup: PlanSetup | null = null;
-  const placements: Record<string, Slot> = {};
-  const leftOut: string[] = [];
-  const dismissed: Record<string, Slot> = {};
-  for (const part of raw.split("\u0001")) {
-    const [key, value] = part.split("\u0000");
-    const parsed = parse(value);
-    if (key === "setup") setup = setupFrom(parsed);
-    else if (key.startsWith("at:")) {
-      const slot = slotFrom(parsed);
-      if (slot) placements[key.slice(3)] = slot;
-    } else if (key.startsWith("out:")) leftOut.push(key.slice(4));
-    else if (key.startsWith("ok:")) {
-      const slot = slotFrom(parsed);
-      if (slot) dismissed[key.slice(3)] = slot;
-    }
-  }
-  const state = { setup, placements, leftOut: leftOut.sort(), dismissed };
+  const state = decode(
+    raw.split("\u0001").map((part) => {
+      const [key, value] = part.split("\u0000");
+      return [key, parse(value)] as const;
+    }),
+  );
   cache.set(owner, { raw, state });
   return state;
+}
+
+/**
+ * A plan from an exported file's `plan` object, by the rules `importPlan`
+ * keeps keys by. The account's store reads a file through this.
+ */
+export function decodePlan(data: Record<string, unknown>): PlanState {
+  return decode(
+    Object.entries(data).filter(
+      ([key, value]) =>
+        IMPORTABLE_KEY.test(key) && !!value && typeof value === "object",
+    ),
+  );
+}
+
+/** A plan as an exported file's `plan` object: the keys `exportPlan` writes. */
+export function encodePlan(state: PlanState): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  if (state.setup) out.setup = { v: 1, ...state.setup };
+  for (const [code, slot] of Object.entries(state.placements))
+    out[`at:${code}`] = { v: 1, ...slot };
+  for (const code of state.leftOut) out[`out:${code}`] = { v: 1 };
+  for (const [key, slot] of Object.entries(state.dismissed))
+    out[`ok:${key}`] = { v: 1, ...slot };
+  return out;
+}
+
+/** A setup that names nothing, which the account stores as no setup. */
+function blankSetup(setup: PlanSetup | null): boolean {
+  return (
+    !setup ||
+    (!setup.summer &&
+      !setup.programme &&
+      !setup.intake &&
+      !setup.master &&
+      !setup.track &&
+      !setup.masterTrack &&
+      !setup.continuation)
+  );
+}
+
+/** Nothing to keep: no setup, no placement, nothing left out or dismissed. */
+export function isEmptyPlan(state: PlanState): boolean {
+  return (
+    blankSetup(state.setup) &&
+    Object.keys(state.placements).length === 0 &&
+    state.leftOut.length === 0 &&
+    Object.keys(state.dismissed).length === 0
+  );
+}
+
+function sameSlots(
+  a: Readonly<Record<string, Slot>>,
+  b: Readonly<Record<string, Slot>>,
+): boolean {
+  const keys = Object.keys(a);
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((key) => a[key]?.ay === b[key]?.ay && a[key]?.p === b[key]?.p)
+  );
+}
+
+/** Whether two plans hold the same facts, by the account's rules for a setup. */
+export function samePlan(a: PlanState, b: PlanState): boolean {
+  const sa = blankSetup(a.setup) ? null : a.setup;
+  const sb = blankSetup(b.setup) ? null : b.setup;
+  const sameSetup =
+    sa === null || sb === null
+      ? sa === sb
+      : sa.programme === sb.programme &&
+        sa.intake === sb.intake &&
+        sa.master === sb.master &&
+        sa.track === sb.track &&
+        sa.masterTrack === sb.masterTrack &&
+        sa.summer === sb.summer &&
+        (sa.continuation ?? null) === (sb.continuation ?? null);
+  const outA = [...new Set(a.leftOut)].sort();
+  const outB = [...new Set(b.leftOut)].sort();
+  return (
+    sameSetup &&
+    sameSlots(a.placements, b.placements) &&
+    outA.length === outB.length &&
+    outA.every((code, i) => code === outB[i]) &&
+    sameSlots(a.dismissed, b.dismissed)
+  );
+}
+
+/**
+ * Every key of one owner's plan with its stored text, exactly. Taken before a
+ * hand-off to the account, so `retirePlanKeys` can tell what was handed off
+ * from what changed afterwards.
+ */
+export function snapshotPlanKeys(owner: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  const prefix = `${PLAN_PREFIX}${owner}:`;
+  try {
+    const store = window.localStorage;
+    for (let i = 0; i < store.length; i++) {
+      const key = store.key(i);
+      if (key?.startsWith(prefix))
+        out[key.slice(prefix.length)] = store.getItem(key) ?? "";
+    }
+  } catch {
+    /* storage blocked: nothing to hand off */
+  }
+  return out;
+}
+
+/**
+ * Removes the keys of a snapshot that still hold what the snapshot read. A key
+ * another tab wrote since, or added, stays: it was never handed off.
+ */
+export function retirePlanKeys(
+  owner: string,
+  snapshot: Readonly<Record<string, string>>,
+) {
+  const prefix = `${PLAN_PREFIX}${owner}:`;
+  try {
+    const store = window.localStorage;
+    for (const [key, raw] of Object.entries(snapshot))
+      if (store.getItem(prefix + key) === raw) store.removeItem(prefix + key);
+  } catch {
+    /* storage blocked */
+  }
+  announce();
 }
 
 export const planServerSnapshot = (): PlanState => EMPTY;
