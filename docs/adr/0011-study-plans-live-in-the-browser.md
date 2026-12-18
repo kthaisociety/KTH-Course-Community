@@ -4,7 +4,9 @@ Date: 2026-11-11
 
 ## Status
 
-Accepted.
+Accepted. Its first decision, that the plan lives in `localStorage`, is
+superseded for signed-in students by ADR 0013. A visitor's plan still lives
+in the browser, and the decision on programme syllabi stands.
 
 ## Context
 

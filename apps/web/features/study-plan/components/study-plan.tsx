@@ -45,6 +45,7 @@ import {
   useProgrammes,
   useSavedCodes,
 } from "../api/queries";
+import { useBrowserPlanImport } from "../hooks/use-browser-plan-import";
 import { usePlanStore } from "../hooks/use-plan-store";
 import {
   buildPlan,
@@ -75,6 +76,7 @@ import {
   termLabel,
 } from "../lib/slots";
 import { trackLabel, trackNamesIn } from "../lib/tracks";
+import { BrowserPlanBanner } from "./browser-plan-banner";
 import { CatchUpCard, type CatchUpCourse } from "./catch-up-card";
 import { CourseDetail } from "./course-detail";
 import { CourseTray, type SlotOption } from "./course-tray";
@@ -95,15 +97,18 @@ type SideTab = "progress" | "courses";
  *
  * The page itself never scrolls; the year grid and the side column each
  * scroll on their own, so the progress panel stays beside the year being
- * planned. The plan lives in this browser (`lib/plan-storage.ts`); taken
- * courses come from the account on every render and are never copied in.
+ * planned. A signed-in student's plan lives in the account, a visitor's in
+ * this browser (`hooks/use-plan-store.ts`, ADR 0013); taken courses come from
+ * the account on every render and are never copied in.
  */
 export function StudyPlan() {
   const session = useSessionData();
-  const owner = session.userId;
   const signedIn = session.isAuthenticated;
   const {
     state,
+    loading,
+    failed,
+    retry,
     saveSetup,
     place,
     leaveOut,
@@ -111,7 +116,21 @@ export function StudyPlan() {
     exportPlan,
     importPlan,
     reset,
-  } = usePlanStore(owner);
+  } = usePlanStore({
+    userId: session.userId,
+    signedIn,
+    pending: session.isPending,
+  });
+  const handoff = useBrowserPlanImport({ userId: session.userId, signedIn });
+  const handoffBanner = (
+    <BrowserPlanBanner
+      handoff={handoff.handoff}
+      run={handoff.run}
+      onAccept={handoff.accept}
+      onRetry={handoff.retry}
+      onDismiss={handoff.dismiss}
+    />
+  );
   const setup = state.setup;
   const [editing, setEditing] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -624,7 +643,7 @@ export function StudyPlan() {
       toast("That file isn't a study plan exported from here.");
       return;
     }
-    // An import replaces the plan in this browser, so the one it replaced stays one click away.
+    // An import replaces the whole plan, so the one it replaced stays one click away.
     const before = exportPlan();
     importPlan(plan);
     toast(
@@ -644,6 +663,32 @@ export function StudyPlan() {
   };
 
   const programmeList = programmes.data?.programmes ?? [];
+
+  // ---- The plan isn't known yet, or the account's didn't load. ----
+  if (loading || failed) {
+    return (
+      <div className="flex h-full items-center justify-center px-5">
+        {failed ? (
+          <div className="flex flex-col items-center gap-3 text-center">
+            <p className="text-[13.5px] text-cc-muted">
+              Your plan didn't load.
+            </p>
+            <button
+              type="button"
+              onClick={retry}
+              className="cursor-pointer rounded-[4px] border border-cc-rule2 px-3.5 py-2 text-[13px] text-cc-ink hover:bg-cc-pill"
+            >
+              Try again
+            </button>
+          </div>
+        ) : (
+          <p aria-live="polite" className="text-[13px] text-cc-muted">
+            Loading your plan…
+          </p>
+        )}
+      </div>
+    );
+  }
 
   // ---- No plan yet: setup. ----
   if (!setup?.programme || !setup.intake) {
@@ -670,6 +715,7 @@ export function StudyPlan() {
               Sign in first
             </Link>
           ) : null}
+          {handoffBanner}
           <div className="rounded-[4px] border border-cc-rule bg-cc-surface p-6">
             {programmes.isPending ? (
               <p className="text-[13px] text-cc-muted">
@@ -684,7 +730,9 @@ export function StudyPlan() {
             )}
           </div>
           <p className="text-[12px] text-cc-muted">
-            Moving from another browser?{" "}
+            {signedIn
+              ? "Have a plan you exported?"
+              : "Moving from another browser?"}{" "}
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
@@ -870,6 +918,7 @@ export function StudyPlan() {
             "@7xl/shell:flex",
           )}
         >
+          {handoffBanner}
           {showSignIn ? (
             <div className="rounded-[4px] border border-cc-rule bg-cc-info px-4 py-3 text-[13px] text-cc-ink">
               <Link

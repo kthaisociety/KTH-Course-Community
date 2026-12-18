@@ -1,5 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { planStore, readPlan } from "./plan-storage";
+import {
+  decodePlan,
+  encodePlan,
+  isEmptyPlan,
+  planStore,
+  readPlan,
+  retirePlanKeys,
+  samePlan,
+  snapshotPlanKeys,
+} from "./plan-storage";
 
 /**
  * A localStorage double: items are own enumerable properties, as on the real
@@ -105,5 +114,115 @@ describe("plan export and import", () => {
       "at:DD2352",
       "setup",
     ]);
+  });
+});
+
+describe("a plan outside this browser", () => {
+  it("encodes a plan as the file the browser store exports, and decodes it back", () => {
+    planStore.saveSetup("user-1", setup);
+    planStore.place("user-1", "DD2352", { ay: 2027, p: 3 });
+    planStore.leaveOut("user-1", "IV1013", true);
+    planStore.dismiss("user-1", "DD1420:prerequisite", { ay: 2027, p: 1 });
+    const plan = readPlan("user-1");
+
+    // The same keys as the browser's own file, which decode to the same plan.
+    expect(Object.keys(encodePlan(plan)).sort()).toEqual(
+      Object.keys(planStore.exportPlan("user-1")).sort(),
+    );
+    expect(decodePlan(planStore.exportPlan("user-1"))).toEqual(plan);
+    expect(decodePlan(JSON.parse(JSON.stringify(encodePlan(plan))))).toEqual(
+      plan,
+    );
+  });
+
+  it("decodes only the keys an import keeps", () => {
+    expect(
+      decodePlan({
+        "at:DD2352": { v: 1, ay: 2027, p: 3 },
+        "at:dd2352": { v: 1, ay: 2027, p: 3 },
+        "at:DH2642": "not an object",
+        "ok:DD1420:prerequisite:2": { v: 1, ay: 2027, p: 1 },
+      }),
+    ).toEqual({
+      setup: null,
+      placements: { DD2352: { ay: 2027, p: 3 } },
+      leftOut: [],
+      dismissed: { "DD1420:prerequisite:2": { ay: 2027, p: 1 } },
+    });
+  });
+
+  it("compares plans by their facts, as the account does", () => {
+    const a = {
+      setup: { ...setup, continuation: null },
+      placements: { DD2352: { ay: 2027, p: 3 as const } },
+      leftOut: ["IV1013", "DD1337"],
+      dismissed: {},
+    };
+    // An absent continuation is none, and left-out order means nothing.
+    expect(samePlan(a, { ...a, setup, leftOut: ["DD1337", "IV1013"] })).toBe(
+      true,
+    );
+    expect(
+      samePlan(a, { ...a, placements: { DD2352: { ay: 2027, p: 4 } } }),
+    ).toBe(false);
+    expect(samePlan(a, { ...a, setup: { ...setup, summer: true } })).toBe(
+      false,
+    );
+  });
+
+  it("counts a setup that names nothing as an empty plan", () => {
+    const blank = {
+      programme: null,
+      intake: null,
+      master: null,
+      track: null,
+      masterTrack: null,
+      summer: false,
+    };
+    expect(
+      isEmptyPlan({ setup: blank, placements: {}, leftOut: [], dismissed: {} }),
+    ).toBe(true);
+    expect(
+      isEmptyPlan({
+        setup: null,
+        placements: {},
+        leftOut: ["IV1013"],
+        dismissed: {},
+      }),
+    ).toBe(false);
+  });
+});
+
+describe("retiring a browser plan after a hand-off", () => {
+  it("removes the keys it handed off and keeps what changed or arrived since", () => {
+    planStore.saveSetup("", setup);
+    planStore.place("", "SF1625", { ay: 2024, p: 1 });
+    planStore.place("", "DD2352", { ay: 2027, p: 3 });
+    const snapshot = snapshotPlanKeys("");
+
+    // Another tab, while the account write was on its way.
+    planStore.place("", "DD2352", { ay: 2027, p: 4 });
+    planStore.leaveOut("", "IV1013", true);
+
+    retirePlanKeys("", snapshot);
+
+    expect(readPlan("")).toEqual({
+      setup: null,
+      placements: { DD2352: { ay: 2027, p: 4 } },
+      leftOut: ["IV1013"],
+      dismissed: {},
+    });
+  });
+
+  it("touches no other owner's keys", () => {
+    planStore.place("", "SF1625", { ay: 2024, p: 1 });
+    planStore.place("user-1", "SF1625", { ay: 2024, p: 1 });
+
+    retirePlanKeys("", snapshotPlanKeys(""));
+
+    expect(readPlan("").placements).toEqual({});
+    expect(readPlan("user-1").placements).toEqual({
+      SF1625: { ay: 2024, p: 1 },
+    });
   });
 });

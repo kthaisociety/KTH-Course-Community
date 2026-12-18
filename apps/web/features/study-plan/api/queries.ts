@@ -3,6 +3,15 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTRPC } from "@/trpc/client";
 
+/**
+ * The signed-in student's plan, from the account; null if they have never had
+ * one. A visitor's plan is in the browser (`lib/plan-storage.ts`).
+ */
+export function useAccountPlan(enabled: boolean) {
+  const trpc = useTRPC();
+  return useQuery(trpc.studyPlan.get.queryOptions(undefined, { enabled }));
+}
+
 /** Every KTH programme the ingest found, for setup. */
 export function useProgrammes() {
   const trpc = useTRPC();

@@ -120,7 +120,8 @@ _Avoid_: open entry, base year (that is Tekniskt basår)
 
 **Study plan**:
 One person's intended path through a programme: which course goes in which
-period of which academic year. Lives in the browser (ADR 0011).
+period of which academic year. Lives in the account for a signed-in student,
+and in the browser for a visitor (ADR 0013).
 _Avoid_: course plan, schedule, roadmap
 
 **Placement**:
