@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { type RefObject, useRef, useState } from "react";
 import { Kicker } from "@/components/ui/kicker";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -377,6 +377,7 @@ function ReviewsSummary({
 
 export interface CourseDetailsPanelProps {
   courseCode: string;
+  panelRef: RefObject<HTMLElement | null>;
   /** Opens a review draft for this course in its own tab. */
   onWriteReview: () => void;
 }
@@ -391,26 +392,26 @@ export interface CourseDetailsPanelProps {
  */
 export function CourseDetailsPanel({
   courseCode,
+  panelRef,
   onWriteReview,
 }: Readonly<CourseDetailsPanelProps>) {
   const [contentOpen, setContentOpen] = useState(false);
   const [reviewsOpen, setReviewsOpen] = useState(false);
-  const reviewsHeadingRef = useRef<HTMLDivElement>(null);
+  const reviewsHeadingRef = useRef<HTMLButtonElement>(null);
 
-  /**
-   * "Read all N reviews" opens the list further down the pane, which is often
-   * below the fold — so the pane scrolls to it, as the artboard's own
-   * `revealReviews` does. Deferred a frame so the list is laid out first.
-   */
-  const revealReviews = useCallback(() => {
+  function revealReviews() {
     setReviewsOpen(true);
+    // Wait for the list to lay out. scrollIntoView can also scroll the
+    // surrounding workspace when the reviews are already cached.
     requestAnimationFrame(() => {
-      reviewsHeadingRef.current?.scrollIntoView({
+      const heading = reviewsHeadingRef.current;
+      if (!heading) return;
+      panelRef.current?.scrollTo({
+        top: Math.max(0, heading.offsetTop - 12),
         behavior: "smooth",
-        block: "start",
       });
     });
-  }, []);
+  }
 
   const details = useCourseDetails(courseCode);
   const [summary] = useCourseSummaries([courseCode]);
@@ -594,11 +595,9 @@ export function CourseDetailsPanel({
 
         {statsAnswered && stats !== null && (
           <div>
-            <div
-              ref={reviewsHeadingRef}
-              className="flex border-cc-rule border-b"
-            >
+            <div className="flex border-cc-rule border-b">
               <button
+                ref={reviewsHeadingRef}
                 type="button"
                 onClick={() => setReviewsOpen((open) => !open)}
                 aria-expanded={reviewsOpen}

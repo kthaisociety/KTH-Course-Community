@@ -208,6 +208,7 @@ export function WorkspacePane({
     if (hydratedFor !== null) writePublished(published);
   }, [hydratedFor, published]);
 
+  const panelRef = useRef<HTMLElement>(null);
   const active =
     openCourses.find((entry) => entry.id === activeId) ?? openCourses[0];
   if (!active) return null;
@@ -369,29 +370,29 @@ export function WorkspacePane({
         </div>
       )}
 
+      {/* Key the scroller with its contents so tabs never inherit a scroll
+          position. Position it so the reviews heading's offsetTop is local
+          and absolute labels stay inside the scrolling area. */}
       <section
+        key={active.id}
+        ref={panelRef}
         id={panelId}
         aria-label={openCourseLabel(active)}
         className={cn(
-          "scrollbar-subtle min-h-0 flex-1 overflow-auto bg-cc-surface",
+          "scrollbar-subtle relative min-h-0 flex-1 overflow-auto bg-cc-surface",
           hideTabs
             ? "border-0"
             : "rounded-[0_4px_4px_4px] border border-cc-rule3",
         )}
       >
-        {/* Keyed by the tab, so switching courses gives the panel a fresh
-            instance. Both panels hold state that belongs to one course — a
-            published review, an expanded reviews list — and an unkeyed panel
-            would carry it across to the next course it rendered. */}
         {active.kind === "details" ? (
           <CourseDetailsPanel
-            key={active.id}
+            panelRef={panelRef}
             courseCode={active.courseCode}
             onWriteReview={() => onOpen(active.courseCode, "review")}
           />
         ) : (
           <ReviewDraftPanel
-            key={active.id}
             courseCode={active.courseCode}
             draft={drafts[active.courseCode] ?? EMPTY_REVIEW_DRAFT}
             publishedAt={published[active.courseCode] ?? null}

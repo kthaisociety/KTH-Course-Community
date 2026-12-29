@@ -52,7 +52,8 @@ if (!window.ResizeObserver) {
   } as unknown as typeof ResizeObserver;
 }
 
-// Radix measures scrollbars and traps focus through these.
+// jsdom has no layout. The workspace scrolls its panel and Radix manages focus.
 Element.prototype.scrollIntoView ??= () => {};
+Element.prototype.scrollTo ??= () => {};
 Element.prototype.hasPointerCapture ??= () => false;
 Element.prototype.releasePointerCapture ??= () => {};
