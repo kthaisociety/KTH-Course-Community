@@ -13,12 +13,14 @@ import {
 } from "@/features/reviews/lib/review-draft";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import type { CourseDetails, CourseStats } from "@/types";
+import { useWorkspacePane } from "../hooks/use-workspace-pane";
 import type { OpenCourse } from "../lib/open-courses";
 import {
   markAwaitingSignIn,
   readDrafts,
   writeDrafts,
 } from "../lib/workspace-storage";
+import { MobileWorkspaceSheetHost } from "./mobile-workspace-sheet-host";
 import { WorkspacePane } from "./workspace-pane";
 
 const useCourseDetails = vi.fn();
@@ -265,6 +267,35 @@ function renderPane(
     ...over,
   };
   return { ...render(<WorkspacePane {...props} />), props };
+}
+
+/** The open and close controls drive the same tab state as Explore. */
+function CourseResults({ sheet = false }: { sheet?: boolean }) {
+  const workspace = useWorkspacePane("explore");
+  const props = {
+    openCourses: workspace.openCourses,
+    activeId: workspace.activeId,
+    onClose: workspace.close,
+    onOpen: workspace.open,
+  };
+  return (
+    <>
+      {["DD2380", "SF1626"].map((code) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => workspace.open(code, "details")}
+        >
+          Open {code}
+        </button>
+      ))}
+      {!workspace.hasOpenCourses ? null : sheet ? (
+        <MobileWorkspaceSheetHost {...props} />
+      ) : (
+        <WorkspacePane {...props} onActivate={workspace.activate} />
+      )}
+    </>
+  );
 }
 
 beforeEach(() => {
@@ -616,6 +647,75 @@ describe("the details tab", () => {
       expect(screen.getAllByTestId("review-card")).toHaveLength(rows.length);
     },
   );
+
+  it.each(["column", "sheet"])(
+    "scrolls only the current %s when revealing reviews after reopening a course",
+    async (presentation) => {
+      const user = userEvent.setup({ delay: null });
+      setStats({
+        ...REVIEWED,
+        reviews: REVIEWED.reviews
+          ? { ...REVIEWED.reviews, reviewCount: 1 }
+          : null,
+      });
+      setReviewList([publishedReview()]);
+      render(<CourseResults sheet={presentation === "sheet"} />);
+
+      for (const top of [600, 750, 650]) {
+        await user.click(screen.getByRole("button", { name: "Open DD2380" }));
+        const pane = screen.getByRole("region", { name: "DD2380 · Details" });
+        const toggle = within(pane).getByRole("button", {
+          name: "Reviews · 1",
+        });
+        expect(toggle).toHaveAttribute("aria-expanded", "false");
+        expect(pane.scrollTop).toBe(0);
+
+        // jsdom has no layout. Give each visit a different heading position
+        // and start partway down the course, as on a small screen.
+        Object.defineProperty(toggle, "offsetTop", { value: top });
+        pane.scrollTop = 100;
+        pane.scrollTo = vi.fn();
+        await user.click(
+          within(pane).getByRole("button", { name: "Read the review →" }),
+        );
+        expect(within(pane).getByText("rev-1")).toBeVisible();
+        await waitFor(() =>
+          expect(pane.scrollTo).toHaveBeenCalledWith({
+            top: top - 12,
+            behavior: "smooth",
+          }),
+        );
+
+        await user.click(
+          screen.getByRole("button", { name: "Close DD2380 · Details" }),
+        );
+        expect(pane).not.toBeInTheDocument();
+      }
+    },
+  );
+
+  it("starts at the top when switching between reviewed courses", async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<CourseResults />);
+    for (const code of ["DD2380", "SF1626"]) {
+      setReviewList([publishedReview({ courseCode: code })]);
+      await user.click(screen.getByRole("button", { name: `Open ${code}` }));
+      const pane = screen.getByRole("region", { name: `${code} · Details` });
+      expect(pane.scrollTop).toBe(0);
+      await user.click(
+        within(pane).getByRole("button", { name: /Read all 4 reviews/ }),
+      );
+      pane.scrollTop = 300;
+    }
+
+    await user.click(screen.getByRole("button", { name: "DD2380 · Details" }));
+    expect(
+      screen.getByRole("region", { name: "DD2380 · Details" }).scrollTop,
+    ).toBe(0);
+    expect(
+      screen.getByRole("button", { name: /Read all 4 reviews/ }),
+    ).toBeEnabled();
+  });
 
   it("does not put the summary's count over a list that failed", async () => {
     const user = userEvent.setup({ delay: null });
